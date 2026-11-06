@@ -1,9 +1,9 @@
 # QBTemplate
 
-更新者：Codex
-最終更新日時：2026-08-29 09:34
+更新者：ClaudeC
+最終更新日時：2026-11-06 11:29
 
-C#・WPFアプリケーションの新規Projectを作成するための雛形。
+C#・Avaloniaアプリケーションの新規Projectを作成するための雛形。`projects\wpfapp\QBTemplate`（WPF・MahApps.Metro）のMVVM層とDIを引き継ぎ、ViewをAvalonia（Fluentテーマ）で作り直したもの。共通ライブラリとして `projects\avalonia\lib\libQBAvalonia` をProject参照する。
 
 ## 使用条件
 
@@ -33,13 +33,14 @@ C#・WPFアプリケーションの新規Projectを作成するための雛形�
 
 ## 初期範囲
 
-- QBTemplateが持つWPF、CommunityToolkit.Mvvm、MahApps.Metro、DI、Navigation、言語・リソース等の既存構成を、新Projectの初期基盤として引き継ぐ。
+- QBTemplateが持つAvalonia（Fluentテーマ）、CommunityToolkit.Mvvm、DI、Navigation（ContentControlによるページ切替）、言語・リソース等の既存構成を、新Projectの初期基盤として引き継ぐ。
 - 新Project固有の機能や、未確定の画面・保存形式・外部連携等は、立ち上げ作業へ推測で実装しない。
 - Page1～Page5等の雛形画面は、新Project固有の画面仕様が確定するまで残してよい。
 
 ## 検証
 
 - 新Projectのソリューションを復元・ビルドし、結果と警告数・エラー数を確認する。
+- アプリを起動し、各ページの表示、ダイアログ、言語・テーマ切替が動作することを確認する。
 - Project参照と依存関係が複写先から解決できることを確認する。
 - 意図しない `QBTemplate` の残存、除外対象フォルダの混入、古いGit履歴の混入がないことを確認する。
 - Project README、WorkのStatus、必要なhistoryを現行runtime Standardに従って作成・更新する。
