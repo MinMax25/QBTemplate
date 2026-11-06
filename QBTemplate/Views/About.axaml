@@ -1,0 +1,59 @@
+<Window
+    x:Class="QBTemplate.Views.About"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="using:QBTemplate.ViewModels"
+    x:DataType="vm:AboutViewModel"
+    mc:Ignorable="d"
+    Title="About QBTemplate"
+    Icon="/Resources/QB.ico"
+    WindowStartupLocation="CenterOwner"
+    CanResize="False"
+    ShowInTaskbar="False"
+    Width="800"
+    Height="400">
+    <Grid RowDefinitions="Auto,*" ColumnDefinitions="Auto,*">
+        <StackPanel Grid.Row="0" Grid.Column="0" Margin="8">
+            <Image Width="140" Height="140" Source="/Resources/QB.ico" />
+            <StackPanel>
+                <TextBlock Margin="4" Text="{Binding Copyright}" HorizontalAlignment="Center" />
+                <TextBlock Margin="4" Text="{Binding ApplicationName}" HorizontalAlignment="Left" VerticalAlignment="Top" />
+                <TextBlock Margin="4" Text="{Binding Version}" HorizontalAlignment="Right" VerticalAlignment="Top" />
+            </StackPanel>
+        </StackPanel>
+
+        <StackPanel Grid.Row="0" Grid.Column="1" Margin="8">
+            <TextBlock Margin="4" Text="License" />
+            <Border BorderThickness="1" BorderBrush="Black" Height="260">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <TextBlock
+                        Background="White"
+                        Foreground="Black"
+                        Text="{Binding License}"
+                        TextWrapping="Wrap" />
+                </ScrollViewer>
+            </Border>
+        </StackPanel>
+
+        <StackPanel Margin="8" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2">
+            <TextBlock
+                Tag="https://example.com/QBTemplate"
+                Text="GitHub https://example.com/QBTemplate"
+                HorizontalAlignment="Center"
+                Foreground="{DynamicResource SystemAccentColor}"
+                TextDecorations="Underline"
+                Cursor="Hand"
+                PointerPressed="OnLinkPressed" />
+            <TextBlock
+                Tag="https://www.youtube.com/@minmax23"
+                Text="YouTube https://www.youtube.com/@minmax23"
+                HorizontalAlignment="Center"
+                Foreground="{DynamicResource SystemAccentColor}"
+                TextDecorations="Underline"
+                Cursor="Hand"
+                PointerPressed="OnLinkPressed" />
+        </StackPanel>
+    </Grid>
+</Window>

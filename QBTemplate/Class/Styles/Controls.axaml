@@ -1,0 +1,74 @@
+<Styles
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mi="using:Material.Icons.Avalonia">
+
+    <!-- GroupBox: AvaloniaにはGroupBoxがないため、HeaderedContentControlにクラスを付けて代用する -->
+    <Style Selector="HeaderedContentControl.GroupBox">
+        <Setter Property="Margin" Value="4" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                    BorderThickness="1"
+                    CornerRadius="4">
+                    <DockPanel>
+                        <Border
+                            DockPanel.Dock="Top"
+                            Background="{DynamicResource SystemAccentColor}"
+                            CornerRadius="3,3,0,0"
+                            Padding="8,4">
+                            <ContentPresenter Content="{TemplateBinding Header}" FontWeight="SemiBold" Foreground="White" />
+                        </Border>
+                        <ContentPresenter
+                            Padding="{TemplateBinding Padding}"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}" />
+                    </DockPanel>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+
+    <!-- Button -->
+    <Style Selector="Button">
+        <Setter Property="Focusable" Value="False" />
+    </Style>
+    <Style Selector="Button.Action">
+        <Setter Property="Margin" Value="8" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.CommandPanel">
+        <Setter Property="Margin" Value="4,0,0,0" />
+        <Setter Property="Width" Value="32" />
+        <Setter Property="Height" Value="32" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+
+    <!-- DataGrid -->
+    <Style Selector="DataGrid.Standard">
+        <Setter Property="Margin" Value="4" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderBrush" Value="Gray" />
+        <Setter Property="HeadersVisibility" Value="All" />
+        <Setter Property="AutoGenerateColumns" Value="False" />
+        <Setter Property="SelectionMode" Value="Single" />
+        <Setter Property="RowHeaderWidth" Value="24" />
+        <Setter Property="CanUserResizeColumns" Value="True" />
+        <Setter Property="CanUserSortColumns" Value="False" />
+        <Setter Property="GridLinesVisibility" Value="All" />
+    </Style>
+
+    <!-- アイコン -->
+    <Style Selector="mi|MaterialIcon.PageIcon">
+        <Setter Property="Width" Value="20" />
+        <Setter Property="Height" Value="20" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="8,2,0,0" />
+    </Style>
+
+</Styles>

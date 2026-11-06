@@ -1,0 +1,121 @@
+<UserControl
+    x:Class="QBTemplate.Views.Page1"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:mi="using:Material.Icons.Avalonia"
+    xmlns:p="using:QBTemplate"
+    xmlns:loc="using:libQBAvalonia.Localization"
+    mc:Ignorable="d"
+    d:DesignHeight="450"
+    d:DesignWidth="1000">
+    <Grid RowDefinitions="48,*">
+        <StackPanel
+            Grid.Row="0"
+            Margin="{StaticResource MediumLeftMargin}"
+            VerticalAlignment="Center"
+            Orientation="Horizontal">
+            <mi:MaterialIcon Classes="PageIcon" Kind="ViewDashboardOutline" />
+            <TextBlock Classes="PageTitle" Text="{loc:Loc Key={x:Static p:Resources.Title_Page1}}" />
+        </StackPanel>
+        <ScrollViewer Grid.Row="1" Margin="{StaticResource MediumLeftRightMargin}">
+            <StackPanel>
+                <HeaderedContentControl
+                    Classes="GroupBox"
+                    Header="{loc:Loc Key={x:Static p:Resources.Sample_Group_TextInput}}">
+                    <StackPanel>
+                        <DockPanel Margin="4">
+                            <Label Width="110" VerticalContentAlignment="Center" Content="{loc:Loc Key={x:Static p:Resources.Sample_Name}}" />
+                            <TextBox
+                                MaxLength="64"
+                                Watermark="{loc:Loc Key={x:Static p:Resources.Sample_NameWatermark}}"
+                                Text="{Binding Name, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource TrimConverter}}" />
+                        </DockPanel>
+                        <DockPanel Margin="4">
+                            <Label Width="110" VerticalContentAlignment="Center" Content="{loc:Loc Key={x:Static p:Resources.Sample_FilePath}}" />
+                            <Button
+                                DockPanel.Dock="Right"
+                                Classes="CommandPanel"
+                                Command="{Binding SelectFileCommand}"
+                                ToolTip.Tip="{loc:Loc Key={x:Static p:Resources.Common_OpenFile}}">
+                                <mi:MaterialIcon Kind="FolderOpenOutline" Width="18" Height="18" />
+                            </Button>
+                            <TextBox
+                                MaxLength="256"
+                                Text="{Binding FilePath, UpdateSourceTrigger=PropertyChanged}" />
+                        </DockPanel>
+                    </StackPanel>
+                </HeaderedContentControl>
+
+                <HeaderedContentControl
+                    Classes="GroupBox"
+                    Header="{loc:Loc Key={x:Static p:Resources.Sample_Group_Selection}}">
+                    <StackPanel>
+                        <DockPanel Margin="4">
+                            <Label Width="110" VerticalContentAlignment="Center" Content="{loc:Loc Key={x:Static p:Resources.Sample_Page}}" />
+                            <ComboBox
+                                HorizontalAlignment="Left"
+                                Width="160"
+                                SelectedItem="{Binding SelectedPage}"
+                                ItemsSource="{Binding PageChoices}" />
+                        </DockPanel>
+                        <DockPanel Margin="4">
+                            <CheckBox
+                                Width="200"
+                                Margin="8,0,0,0"
+                                Content="{loc:Loc Key={x:Static p:Resources.Sample_EnableOption}}"
+                                IsChecked="{Binding IsOptionEnabled}" />
+                            <Label Width="110" VerticalContentAlignment="Center" Content="{loc:Loc Key={x:Static p:Resources.Sample_OptionDetail}}" />
+                            <TextBox
+                                MaxLength="64"
+                                IsEnabled="{Binding IsOptionEnabled}"
+                                Text="{Binding OptionDetail, UpdateSourceTrigger=PropertyChanged}" />
+                        </DockPanel>
+                        <StackPanel Margin="4" Orientation="Horizontal">
+                            <RadioButton
+                                Margin="8,4,4,4"
+                                Width="100"
+                                GroupName="SortOrder"
+                                Content="{loc:Loc Key={x:Static p:Resources.Sample_SortAscending}}"
+                                IsChecked="{Binding IsAscending}" />
+                            <RadioButton
+                                Margin="4"
+                                Width="100"
+                                GroupName="SortOrder"
+                                Content="{loc:Loc Key={x:Static p:Resources.Sample_SortDescending}}"
+                                IsChecked="{Binding IsAscending, Converter={StaticResource InverseBool}}" />
+                        </StackPanel>
+                        <DockPanel Margin="4">
+                            <Label Width="110" VerticalContentAlignment="Center" Content="{loc:Loc Key={x:Static p:Resources.Sample_Volume}}" />
+                            <TextBlock
+                                Width="40"
+                                DockPanel.Dock="Right"
+                                VerticalAlignment="Center"
+                                TextAlignment="Right"
+                                Text="{Binding Volume}" />
+                            <Slider
+                                Minimum="0"
+                                Maximum="127"
+                                TickFrequency="1"
+                                IsSnapToTickEnabled="True"
+                                Value="{Binding Volume}" />
+                        </DockPanel>
+                    </StackPanel>
+                </HeaderedContentControl>
+
+                <HeaderedContentControl
+                    Classes="GroupBox"
+                    Header="{loc:Loc Key={x:Static p:Resources.Sample_Group_Buttons}}">
+                    <StackPanel Orientation="Horizontal">
+                        <Button
+                            Classes="Action"
+                            Width="120"
+                            Content="{loc:Loc Key={x:Static p:Resources.Title_Command_Clear}}"
+                            Command="{Binding ClearCommand}" />
+                    </StackPanel>
+                </HeaderedContentControl>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

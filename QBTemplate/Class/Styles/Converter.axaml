@@ -1,0 +1,13 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:libQB="using:libQBAvalonia.ValueConverters"
+    xmlns:local="using:QBTemplate.Class.ValueConverters">
+
+    <!-- Converter -->
+    <libQB:InverseBoolConverter x:Key="InverseBool" />
+    <libQB:TrimConverter x:Key="TrimConverter" />
+    <libQB:BaseThemeConverter x:Key="BaseThemeConverter" />
+    <local:FlagConverter x:Key="FlagConverter" />
+
+</ResourceDictionary>

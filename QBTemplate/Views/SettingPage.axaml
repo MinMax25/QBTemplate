@@ -1,0 +1,106 @@
+<UserControl
+    x:Class="QBTemplate.Views.SettingPage"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:mi="using:Material.Icons.Avalonia"
+    xmlns:p="using:QBTemplate"
+    xmlns:loc="using:libQBAvalonia.Localization"
+    xmlns:local="using:QBTemplate.Class"
+    mc:Ignorable="d"
+    d:DesignHeight="1000"
+    d:DesignWidth="1200">
+    <Grid RowDefinitions="48,*">
+        <StackPanel
+            Grid.Row="0"
+            Margin="{StaticResource MediumLeftMargin}"
+            VerticalAlignment="Center"
+            Orientation="Horizontal">
+            <mi:MaterialIcon Classes="PageIcon" Kind="CogOutline" />
+            <TextBlock Classes="PageTitle" Text="{loc:Loc Key={x:Static p:Resources.Setting_PageTitle}}" />
+        </StackPanel>
+        <ScrollViewer Grid.Row="1" Margin="{StaticResource MediumLeftRightMargin}">
+            <StackPanel>
+                <HeaderedContentControl Classes="GroupBox" Header="Theme">
+                    <StackPanel Margin="8" Orientation="Horizontal" HorizontalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton
+                                Margin="4"
+                                Width="80"
+                                GroupName="BaseTheme"
+                                Content="Light"
+                                IsChecked="{Binding Setting.BaseTheme, ConverterParameter=Light, Converter={StaticResource BaseThemeConverter}}" />
+                            <RadioButton
+                                Margin="4"
+                                Width="80"
+                                GroupName="BaseTheme"
+                                Content="Dark"
+                                IsChecked="{Binding Setting.BaseTheme, ConverterParameter=Dark, Converter={StaticResource BaseThemeConverter}}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Label
+                                Width="110"
+                                VerticalContentAlignment="Center"
+                                HorizontalContentAlignment="Center"
+                                Content="{loc:Loc Key={x:Static p:Resources.Setting_AccentColor}}" />
+                            <ComboBox
+                                HorizontalAlignment="Left"
+                                Width="160"
+                                SelectedValue="{Binding Setting.ThemeColor}"
+                                SelectedValueBinding="{Binding Key}"
+                                ItemsSource="{Binding AccentColors}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Border Width="12" Height="12" Margin="0,0,6,0" Background="{Binding Value}" />
+                                            <TextBlock Text="{Binding Key}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Label
+                                Width="100"
+                                VerticalContentAlignment="Center"
+                                HorizontalContentAlignment="Center"
+                                Content="{loc:Loc Key={x:Static p:Resources.Setting_Language}}" />
+                            <ComboBox
+                                Width="180"
+                                SelectedValue="{Binding Setting.Language}"
+                                SelectedValueBinding="{Binding Code}"
+                                ItemsSource="{Binding AvailableLanguages}">
+                                <ComboBox.DataTemplates>
+                                    <DataTemplate DataType="{x:Type local:LanguageGroupHeaderItem}">
+                                        <TextBlock
+                                            Text="{Binding DisplayName}"
+                                            FontWeight="Bold"
+                                            FontSize="10"
+                                            Opacity="0.7" />
+                                    </DataTemplate>
+                                    <DataTemplate DataType="{x:Type loc:LanguageInfo}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Image
+                                                Width="20"
+                                                Height="15"
+                                                Source="{Binding Code, Converter={StaticResource FlagConverter}}"
+                                                Margin="0,0,6,0" />
+                                            <TextBlock Text="{Binding DisplayName}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ComboBox.DataTemplates>
+                                <ComboBox.Styles>
+                                    <!-- グループ見出しは選択できない項目として表示する -->
+                                    <Style Selector="ComboBoxItem">
+                                        <Setter Property="IsEnabled" Value="{Binding IsSelectable}" />
+                                    </Style>
+                                </ComboBox.Styles>
+                            </ComboBox>
+                        </StackPanel>
+                    </StackPanel>
+                </HeaderedContentControl>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

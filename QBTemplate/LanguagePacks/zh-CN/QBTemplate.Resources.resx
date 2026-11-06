@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="Title_Page1" xml:space="preserve">
+    <value>仪表盘</value>
+  </data>
+  <data name="Title_Page2" xml:space="preserve">
+    <value>编辑器</value>
+  </data>
+  <data name="Title_Page3" xml:space="preserve">
+    <value>库</value>
+  </data>
+  <data name="Title_Page4" xml:space="preserve">
+    <value>预览</value>
+  </data>
+  <data name="Title_Page5" xml:space="preserve">
+    <value>关于</value>
+  </data>
+  <data name="MenuHelpAboutCaption" xml:space="preserve">
+    <value>关于 {0}</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>文件 (_F)</value>
+  </data>
+  <data name="File_New" xml:space="preserve">
+    <value>新建 (_N)</value>
+  </data>
+  <data name="File_Open" xml:space="preserve">
+    <value>打开 (_O)</value>
+  </data>
+  <data name="File_Save" xml:space="preserve">
+    <value>保存 (_S)</value>
+  </data>
+  <data name="File_Close" xml:space="preserve">
+    <value>关闭 (_X)</value>
+  </data>
+  <data name="Help" xml:space="preserve">
+    <value>帮助 (_H)</value>
+  </data>
+  <data name="Help_Document" xml:space="preserve">
+    <value>操作说明</value>
+  </data>
+  <data name="Alert_FileNotFound" xml:space="preserve">
+    <value>找不到文件！</value>
+  </data>
+  <data name="Setting_PageTitle" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="Setting_AccentColor" xml:space="preserve">
+    <value>主题色</value>
+  </data>
+  <data name="Setting_Language" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="Button_OK" xml:space="preserve">
+    <value>确定</value>
+  </data>
+  <data name="Button_Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Button_Yes" xml:space="preserve">
+    <value>是</value>
+  </data>
+  <data name="Button_No" xml:space="preserve">
+    <value>否</value>
+  </data>
+  <data name="Title_Dialog_Information" xml:space="preserve">
+    <value>信息</value>
+  </data>
+  <data name="Title_Dialog_Warning" xml:space="preserve">
+    <value>警告</value>
+  </data>
+  <data name="Title_Dialog_Error" xml:space="preserve">
+    <value>错误</value>
+  </data>
+  <data name="Title_Dialog_Confirm" xml:space="preserve">
+    <value>确认</value>
+  </data>
+  <data name="Title_Command_Clear" xml:space="preserve">
+    <value>清除</value>
+  </data>
+  <data name="Common_OpenFile" xml:space="preserve">
+    <value>打开文件</value>
+  </data>
+  <data name="Common_SaveFile" xml:space="preserve">
+    <value>保存文件</value>
+  </data>
+  <data name="BuiltInLanguages" xml:space="preserve">
+    <value>内置语言</value>
+  </data>
+  <data name="LanguagePacks" xml:space="preserve">
+    <value>语言包</value>
+  </data>
+</root>

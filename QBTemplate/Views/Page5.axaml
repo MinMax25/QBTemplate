@@ -1,0 +1,75 @@
+<UserControl
+    x:Class="QBTemplate.Views.Page5"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:mi="using:Material.Icons.Avalonia"
+    xmlns:p="using:QBTemplate"
+    xmlns:loc="using:libQBAvalonia.Localization"
+    mc:Ignorable="d"
+    d:DesignHeight="450"
+    d:DesignWidth="1000">
+    <Grid RowDefinitions="48,*">
+        <StackPanel
+            Grid.Row="0"
+            Margin="{StaticResource MediumLeftMargin}"
+            VerticalAlignment="Center"
+            Orientation="Horizontal">
+            <mi:MaterialIcon Classes="PageIcon" Kind="InformationOutline" />
+            <TextBlock Classes="PageTitle" Text="{loc:Loc Key={x:Static p:Resources.Title_Page5}}" />
+        </StackPanel>
+        <ScrollViewer Grid.Row="1" Margin="{StaticResource MediumLeftRightMargin}">
+            <StackPanel>
+                <HeaderedContentControl
+                    Classes="GroupBox"
+                    Header="{loc:Loc Key={x:Static p:Resources.Sample_Group_Expander}}">
+                    <StackPanel>
+                        <Expander Margin="4" IsExpanded="True" HorizontalAlignment="Stretch" Header="{loc:Loc Key={x:Static p:Resources.Sample_Details}}">
+                            <TextBlock Margin="12,8" Text="{loc:Loc Key={x:Static p:Resources.Sample_ContentText}}" />
+                        </Expander>
+                        <Expander Margin="4" IsExpanded="False" HorizontalAlignment="Stretch" Header="{loc:Loc Key={x:Static p:Resources.Sample_Details}}">
+                            <TextBlock Margin="12,8" Text="{loc:Loc Key={x:Static p:Resources.Sample_ContentText}}" />
+                        </Expander>
+                    </StackPanel>
+                </HeaderedContentControl>
+                <HeaderedContentControl
+                    Classes="GroupBox"
+                    Header="{loc:Loc Key={x:Static p:Resources.Sample_Group_Tile}}">
+                    <WrapPanel>
+                        <Border Width="120" Height="120" Margin="4" Background="{DynamicResource SystemAccentColor}">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock FontSize="{StaticResource XLargeFontSize}" HorizontalAlignment="Center" Text="1" />
+                                <TextBlock HorizontalAlignment="Center" Text="{loc:Loc Key={x:Static p:Resources.Sample_Tile}}" />
+                            </StackPanel>
+                        </Border>
+                        <Border Width="120" Height="120" Margin="4" Background="{DynamicResource SystemAccentColorDark1}">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock FontSize="{StaticResource XLargeFontSize}" HorizontalAlignment="Center" Text="2" />
+                                <TextBlock HorizontalAlignment="Center" Text="{loc:Loc Key={x:Static p:Resources.Sample_Tile}}" />
+                            </StackPanel>
+                        </Border>
+                        <Border Width="120" Height="120" Margin="4" Background="{DynamicResource SystemAccentColorDark2}">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock FontSize="{StaticResource XLargeFontSize}" HorizontalAlignment="Center" Text="3" />
+                                <TextBlock HorizontalAlignment="Center" Text="{loc:Loc Key={x:Static p:Resources.Sample_Tile}}" />
+                            </StackPanel>
+                        </Border>
+                    </WrapPanel>
+                </HeaderedContentControl>
+                <HeaderedContentControl
+                    Classes="GroupBox"
+                    Header="{loc:Loc Key={x:Static p:Resources.Sample_Group_Tab}}">
+                    <TabControl Margin="4" Height="140">
+                        <TabItem Header="{loc:Loc Key={x:Static p:Resources.Sample_Tab1}}">
+                            <TextBlock Margin="12,8" Text="{loc:Loc Key={x:Static p:Resources.Sample_ContentText}}" />
+                        </TabItem>
+                        <TabItem Header="{loc:Loc Key={x:Static p:Resources.Sample_Tab2}}">
+                            <TextBlock Margin="12,8" Text="{loc:Loc Key={x:Static p:Resources.Sample_ContentText}}" />
+                        </TabItem>
+                    </TabControl>
+                </HeaderedContentControl>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

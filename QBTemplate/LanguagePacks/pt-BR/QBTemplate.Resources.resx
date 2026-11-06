@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="Title_Page1" xml:space="preserve">
+    <value>Painel</value>
+  </data>
+  <data name="Title_Page2" xml:space="preserve">
+    <value>Editor</value>
+  </data>
+  <data name="Title_Page3" xml:space="preserve">
+    <value>Biblioteca</value>
+  </data>
+  <data name="Title_Page4" xml:space="preserve">
+    <value>Visualização</value>
+  </data>
+  <data name="Title_Page5" xml:space="preserve">
+    <value>Sobre</value>
+  </data>
+  <data name="MenuHelpAboutCaption" xml:space="preserve">
+    <value>Sobre {0}</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>Arquivo (_F)</value>
+  </data>
+  <data name="File_New" xml:space="preserve">
+    <value>Novo (_N)</value>
+  </data>
+  <data name="File_Open" xml:space="preserve">
+    <value>Abrir (_O)</value>
+  </data>
+  <data name="File_Save" xml:space="preserve">
+    <value>Salvar (_S)</value>
+  </data>
+  <data name="File_Close" xml:space="preserve">
+    <value>Fechar (_X)</value>
+  </data>
+  <data name="Help" xml:space="preserve">
+    <value>Ajuda (_H)</value>
+  </data>
+  <data name="Help_Document" xml:space="preserve">
+    <value>Documento</value>
+  </data>
+  <data name="Alert_FileNotFound" xml:space="preserve">
+    <value>Arquivo não encontrado!</value>
+  </data>
+  <data name="Setting_PageTitle" xml:space="preserve">
+    <value>Configurações</value>
+  </data>
+  <data name="Setting_AccentColor" xml:space="preserve">
+    <value>Cor de destaque</value>
+  </data>
+  <data name="Setting_Language" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="Button_OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Button_Cancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="Button_Yes" xml:space="preserve">
+    <value>Sim</value>
+  </data>
+  <data name="Button_No" xml:space="preserve">
+    <value>Não</value>
+  </data>
+  <data name="Title_Dialog_Information" xml:space="preserve">
+    <value>Informação</value>
+  </data>
+  <data name="Title_Dialog_Warning" xml:space="preserve">
+    <value>Aviso</value>
+  </data>
+  <data name="Title_Dialog_Error" xml:space="preserve">
+    <value>Erro</value>
+  </data>
+  <data name="Title_Dialog_Confirm" xml:space="preserve">
+    <value>Confirmar</value>
+  </data>
+  <data name="Title_Command_Clear" xml:space="preserve">
+    <value>Limpar</value>
+  </data>
+  <data name="Common_OpenFile" xml:space="preserve">
+    <value>Abrir arquivo</value>
+  </data>
+  <data name="Common_SaveFile" xml:space="preserve">
+    <value>Salvar arquivo</value>
+  </data>
+  <data name="BuiltInLanguages" xml:space="preserve">
+    <value>Idiomas Integrados</value>
+  </data>
+  <data name="LanguagePacks" xml:space="preserve">
+    <value>Pacotes de Idioma</value>
+  </data>
+</root>

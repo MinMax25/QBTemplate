@@ -1,0 +1,87 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>QBTemplate 操作ガイド</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+    <!-- 上部タイトルバー -->
+    <header>
+        <img src="../image/QB.png" />
+        QBTemplate 操作ガイド
+    </header>
+
+    <!-- 中央エリア -->
+    <div class="main">
+        <!-- 左サイドバー -->
+        <div class="root" id="sidebar">
+            <h1>インデックス</h1>
+            <ul>
+                <!-- はじめに -->
+                <li>
+                    <a href="intro.html" target="contents">はじめに</a>
+                    <ul>
+                        <li><a href="intro.html#system-requirements" target="contents">システム要件</a></li>
+                        <li><a href="intro.html#overview" target="contents">概要</a></li>
+                        <li><a href="intro.html#disclaimer" target="contents">免責事項</a></li>
+                    </ul>
+                </li>
+
+                <!-- インストール -->
+                <li><a href="install.html" target="contents">インストール、アンインストール</a></li>
+
+                <!-- 設定 -->
+                <li>
+                    <a href="setting.html" target="contents">設定</a>
+                    <ul>
+                        <li><a href="setting.html#theme" target="contents">テーマを設定する</a></li>
+                        <li><a href="setting.html#language" target="contents">言語を設定する</a></li>
+                    </ul>
+                </li>
+
+                <!-- メニュー -->
+                <li>
+                    <a href="menu.html" target="contents">メニュー</a>
+                    <ul>
+                        <li><a href="menu.html#file-menu" target="contents">ファイルメニュー</a></li>
+                        <li><a href="menu.html#help-menu" target="contents">ヘルプメニュー</a></li>
+                    </ul>
+                </li>
+
+                <!-- ページ -->
+                <li>
+                    <a href="pages.html" target="contents">ページ</a>
+                    <ul>
+                        <li><a href="pages.html#page1" target="contents">Dashboard</a></li>
+                        <li><a href="pages.html#page2" target="contents">Editor</a></li>
+                        <li><a href="pages.html#page3" target="contents">Library</a></li>
+                        <li><a href="pages.html#page4" target="contents">Preview</a></li>
+                        <li><a href="pages.html#page5" target="contents">About</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <!-- 右側コンテンツ -->
+        <div class="contents">
+            <iframe name="contents" src="intro.html"></iframe>
+        </div>
+
+        <!-- サイドバー開閉ボタン -->
+        <button id="toggleSidebar">☰</button>
+    </div>
+
+    <!-- フッター -->
+    <footer>
+        <p><small>&copy; 2026 QBTemplate</small></p>
+    </footer>
+
+    <script src="../layout.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>メニュー</title>
+    <link rel="stylesheet" href="../content.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>メニュー</h1>
+        <p>
+            上部メニューバーには「File」「Help」の2項目があります。
+        </p>
+
+        <h2 id="file-menu">ファイルメニュー</h2>
+        <p>「File」には、次の4項目があります。</p>
+        <div class="image-wrapper">
+            <img src="image/menu_pic_1.png" alt="Fileメニューの表示例" width="650" height="400" />
+        </div>
+        <ul>
+            <li>New：新規作成（現時点では未実装）</li>
+            <li>Open：ファイルを開くダイアログを表示します（ファイル選択後の読み込み処理は未実装）</li>
+            <li>Save：ファイルを保存するダイアログを表示します（ファイル選択後の保存処理は未実装）</li>
+            <li>Close：アプリケーションを終了します</li>
+        </ul>
+        <p class="note">
+            Open／Saveはダイアログ表示までの土台のみを実装しています。実際のファイル入出力は、今後の機能実装に合わせて追加してください。
+        </p>
+
+        <h2 id="help-menu">ヘルプメニュー</h2>
+        <p>「Help」には、次の2項目があります。</p>
+        <div class="image-wrapper">
+            <img src="image/menu_pic_2.png" alt="Helpメニューの表示例" width="650" height="400" />
+        </div>
+        <ul>
+            <li>Document：この操作ガイドを既定のブラウザで開きます</li>
+            <li>About QBTemplate：バージョン情報ダイアログを表示します</li>
+        </ul>
+    </div>
+</body>
+
+</html>
