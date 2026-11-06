@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Collections;
 using Avalonia.Controls;
 using Avalonia.Xaml.Interactivity;
+using QBTemplate.Class;
 
 namespace QBTemplate.Class.Behaviors
 {
@@ -11,16 +12,16 @@ namespace QBTemplate.Class.Behaviors
 
         #region StyledProperty
 
-        // 全てのグループを展開するかどうか
-        public static readonly StyledProperty<bool> IsExpandedProperty =
-            AvaloniaProperty.Register<DataGridGroupExpandBehavior, bool>(nameof(IsExpanded));
+        // 全てのグループを展開／折りたたむ要求。新しい要求が設定されるたびに実行する
+        public static readonly StyledProperty<GroupExpandRequest> RequestProperty =
+            AvaloniaProperty.Register<DataGridGroupExpandBehavior, GroupExpandRequest>(nameof(Request));
 
         #endregion
 
-        public bool IsExpanded
+        public GroupExpandRequest Request
         {
-            get => GetValue(IsExpandedProperty);
-            set => SetValue(IsExpandedProperty, value);
+            get => GetValue(RequestProperty);
+            set => SetValue(RequestProperty, value);
         }
 
         #endregion
@@ -33,9 +34,9 @@ namespace QBTemplate.Class.Behaviors
         {
             base.OnPropertyChanged(change);
 
-            if (change.Property == IsExpandedProperty)
+            if (change.Property == RequestProperty && change.GetNewValue<GroupExpandRequest>() is GroupExpandRequest request)
             {
-                UpdateExpanders(change.GetNewValue<bool>());
+                UpdateExpanders(request.IsExpanded);
             }
         }
 

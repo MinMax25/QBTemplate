@@ -48,9 +48,9 @@ namespace QBTemplate.ViewModels
         [NotifyCanExecuteChangedFor(nameof(DeleteCommand))]
         private SampleItem selectedItem;
 
-        // 全グループを展開するか。DataGridGroupExpandBehaviorへバインドする
+        // 全グループの展開／折りたたみ要求。DataGridGroupExpandBehaviorへバインドする
         [ObservableProperty]
-        private bool isGroupExpanded;
+        private GroupExpandRequest groupExpandRequest;
 
         #endregion
 
@@ -125,13 +125,13 @@ namespace QBTemplate.ViewModels
         [RelayCommand]
         private void ExpandAll()
         {
-            IsGroupExpanded = true;
+            GroupExpandRequest = new GroupExpandRequest(true);
         }
 
         [RelayCommand]
         private void ShrinkAll()
         {
-            IsGroupExpanded = false;
+            GroupExpandRequest = new GroupExpandRequest(false);
         }
 
         #endregion

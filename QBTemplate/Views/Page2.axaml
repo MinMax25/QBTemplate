@@ -51,7 +51,7 @@
                     ItemsSource="{Binding ItemsView}"
                     SelectedItem="{Binding SelectedItem}">
                     <bh:Interaction.Behaviors>
-                        <bhlocal:DataGridGroupExpandBehavior IsExpanded="{Binding IsGroupExpanded}" />
+                        <bhlocal:DataGridGroupExpandBehavior Request="{Binding GroupExpandRequest}" />
                     </bh:Interaction.Behaviors>
                     <DataGrid.ContextMenu>
                         <ContextMenu IsEnabled="{Binding IsCommandEnabled}">

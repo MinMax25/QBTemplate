@@ -62,6 +62,11 @@
         <Setter Property="GridLinesVisibility" Value="All" />
     </Style>
 
+    <!-- DataGridのグループ行: アクセントを20%で背景へ重ねた色(ThemeSelectorServiceが設定する) -->
+    <Style Selector="DataGridRowGroupHeader">
+        <Setter Property="Background" Value="{DynamicResource QBGroupRowBackground}" />
+    </Style>
+
     <!-- アイコン -->
     <Style Selector="mi|MaterialIcon.PageIcon">
         <Setter Property="Width" Value="20" />

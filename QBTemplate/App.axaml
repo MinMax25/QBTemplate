@@ -7,6 +7,43 @@
 
     <Application.Resources>
         <ResourceDictionary>
+            <!-- WPF版に合わせ、入力欄・ComboBox・DataGrid見出し・Expander本文の背景はページ背景と同じ色にし、Expander見出しはアクセント色にする -->
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Dark">
+                    <Color x:Key="QBInputBackground">#252525</Color>
+                    <SolidColorBrush x:Key="TextControlBackground" Color="{StaticResource QBInputBackground}" />
+                    <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="{StaticResource QBInputBackground}" />
+                    <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="{StaticResource QBInputBackground}" />
+                    <SolidColorBrush x:Key="ComboBoxBackground" Color="{StaticResource QBInputBackground}" />
+                    <SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="{StaticResource QBInputBackground}" />
+                    <SolidColorBrush x:Key="ComboBoxBackgroundPressed" Color="{StaticResource QBInputBackground}" />
+                    <SolidColorBrush x:Key="ComboBoxBackgroundFocused" Color="{StaticResource QBInputBackground}" />
+                    <SolidColorBrush x:Key="DataGridColumnHeaderBackgroundBrush" Color="{StaticResource QBInputBackground}" />
+                    <SolidColorBrush x:Key="ExpanderHeaderBackground" Color="{DynamicResource SystemAccentColor}" />
+                    <SolidColorBrush x:Key="ExpanderHeaderBackgroundPointerOver" Color="{DynamicResource SystemAccentColor}" />
+                    <SolidColorBrush x:Key="ExpanderHeaderBackgroundPressed" Color="{DynamicResource SystemAccentColor}" />
+                    <SolidColorBrush x:Key="ExpanderHeaderForeground" Color="White" />
+                    <SolidColorBrush x:Key="ExpanderContentBackground" Color="{StaticResource QBInputBackground}" />
+                    <SolidColorBrush x:Key="ExpanderContentBorderBrush" Color="{DynamicResource SystemAccentColor}" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Light">
+                    <Color x:Key="QBInputBackground">#FFFFFF</Color>
+                    <SolidColorBrush x:Key="TextControlBackground" Color="{StaticResource QBInputBackground}" />
+                    <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="{StaticResource QBInputBackground}" />
+                    <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="{StaticResource QBInputBackground}" />
+                    <SolidColorBrush x:Key="ComboBoxBackground" Color="{StaticResource QBInputBackground}" />
+                    <SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="{StaticResource QBInputBackground}" />
+                    <SolidColorBrush x:Key="ComboBoxBackgroundPressed" Color="{StaticResource QBInputBackground}" />
+                    <SolidColorBrush x:Key="ComboBoxBackgroundFocused" Color="{StaticResource QBInputBackground}" />
+                    <SolidColorBrush x:Key="DataGridColumnHeaderBackgroundBrush" Color="{StaticResource QBInputBackground}" />
+                    <SolidColorBrush x:Key="ExpanderHeaderBackground" Color="{DynamicResource SystemAccentColor}" />
+                    <SolidColorBrush x:Key="ExpanderHeaderBackgroundPointerOver" Color="{DynamicResource SystemAccentColor}" />
+                    <SolidColorBrush x:Key="ExpanderHeaderBackgroundPressed" Color="{DynamicResource SystemAccentColor}" />
+                    <SolidColorBrush x:Key="ExpanderHeaderForeground" Color="White" />
+                    <SolidColorBrush x:Key="ExpanderContentBackground" Color="{StaticResource QBInputBackground}" />
+                    <SolidColorBrush x:Key="ExpanderContentBorderBrush" Color="{DynamicResource SystemAccentColor}" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceInclude Source="/Styles/_FontSizes.axaml" />
                 <ResourceInclude Source="/Styles/_Thickness.axaml" />

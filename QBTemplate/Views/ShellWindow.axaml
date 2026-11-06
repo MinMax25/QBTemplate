@@ -38,9 +38,20 @@
             DisplayMode="CompactInline"
             CompactPaneLength="48"
             OpenPaneLength="240"
+            PaneBackground="{DynamicResource QBNavPaneBackground}"
             IsPaneOpen="{Binding IsPaneOpen, Mode=TwoWay}">
             <SplitView.Pane>
-                <Grid RowDefinitions="Auto,*,Auto">
+                <Grid RowDefinitions="Auto,*,Auto" TextElement.Foreground="White">
+                    <Grid.Styles>
+                        <!-- ペインはテーマに関わらず暗い色のため、アイコンは常に白にする -->
+                        <Style Selector="mi|MaterialIcon">
+                            <Setter Property="Foreground" Value="White" />
+                        </Style>
+                        <!-- 選択項目はアクセントを80%で重ねた色にする(Fluentの既定の選択色より具体的なセレクターで上書きする) -->
+                        <Style Selector="ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter, ListBoxItem:selected:pointerover /template/ ContentPresenter#PART_ContentPresenter, ListBoxItem:selected:pressed /template/ ContentPresenter#PART_ContentPresenter">
+                            <Setter Property="Background" Value="{DynamicResource QBNavSelectedBackground}" />
+                        </Style>
+                    </Grid.Styles>
                     <Button
                         Grid.Row="0"
                         Width="48"

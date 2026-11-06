@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Media;
 using Avalonia.Styling;
 using Avalonia.Themes.Fluent;
@@ -27,6 +28,16 @@ namespace QBTemplate.Services
             ["Indigo"] = Color.Parse("#6B69D6"),
         };
 
+        private const double AccentOpacity = 0.8;
+
+        private const double GroupRowOpacity = 0.2;
+
+        private static readonly Color DarkBackground = Color.Parse("#252525");
+
+        private static readonly Color LightBackground = Colors.White;
+
+        private static readonly Color NavPaneColor = Color.Parse("#444444");
+
         #region Methods
 
         // アプリケーションのテーマ（Dark/Light）とアクセントカラーを変更
@@ -51,8 +62,41 @@ namespace QBTemplate.Services
                 return;
             }
 
-            fluent.Palettes[ThemeVariant.Light] = new ColorPaletteResources { Accent = color };
-            fluent.Palettes[ThemeVariant.Dark] = new ColorPaletteResources { Accent = color };
+            // WPF版(MahApps.Metro)の配色に合わせる。MahApps.Metroのアクセントは、背景に80%で重ねた色として描画される
+            fluent.Palettes[ThemeVariant.Light] = CreatePalette(color, LightBackground);
+            fluent.Palettes[ThemeVariant.Dark] = CreatePalette(color, DarkBackground);
+            SetGroupRowBackground(application, ThemeVariant.Light, color, LightBackground);
+            SetGroupRowBackground(application, ThemeVariant.Dark, color, DarkBackground);
+
+            // ナビゲーションペインはテーマに関わらず暗いグレーで、選択項目はその上にアクセントを80%で重ねる
+            application.Resources["QBNavPaneBackground"] = new SolidColorBrush(NavPaneColor);
+            application.Resources["QBNavSelectedBackground"] = new SolidColorBrush(Blend(color, NavPaneColor, AccentOpacity));
+        }
+
+        // DataGridのグループ行の色。MahApps.Metroと同様に、アクセントを20%で背景へ重ねた色にする
+        private static void SetGroupRowBackground(Application application, ThemeVariant variant, Color accent, Color background)
+        {
+            if (application.Resources.ThemeDictionaries.TryGetValue(variant, out var dictionary) && dictionary is ResourceDictionary resources)
+            {
+                resources["QBGroupRowBackground"] = new SolidColorBrush(Blend(accent, background, GroupRowOpacity));
+            }
+        }
+
+        private static ColorPaletteResources CreatePalette(Color accent, Color background)
+        {
+            return new ColorPaletteResources
+            {
+                Accent = Blend(accent, background, AccentOpacity),
+                RegionColor = background,
+            };
+        }
+
+        // foregroundをopacityでbackgroundへ重ねた色を返す
+        private static Color Blend(Color foreground, Color background, double opacity)
+        {
+            byte Mix(byte f, byte b) => (byte)Math.Round((f * opacity) + (b * (1 - opacity)));
+
+            return Color.FromRgb(Mix(foreground.R, background.R), Mix(foreground.G, background.G), Mix(foreground.B, background.B));
         }
 
         #endregion
