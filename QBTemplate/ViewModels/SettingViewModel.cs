@@ -22,6 +22,25 @@ namespace QBTemplate.ViewModels
             }
         }
 
+        // 言語コンボの選択値。ComboBoxは選択の再構築中にnullや見出し項目の空文字を書き込むことがあるため、
+        // それらは設定へ反映せず、通知を出してコンボの選択を現在の言語へ戻す
+        public string SelectedLanguageCode
+        {
+            get
+            {
+                return Setting.Language;
+            }
+            set
+            {
+                if (!string.IsNullOrEmpty(value))
+                {
+                    Setting.Language = value;
+                }
+
+                OnPropertyChanged();
+            }
+        }
+
         // 利用可能なアクセントカラーのリスト
         public Dictionary<string, Brush> AccentColors { get; set; }
 

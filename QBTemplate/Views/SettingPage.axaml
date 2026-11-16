@@ -68,7 +68,7 @@
                                 Content="{loc:Loc Key={x:Static p:Resources.Setting_Language}}" />
                             <ComboBox
                                 Width="180"
-                                SelectedValue="{Binding Setting.Language}"
+                                SelectedValue="{Binding SelectedLanguageCode}"
                                 SelectedValueBinding="{Binding Code}"
                                 ItemsSource="{Binding AvailableLanguages}">
                                 <ComboBox.DataTemplates>

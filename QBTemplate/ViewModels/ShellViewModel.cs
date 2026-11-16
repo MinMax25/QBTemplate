@@ -137,7 +137,7 @@ namespace QBTemplate.ViewModels
         private void ShowDocument()
         {
             string baseDir = AppDomain.CurrentDomain.BaseDirectory;
-            string language = SettingService.Language;
+            string language = string.IsNullOrEmpty(SettingService.Language) ? "en-US" : SettingService.Language;
 
             // 組み込み言語(ja-JP/en-US)のドキュメントはResources配下、
             // それ以外(言語パック)のドキュメントはLanguages/{culture}/Manual配下に置く。
