@@ -84,11 +84,18 @@ namespace QBTemplate.Class.Services
 
             // 言語コードだけが不正な場合は、ほかの設定を維持したままen-USへ戻す。
             // 言語パックの有無(M-4)とは別に、コード自体が文化名として成立するかだけを見る
+            // コードが有効でも、アプリで利用できない言語(無効化した外部言語パック等)はen-USへ戻す
             string invalidLanguage = null;
+            string unavailableLanguage = null;
             var language = settings.Language;
             if (!IsValidLanguageCode(language))
             {
                 invalidLanguage = language;
+                language = DefaultLanguage;
+            }
+            else if (!IsAvailableLanguage(language))
+            {
+                unavailableLanguage = language;
                 language = DefaultLanguage;
             }
 
@@ -103,11 +110,12 @@ namespace QBTemplate.Class.Services
 
             isLoaded = true;
 
-            return new SettingLoadReport(result.BackupPath, invalidLanguage);
+            return new SettingLoadReport(result.BackupPath, invalidLanguage, unavailableLanguage,
+                libQBAvalonia.Localization.LocalizationManager.Instance.LanguagePackErrors);
         }
 
         // 言語コードが、実在する文化名または登録済みの言語パックのコードか。
-        // パックの読み込み可否の検証は含めない
+        // アプリで利用できるか(IsAvailableLanguage)とは区別する
         public static bool IsValidLanguageCode(string languageCode)
         {
             if (string.IsNullOrWhiteSpace(languageCode))
@@ -130,6 +138,13 @@ namespace QBTemplate.Class.Services
             {
                 return false;
             }
+        }
+
+        // 内蔵言語または検証済みの外部言語パックとして、アプリで利用できる言語か
+        public static bool IsAvailableLanguage(string languageCode)
+        {
+            return libQBAvalonia.Localization.LocalizationManager.Instance.AvailableLanguages
+                .Any(l => string.Equals(l.Code, languageCode, StringComparison.OrdinalIgnoreCase));
         }
 
         // 指定カルチャを各Resxおよびスレッドカルチャへ反映し、LocalizationManager経由で

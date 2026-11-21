@@ -618,6 +618,42 @@ namespace QBTemplate {
         }
         
         /// <summary>
+        ///   Language_Notice_LanguageUnavailable に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Language_Notice_LanguageUnavailable {
+            get {
+                return ResourceManager.GetString("Language_Notice_LanguageUnavailable", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Language_Notice_LanguagePackDisabled に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Language_Notice_LanguagePackDisabled {
+            get {
+                return ResourceManager.GetString("Language_Notice_LanguagePackDisabled", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Language_Notice_PackErrors に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Language_Notice_PackErrors {
+            get {
+                return ResourceManager.GetString("Language_Notice_PackErrors", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Language_Notice_PackErrorItem に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Language_Notice_PackErrorItem {
+            get {
+                return ResourceManager.GetString("Language_Notice_PackErrorItem", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   The settings file could not be read, so the application cannot start. The file was not changed. に類似しているローカライズされた文字列を検索します。
         /// </summary>
         public static string Setting_Error_ReadFailed {

@@ -171,6 +171,20 @@ The original file was saved as:
   <data name="Setting_Notice_LanguageInvalid" xml:space="preserve">
     <value>The saved language setting &quot;{0}&quot; is not valid, so English (en-US) is used. Other settings were not changed.</value>
   </data>
+  <data name="Language_Notice_LanguageUnavailable" xml:space="preserve">
+    <value>The saved language &quot;{0}&quot; is not available, so English (en-US) is used. Other settings were not changed.</value>
+  </data>
+  <data name="Language_Notice_LanguagePackDisabled" xml:space="preserve">
+    <value>The saved language &quot;{0}&quot; is provided by a language pack that could not be loaded, so English (en-US) is used. Other settings were not changed.</value>
+  </data>
+  <data name="Language_Notice_PackErrors" xml:space="preserve">
+    <value>Some language packs were invalid and were not loaded. The application started normally. The files were not changed, so please check and fix them.</value>
+  </data>
+  <data name="Language_Notice_PackErrorItem" xml:space="preserve">
+    <value>Language: {0}
+File: {1}
+Cause: {2}</value>
+  </data>
   <data name="Setting_Error_ReadFailed" xml:space="preserve">
     <value>The settings file could not be read, so the application cannot start. The file was not changed.
 

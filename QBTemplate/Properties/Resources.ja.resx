@@ -171,6 +171,20 @@
   <data name="Setting_Notice_LanguageInvalid" xml:space="preserve">
     <value>保存されていた言語設定&quot;{0}&quot;が不正なため、英語(en-US)を使用します。ほかの設定は変更していません。</value>
   </data>
+  <data name="Language_Notice_LanguageUnavailable" xml:space="preserve">
+    <value>保存されていた言語&quot;{0}&quot;は利用できないため、英語(en-US)を使用します。ほかの設定は変更していません。</value>
+  </data>
+  <data name="Language_Notice_LanguagePackDisabled" xml:space="preserve">
+    <value>保存されていた言語&quot;{0}&quot;の言語パックを読み込めなかったため、英語(en-US)を使用します。ほかの設定は変更していません。</value>
+  </data>
+  <data name="Language_Notice_PackErrors" xml:space="preserve">
+    <value>不正な言語パックがあったため、読み込まずに起動しました。ファイルは変更していません。内容を確認して修正してください。</value>
+  </data>
+  <data name="Language_Notice_PackErrorItem" xml:space="preserve">
+    <value>言語: {0}
+ファイル: {1}
+原因: {2}</value>
+  </data>
   <data name="Setting_Error_ReadFailed" xml:space="preserve">
     <value>設定ファイルを読み込めないため、アプリケーションを起動できません。ファイルは変更していません。
 

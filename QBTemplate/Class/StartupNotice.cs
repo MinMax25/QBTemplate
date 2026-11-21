@@ -76,7 +76,35 @@ namespace QBTemplate.Class
             return Format(() => QBTemplate.Resources.Setting_Notice_LanguageInvalid, languageCode);
         }
 
-        // 読み込みの結果として通知すべき内容。通知不要ならnull
+        // 利用できない言語(存在しない言語など)のため、en-USへ戻した旨
+        public static string UnavailableLanguage(string languageCode)
+        {
+            return Format(() => QBTemplate.Resources.Language_Notice_LanguageUnavailable, languageCode);
+        }
+
+        // 保存済みの言語を提供する外部言語パックを無効化したため、en-USへ戻した旨
+        public static string DisabledPackLanguage(string languageCode)
+        {
+            return Format(() => QBTemplate.Resources.Language_Notice_LanguagePackDisabled, languageCode);
+        }
+
+        // 無効化した外部言語パックの一覧(言語フォルダ・問題のあるパス・原因)。起動は継続した旨を含む
+        public static string PackErrors(IReadOnlyList<LanguagePackError> errors)
+        {
+            var lines = new List<string> { LocalizationManager.Instance.Require(() => QBTemplate.Resources.Language_Notice_PackErrors) };
+
+            foreach (var error in errors)
+            {
+                lines.Add(string.Empty);
+                lines.Add(Format(() => QBTemplate.Resources.Language_Notice_PackErrorItem, error.FolderName, error.Path, error.Reason));
+            }
+
+            return string.Join(Environment.NewLine, lines);
+        }
+
+        // 読み込みの結果として通知すべき内容。通知不要ならnull。
+        // 複数の事象は1つの通知にまとめる。言語のフォールバック理由が無効化した外部言語パックと
+        // 同じ場合は、原因を誤解させないよう「パックの無効化」の文言で1回だけ伝える
         public static string FromReport(string filePath, SettingLoadReport report)
         {
             var messages = new List<string>();
@@ -86,9 +114,20 @@ namespace QBTemplate.Class
                 messages.Add(InvalidFile(filePath, report.BackupPath));
             }
 
-            if (report.IsLanguageInvalid)
+            var fallbackCode = report.InvalidLanguage ?? report.UnavailableLanguage;
+            if (fallbackCode != null)
             {
-                messages.Add(InvalidLanguage(report.InvalidLanguage));
+                var isDisabledPack = report.HasPackErrors
+                    && report.PackErrors.Any(e => string.Equals(e.FolderName, fallbackCode, StringComparison.OrdinalIgnoreCase));
+
+                messages.Add(isDisabledPack ? DisabledPackLanguage(fallbackCode)
+                    : report.IsLanguageInvalid ? InvalidLanguage(fallbackCode)
+                    : UnavailableLanguage(fallbackCode));
+            }
+
+            if (report.HasPackErrors)
+            {
+                messages.Add(PackErrors(report.PackErrors));
             }
 
             return messages.Count == 0 ? null : string.Join(Environment.NewLine + Environment.NewLine, messages);
