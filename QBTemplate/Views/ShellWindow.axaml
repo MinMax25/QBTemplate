@@ -5,7 +5,6 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:mi="using:Material.Icons.Avalonia"
-    xmlns:p="using:QBTemplate"
     xmlns:loc="using:libQBAvalonia.Localization"
     xmlns:vm="using:QBTemplate.ViewModels"
     xmlns:progress="using:libQBAvalonia.ProgressServices"
@@ -20,16 +19,16 @@
     Height="800">
     <Grid RowDefinitions="Auto,*" Background="{DynamicResource QBWorkspaceBackground}">
         <Menu Grid.Row="0" Focusable="False" Background="{DynamicResource QBNavPaneBackground}">
-            <MenuItem Header="{loc:Loc Key={x:Static p:Resources.File}}">
-                <MenuItem Header="{loc:Loc Key={x:Static p:Resources.File_New}}" Command="{Binding NewFileCommand}" />
+            <MenuItem Header="{loc:Loc Key=QBTemplate.Resources.File}">
+                <MenuItem Header="{loc:Loc Key=QBTemplate.Resources.File_New}" Command="{Binding NewFileCommand}" />
                 <Separator />
-                <MenuItem Header="{loc:Loc Key={x:Static p:Resources.File_Open}}" Command="{Binding OpenFileCommand}" />
-                <MenuItem Header="{loc:Loc Key={x:Static p:Resources.File_Save}}" Command="{Binding SaveFileCommand}" />
+                <MenuItem Header="{loc:Loc Key=QBTemplate.Resources.File_Open}" Command="{Binding OpenFileCommand}" />
+                <MenuItem Header="{loc:Loc Key=QBTemplate.Resources.File_Save}" Command="{Binding SaveFileCommand}" />
                 <Separator />
-                <MenuItem Header="{loc:Loc Key={x:Static p:Resources.File_Close}}" Command="{Binding CloseCommand}" />
+                <MenuItem Header="{loc:Loc Key=QBTemplate.Resources.File_Close}" Command="{Binding CloseCommand}" />
             </MenuItem>
-            <MenuItem Header="{loc:Loc Key={x:Static p:Resources.Help}}">
-                <MenuItem Header="{loc:Loc Key={x:Static p:Resources.Help_Document}}" Command="{Binding ShowDocumentCommand}" />
+            <MenuItem Header="{loc:Loc Key=QBTemplate.Resources.Help}">
+                <MenuItem Header="{loc:Loc Key=QBTemplate.Resources.Help_Document}" Command="{Binding ShowDocumentCommand}" />
                 <MenuItem Header="{Binding AboutCaption}" Command="{Binding ShowAboutCommand}" />
             </MenuItem>
         </Menu>

@@ -5,7 +5,6 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:mi="using:Material.Icons.Avalonia"
-    xmlns:p="using:QBTemplate"
     xmlns:loc="using:libQBAvalonia.Localization"
     mc:Ignorable="d"
     d:DesignHeight="450"
@@ -17,16 +16,16 @@
             VerticalAlignment="Center"
             Orientation="Horizontal">
             <mi:MaterialIcon Classes="PageIcon" Kind="Monitor" />
-            <TextBlock Classes="PageTitle" Text="{loc:Loc Key={x:Static p:Resources.Title_Page4}}" />
+            <TextBlock Classes="PageTitle" Text="{loc:Loc Key=QBTemplate.Resources.Title_Page4}" />
         </StackPanel>
         <ScrollViewer Grid.Row="1" Margin="{StaticResource MediumLeftRightMargin}">
             <StackPanel VerticalAlignment="Top">
             <HeaderedContentControl
                 Classes="GroupBox"
-                Header="{loc:Loc Key={x:Static p:Resources.Sample_Group_Async}}">
+                Header="{loc:Loc Key=QBTemplate.Resources.Sample_Group_Async}">
                 <StackPanel>
                     <DockPanel Margin="4">
-                        <Label Width="110" VerticalContentAlignment="Center" Content="{loc:Loc Key={x:Static p:Resources.Sample_StepCount}}" />
+                        <Label Width="110" VerticalContentAlignment="Center" Content="{loc:Loc Key=QBTemplate.Resources.Sample_StepCount}" />
                         <NumericUpDown
                             HorizontalAlignment="Left"
                             Width="140"
@@ -52,21 +51,21 @@
                     </DockPanel>
                     <TextBlock Margin="8,4" Text="{Binding StatusText}" />
                     <StackPanel Orientation="Horizontal">
-                        <Button Classes="Action Primary" Width="120" Content="{loc:Loc Key={x:Static p:Resources.Sample_Run}}" Command="{Binding RunCommand}" />
-                        <Button Classes="Action" Width="120" Content="{loc:Loc Key={x:Static p:Resources.Button_Cancel}}" Command="{Binding RunCancelCommand}" />
+                        <Button Classes="Action Primary" Width="120" Content="{loc:Loc Key=QBTemplate.Resources.Sample_Run}" Command="{Binding RunCommand}" />
+                        <Button Classes="Action" Width="120" Content="{loc:Loc Key=QBTemplate.Resources.Button_Cancel}" Command="{Binding RunCancelCommand}" />
                     </StackPanel>
                 </StackPanel>
             </HeaderedContentControl>
-            <HeaderedContentControl Classes="GroupBox" Header="{loc:Loc Key={x:Static p:Resources.Sample_OverlayProgress}}">
+            <HeaderedContentControl Classes="GroupBox" Header="{loc:Loc Key=QBTemplate.Resources.Sample_OverlayProgress}">
                 <WrapPanel>
-                    <Button Classes="Action" Content="{loc:Loc Key={x:Static p:Resources.Sample_Indeterminate}}" Command="{Binding ShowProgressCommand}" CommandParameter="OverlayIndeterminate" />
-                    <Button Classes="Action Primary" Content="{loc:Loc Key={x:Static p:Resources.Sample_Determinate}}" Command="{Binding ShowProgressCommand}" CommandParameter="OverlayDeterminate" />
+                    <Button Classes="Action" Content="{loc:Loc Key=QBTemplate.Resources.Sample_Indeterminate}" Command="{Binding ShowProgressCommand}" CommandParameter="OverlayIndeterminate" />
+                    <Button Classes="Action Primary" Content="{loc:Loc Key=QBTemplate.Resources.Sample_Determinate}" Command="{Binding ShowProgressCommand}" CommandParameter="OverlayDeterminate" />
                 </WrapPanel>
             </HeaderedContentControl>
-            <HeaderedContentControl Classes="GroupBox" Header="{loc:Loc Key={x:Static p:Resources.Sample_ModalProgress}}">
+            <HeaderedContentControl Classes="GroupBox" Header="{loc:Loc Key=QBTemplate.Resources.Sample_ModalProgress}">
                 <WrapPanel>
-                    <Button Classes="Action" Content="{loc:Loc Key={x:Static p:Resources.Sample_Indeterminate}}" Command="{Binding ShowProgressCommand}" CommandParameter="ModalIndeterminate" />
-                    <Button Classes="Action Primary" Content="{loc:Loc Key={x:Static p:Resources.Sample_Determinate}}" Command="{Binding ShowProgressCommand}" CommandParameter="ModalDeterminate" />
+                    <Button Classes="Action" Content="{loc:Loc Key=QBTemplate.Resources.Sample_Indeterminate}" Command="{Binding ShowProgressCommand}" CommandParameter="ModalIndeterminate" />
+                    <Button Classes="Action Primary" Content="{loc:Loc Key=QBTemplate.Resources.Sample_Determinate}" Command="{Binding ShowProgressCommand}" CommandParameter="ModalDeterminate" />
                 </WrapPanel>
             </HeaderedContentControl>
             </StackPanel>

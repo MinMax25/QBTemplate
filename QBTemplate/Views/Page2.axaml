@@ -5,7 +5,6 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:mi="using:Material.Icons.Avalonia"
-    xmlns:p="using:QBTemplate"
     xmlns:loc="using:libQBAvalonia.Localization"
     xmlns:bh="using:Avalonia.Xaml.Interactivity"
     xmlns:bhlocal="using:QBTemplate.Class.Behaviors"
@@ -19,13 +18,13 @@
             VerticalAlignment="Center"
             Orientation="Horizontal">
             <mi:MaterialIcon Classes="PageIcon" Kind="PencilOutline" />
-            <TextBlock Classes="PageTitle" Text="{loc:Loc Key={x:Static p:Resources.Title_Page2}}" />
+            <TextBlock Classes="PageTitle" Text="{loc:Loc Key=QBTemplate.Resources.Title_Page2}" />
         </StackPanel>
         <HeaderedContentControl
             Grid.Row="1"
             Classes="GroupBox"
             Margin="{StaticResource MediumLeftRightMargin}"
-            Header="{loc:Loc Key={x:Static p:Resources.Sample_Group_List}}">
+            Header="{loc:Loc Key=QBTemplate.Resources.Sample_Group_List}">
             <DockPanel>
                 <DockPanel DockPanel.Dock="Top" Margin="4">
                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
@@ -33,17 +32,17 @@
                             Classes="Action"
                             Margin="8,0,0,0"
                             Width="100"
-                            Content="{loc:Loc Key={x:Static p:Resources.Sample_Add}}"
+                            Content="{loc:Loc Key=QBTemplate.Resources.Sample_Add}"
                             Command="{Binding AddCommand}" />
                         <Button
                             Classes="Action"
                             Margin="8,0,0,0"
                             Width="100"
-                            Content="{loc:Loc Key={x:Static p:Resources.Sample_Delete}}"
+                            Content="{loc:Loc Key=QBTemplate.Resources.Sample_Delete}"
                             Command="{Binding DeleteCommand}" />
                     </StackPanel>
                     <TextBox
-                        Watermark="{loc:Loc Key={x:Static p:Resources.Sample_FilterWatermark}}"
+                        Watermark="{loc:Loc Key=QBTemplate.Resources.Sample_FilterWatermark}"
                         Text="{Binding FilterText, UpdateSourceTrigger=PropertyChanged}" />
                 </DockPanel>
                 <DataGrid
@@ -56,25 +55,25 @@
                     <DataGrid.ContextMenu>
                         <ContextMenu IsEnabled="{Binding IsCommandEnabled}">
                             <MenuItem
-                                Header="{loc:Loc Key={x:Static p:Resources.Sample_ExpandAll}}"
+                                Header="{loc:Loc Key=QBTemplate.Resources.Sample_ExpandAll}"
                                 Command="{Binding ExpandAllCommand}" />
                             <MenuItem
-                                Header="{loc:Loc Key={x:Static p:Resources.Sample_ShrinkAll}}"
+                                Header="{loc:Loc Key=QBTemplate.Resources.Sample_ShrinkAll}"
                                 Command="{Binding ShrinkAllCommand}" />
                         </ContextMenu>
                     </DataGrid.ContextMenu>
                     <DataGrid.Columns>
                         <DataGridTextColumn
-                            Header="{loc:Loc Key={x:Static p:Resources.Sample_Id}}"
+                            Header="{loc:Loc Key=QBTemplate.Resources.Sample_Id}"
                             Binding="{Binding Id}"
                             Width="60"
                             IsReadOnly="True" />
                         <DataGridTextColumn
-                            Header="{loc:Loc Key={x:Static p:Resources.Sample_Name}}"
+                            Header="{loc:Loc Key=QBTemplate.Resources.Sample_Name}"
                             Binding="{Binding Name}"
                             Width="*" />
                         <DataGridCheckBoxColumn
-                            Header="{loc:Loc Key={x:Static p:Resources.Sample_IsActive}}"
+                            Header="{loc:Loc Key=QBTemplate.Resources.Sample_IsActive}"
                             Binding="{Binding IsActive}"
                             Width="80" />
                     </DataGrid.Columns>

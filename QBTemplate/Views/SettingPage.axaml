@@ -5,7 +5,6 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:mi="using:Material.Icons.Avalonia"
-    xmlns:p="using:QBTemplate"
     xmlns:loc="using:libQBAvalonia.Localization"
     xmlns:local="using:QBTemplate.Class"
     mc:Ignorable="d"
@@ -18,7 +17,7 @@
             VerticalAlignment="Center"
             Orientation="Horizontal">
             <mi:MaterialIcon Classes="PageIcon" Kind="CogOutline" />
-            <TextBlock Classes="PageTitle" Text="{loc:Loc Key={x:Static p:Resources.Setting_PageTitle}}" />
+            <TextBlock Classes="PageTitle" Text="{loc:Loc Key=QBTemplate.Resources.Setting_PageTitle}" />
         </StackPanel>
         <ScrollViewer Grid.Row="1" Margin="{StaticResource MediumLeftRightMargin}">
             <StackPanel>
@@ -43,7 +42,7 @@
                                 Width="110"
                                 VerticalContentAlignment="Center"
                                 HorizontalContentAlignment="Center"
-                                Content="{loc:Loc Key={x:Static p:Resources.Setting_AccentColor}}" />
+                                Content="{loc:Loc Key=QBTemplate.Resources.Setting_AccentColor}" />
                             <ComboBox
                                 HorizontalAlignment="Left"
                                 Width="160"
@@ -65,7 +64,7 @@
                                 Width="100"
                                 VerticalContentAlignment="Center"
                                 HorizontalContentAlignment="Center"
-                                Content="{loc:Loc Key={x:Static p:Resources.Setting_Language}}" />
+                                Content="{loc:Loc Key=QBTemplate.Resources.Setting_Language}" />
                             <ComboBox
                                 Width="180"
                                 SelectedValue="{Binding SelectedLanguageCode}"

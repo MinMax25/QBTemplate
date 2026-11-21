@@ -5,7 +5,6 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:mi="using:Material.Icons.Avalonia"
-    xmlns:p="using:QBTemplate"
     xmlns:loc="using:libQBAvalonia.Localization"
     mc:Ignorable="d"
     d:DesignHeight="450"
@@ -17,33 +16,33 @@
             VerticalAlignment="Center"
             Orientation="Horizontal">
             <mi:MaterialIcon Classes="PageIcon" Kind="BookOutline" />
-            <TextBlock Classes="PageTitle" Text="{loc:Loc Key={x:Static p:Resources.Title_Page3}}" />
+            <TextBlock Classes="PageTitle" Text="{loc:Loc Key=QBTemplate.Resources.Title_Page3}" />
         </StackPanel>
         <ScrollViewer Grid.Row="1" Margin="{StaticResource MediumLeftRightMargin}">
             <StackPanel>
                 <HeaderedContentControl
                     Classes="GroupBox"
-                    Header="{loc:Loc Key={x:Static p:Resources.Sample_Group_MessageDialog}}">
+                    Header="{loc:Loc Key=QBTemplate.Resources.Sample_Group_MessageDialog}">
                     <WrapPanel>
-                        <Button Classes="Action Primary" Width="130" Content="{loc:Loc Key={x:Static p:Resources.Title_Dialog_Information}}" Command="{Binding ShowInformationCommand}" />
-                        <Button Classes="Action" Width="130" Content="{loc:Loc Key={x:Static p:Resources.Sample_Alert}}" Command="{Binding ShowAlertCommand}" />
-                        <Button Classes="Action" Width="130" Content="{loc:Loc Key={x:Static p:Resources.Title_Dialog_Warning}}" Command="{Binding ShowWarningCommand}" />
-                        <Button Classes="Action" Width="130" Content="{loc:Loc Key={x:Static p:Resources.Title_Dialog_Error}}" Command="{Binding ShowErrorCommand}" />
-                        <Button Classes="Action" Width="130" Content="{loc:Loc Key={x:Static p:Resources.Title_Dialog_Confirm}}" Command="{Binding ShowConfirmCommand}" />
+                        <Button Classes="Action Primary" Width="130" Content="{loc:Loc Key=QBTemplate.Resources.Title_Dialog_Information}" Command="{Binding ShowInformationCommand}" />
+                        <Button Classes="Action" Width="130" Content="{loc:Loc Key=QBTemplate.Resources.Sample_Alert}" Command="{Binding ShowAlertCommand}" />
+                        <Button Classes="Action" Width="130" Content="{loc:Loc Key=QBTemplate.Resources.Title_Dialog_Warning}" Command="{Binding ShowWarningCommand}" />
+                        <Button Classes="Action" Width="130" Content="{loc:Loc Key=QBTemplate.Resources.Title_Dialog_Error}" Command="{Binding ShowErrorCommand}" />
+                        <Button Classes="Action" Width="130" Content="{loc:Loc Key=QBTemplate.Resources.Title_Dialog_Confirm}" Command="{Binding ShowConfirmCommand}" />
                     </WrapPanel>
                 </HeaderedContentControl>
                 <HeaderedContentControl
                     Classes="GroupBox"
-                    Header="{loc:Loc Key={x:Static p:Resources.Sample_Group_FileDialog}}">
+                    Header="{loc:Loc Key=QBTemplate.Resources.Sample_Group_FileDialog}">
                     <WrapPanel>
-                        <Button Classes="Action" Width="130" Content="{loc:Loc Key={x:Static p:Resources.Common_OpenFile}}" Command="{Binding OpenFileCommand}" />
-                        <Button Classes="Action" Width="130" Content="{loc:Loc Key={x:Static p:Resources.Common_SaveFile}}" Command="{Binding SaveFileCommand}" />
-                        <Button Classes="Action" Width="130" Content="{loc:Loc Key={x:Static p:Resources.Sample_SelectFolder}}" Command="{Binding SelectFolderCommand}" />
+                        <Button Classes="Action" Width="130" Content="{loc:Loc Key=QBTemplate.Resources.Common_OpenFile}" Command="{Binding OpenFileCommand}" />
+                        <Button Classes="Action" Width="130" Content="{loc:Loc Key=QBTemplate.Resources.Common_SaveFile}" Command="{Binding SaveFileCommand}" />
+                        <Button Classes="Action" Width="130" Content="{loc:Loc Key=QBTemplate.Resources.Sample_SelectFolder}" Command="{Binding SelectFolderCommand}" />
                     </WrapPanel>
                 </HeaderedContentControl>
                 <HeaderedContentControl
                     Classes="GroupBox"
-                    Header="{loc:Loc Key={x:Static p:Resources.Sample_Result}}">
+                    Header="{loc:Loc Key=QBTemplate.Resources.Sample_Result}">
                     <TextBox Margin="4" IsReadOnly="True" Text="{Binding Result, Mode=OneWay}" />
                 </HeaderedContentControl>
             </StackPanel>
