@@ -11,3 +11,19 @@
 *.userosscache
 *.sln.docstates
 /graphify-out
+
+# Local settings, credentials and build/test output
+[Ss]etting.toml
+.env
+.env.*
+!.env.example
+secrets.json
+*.pfx
+*.p12
+*.pem
+TestResults/
+*.trx
+artifacts/
+*.nupkg
+*.snupkg
+*.csproj.Backup.tmp

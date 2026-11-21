@@ -5,6 +5,29 @@
 
 C#・Avaloniaアプリケーションの新規Projectを作成するための雛形。`projects\wpfapp\QBTemplate`（WPF・MahApps.Metro）のMVVM層とDIを引き継ぎ、ViewをAvalonia（Fluentテーマ）で作り直したもの。共通ライブラリとして `projects\avalonia\lib\libQBAvalonia` をProject参照する。
 
+## 開発環境の準備
+
+.NET 10 SDKが必要です。アプリと共通ライブラリは別のPrivateリポジトリです。NuGet配布方式が決まるまでは、ProjectReferenceを解決できるよう、同じ親ディレクトリから次の配置でそれぞれcloneしてください。Git submoduleは使用しません。
+
+```text
+workspace/
+├── QBTemplate/                  # MinMax25/QBTemplate
+└── lib/
+    └── libQBAvalonia/           # MinMax25/libQBAvalonia
+```
+
+```sh
+git clone https://github.com/MinMax25/QBTemplate.git QBTemplate
+mkdir -p lib
+git clone https://github.com/MinMax25/libQBAvalonia.git lib/libQBAvalonia
+dotnet restore QBTemplate/QBTemplate.sln
+dotnet build QBTemplate/QBTemplate.sln -c Debug
+dotnet build QBTemplate/QBTemplate.sln -c Release
+dotnet test QBTemplate/QBTemplate.sln -c Debug
+```
+
+Privateリポジトリのcloneには、それぞれへのアクセス権とGitHub認証が必要です。ProjectReferenceはパッケージの配布・復元方法が確定するまで維持しています。ローカルで作成される `Setting.toml` や認証情報はコミットしないでください。
+
 ## 使用条件
 
 ユーザーがQBTemplateを雛形として使用するよう明示した場合、指定されたProjectPathへ複写して使用する。名称やProjectカテゴリの類似だけを理由に、QBTemplateの使用や複写先を推測しない。
