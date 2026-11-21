@@ -61,4 +61,15 @@ public class ProgressStateTests
         Assert.Contains(nameof(state.IsDeterminate), changes);
         Assert.Contains(nameof(state.CanRequestCancel), changes);
     }
+    [Fact]
+    public void ExternalCancellationStatusDoesNotRequestCancellationAgain()
+    {
+        using var cts = new CancellationTokenSource();
+        var state = new ProgressState(new ProgressOptions { CanCancel = false, CancellingText = "Stopping" }, cts);
+        state.MarkCancelling();
+        state.Apply(new ProgressUpdate(SubMessage: "Working"));
+        Assert.False(cts.IsCancellationRequested);
+        Assert.True(state.IsCancelling);
+        Assert.Equal("Stopping", state.SubMessage);
+    }
 }

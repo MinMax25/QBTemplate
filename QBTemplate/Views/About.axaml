@@ -6,6 +6,7 @@
     x:DataType="vm:AboutViewModel"
     Title="About QBTemplate" Icon="/Resources/QB.ico"
     WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+    CanMinimize="False" CanMaximize="False"
     Width="680" Height="540" MinWidth="460" MinHeight="380"
     Background="{DynamicResource QBWorkspaceBackground}">
     <Grid Margin="24" RowDefinitions="Auto,*,Auto" RowSpacing="16">
