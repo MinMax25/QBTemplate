@@ -12,7 +12,7 @@ using QBTemplate.Views;
 namespace QBTemplate.ViewModels
 {
     // 非同期処理と進捗表示の使い方を示すサンプルページ
-    [DIUserControl<Page4>]
+    [DIPage<Page4>]
     public partial class Page4ViewModel : ViewModelBase
     {
         private readonly IProgressDialogService progressDialog;

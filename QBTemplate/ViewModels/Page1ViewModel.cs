@@ -9,7 +9,7 @@ using QBTemplate.Views;
 namespace QBTemplate.ViewModels
 {
     // 入力コントロールの使い方を示すサンプルページ
-    [DIUserControl<Page1>]
+    [DIPage<Page1>(CacheMode = PageCacheMode.Enabled)]
     public partial class Page1ViewModel : ViewModelBase
     {
         #region Fields

@@ -19,7 +19,9 @@ namespace QBTemplate.Views
             DataContext = viewModel;
         }
 
-        public ContentControl GetNavigationHost() => NavigationHost;
+        public Panel GetEnabledPageHost() => EnabledPageHost;
+
+        public ContentControl GetDisabledPageHost() => DisabledPageHost;
 
         public void ShowWindow() => Show();
 

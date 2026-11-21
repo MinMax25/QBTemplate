@@ -28,6 +28,60 @@ dotnet test QBTemplate/QBTemplate.sln -c Debug
 
 Privateリポジトリのcloneには、それぞれへのアクセス権とGitHub認証が必要です。ProjectReferenceはパッケージの配布・復元方法が確定するまで維持しています。ローカルで作成される `Setting.toml` や認証情報はコミットしないでください。
 
+## ページ(ナビゲーション)とDI属性
+
+サイドバーはTabControlに近い「作業ページの切り替え」として使う。戻る履歴は持たない。DI属性はViewModelに付ける。
+
+| 属性 | 用途 |
+|---|---|
+| `[DIPage<TView>]` | ナビゲーション対象のページ。View/ViewModelをDI登録し、サイドバー等から `INavigationService.NavigateTo(typeof(XxxViewModel).FullName)` で表示できる |
+| `[DIUserControl<TView>]` | 通常のUserControlとViewModelのDI登録だけ。ナビゲーション対象にならず、キャッシュ機能もない |
+| `[DIWindow<...>]` / `[DISingleton<...>]` | ウィンドウ登録 / Singleton登録 |
+
+### PageCacheMode
+
+`DIPage` の `CacheMode` で、ページの寿命を宣言する。**既定は `Disabled`**。
+
+```csharp
+// 状態を保持する作業ページ(入力値・選択状態を、他ページへ移動しても維持する)
+[DIPage<Page1>(CacheMode = PageCacheMode.Enabled)]
+public partial class Page1ViewModel : ViewModelBase { }
+
+// 表示のたびに新規生成するページ(既定)
+[DIPage<Page5>]
+public partial class Page5ViewModel : ViewModelBase { }
+```
+
+| | Enabled(Cached) | Disabled(Transient・既定) |
+|---|---|---|
+| 生成 | 初回表示時に1回 | 表示のたび |
+| 再表示 | 同じインスタンスを再利用 | 新しいインスタンス |
+| 離脱時 | 破棄しない(状態を保持) | 破棄する |
+| 破棄 | アプリ終了時 | 離脱時 |
+
+ページ型ごとにキャッシュできるインスタンスは1つで、同じページ型の複数インスタンスは扱わない。
+
+### 表示領域(2リージョン構成)
+
+`ShellWindow.axaml` に、同じ領域を共有する2つの表示領域がある。`NavigationService` が、ページのキャッシュ方式に応じて表示方法だけを切り替える(遷移の手順・通知・失敗時のロールバックは共通)。
+
+- `EnabledPageHost`(Panel):Enabledのページを保持する。初回表示時に追加し、以降は**Visual Treeから外さず**`IsVisible`で表示・非表示を切り替える。再表示でView(DataGridのグループ開閉・選択・スクロール等のUI状態を含む)は再生成・再初期化されない。
+- `DisabledPageHost`(ContentControl):Disabledのページを `Content` の差し替えで表示する。離脱後、遷移の成功が確定した時点で旧ページとDIスコープを破棄する。
+
+Enabledのページは、ContentControlで差し替えるとVisual Treeへの着脱が発生し、DataGridのようにコントロールの内部状態が着脱に弱いものが再表示で例外になることがある。そのため、キャッシュするページは取り外さない。
+
+### 寿命の仕組み
+
+`PageService` がページごとにDIスコープ(`IServiceScope`)を作り、View/ViewModelをそのスコープから解決する。ViewModel(`IDisposable`)の破棄はスコープが行うため、ページ側で手動Disposeしない。ルートから直接解決すると、破棄可能なTransientがアプリ終了まで保持されるため、この方式にしている。Singleton(`IDIContainer`、各種サービス)はルートが所有し、ページの破棄では破棄されない。
+
+### OnNavigatedTo / OnNavigatedFrom
+
+- `OnNavigatedFrom()`:ページが非表示になる通知。キャッシュ有効のページでも呼ばれる。ここでDisposeしない。
+- `OnNavigatedTo(parameter)`:ページが表示対象になる通知。キャッシュ有効のページは再表示のたびに呼ばれる。
+- `Dispose()`:ページ寿命の終了時の後始末。Cachedはアプリ終了時、Transientは離脱時。
+
+実装例は `Page1`(Enabled、入力値が他ページ移動後も残る)と `Page5` など(Disabled)を参照。回帰テストは `tests/libQBAvalonia.Tests/PageLifecycleTests.cs`。
+
 ## 使用条件
 
 ユーザーがQBTemplateを雛形として使用するよう明示した場合、指定されたProjectPathへ複写して使用する。名称やProjectカテゴリの類似だけを理由に、QBTemplateの使用や複写先を推測しない。
@@ -56,7 +110,7 @@ Privateリポジトリのcloneには、それぞれへのアクセス権とGitHu
 
 ## 初期範囲
 
-- QBTemplateが持つAvalonia（Fluentテーマ）、CommunityToolkit.Mvvm、DI、Navigation（ContentControlによるページ切替）、言語・リソース等の既存構成を、新Projectの初期基盤として引き継ぐ。
+- QBTemplateが持つAvalonia（Fluentテーマ）、CommunityToolkit.Mvvm、DI、Navigation（2つの表示領域によるページ切替）、言語・リソース等の既存構成を、新Projectの初期基盤として引き継ぐ。
 - 新Project固有の機能や、未確定の画面・保存形式・外部連携等は、立ち上げ作業へ推測で実装しない。
 - Page1～Page5等の雛形画面は、新Project固有の画面仕様が確定するまで残してよい。
 

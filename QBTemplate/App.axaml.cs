@@ -35,8 +35,6 @@ namespace QBTemplate
             return default;
         }
 
-        public static Dictionary<Type, Type> _pages { get; } = new();
-
         private static IHost _host;
 
         public override void Initialize()
@@ -140,9 +138,6 @@ namespace QBTemplate
             services.AddSingleton<IProgressDialogService, ProgressDialogService>();
             services.AddSingleton<IWindowService, WindowService>();
 
-            //
-            _pages.Clear();
-
             foreach (var t in GetDITargets().ToArray())
             {
                 var attr = t.GetCustomAttribute<DIAttribute>();
@@ -158,12 +153,18 @@ namespace QBTemplate
                     services.AddTransient(t);
                     services.AddTransient(attr.Type1);
                 }
-                else if (attrtype.Name == typeof(DIUserControlAttribute<>).Name)
+                else if (attrtype.Name == typeof(DIPageAttribute<>).Name)
                 {
-                    // ページ(UserControl)とViewModelの対応を登録する
+                    // ナビゲーション対象のページ。View/ViewModelを登録し、キャッシュ方式をPageServiceへ渡す
                     services.AddTransient(t);
                     services.AddTransient(attr.Type1);
-                    _pages.Add(t, attr.Type1);
+                    services.AddSingleton(new PageRegistration(t, attr.Type1, ((DIPageAttribute)attr).CacheMode));
+                }
+                else if (attrtype.Name == typeof(DIUserControlAttribute<>).Name)
+                {
+                    // 通常のUserControlとViewModel。ナビゲーション対象には登録しない
+                    services.AddTransient(t);
+                    services.AddTransient(attr.Type1);
                 }
                 else if (attrtype.Name == typeof(DISingletonAttribute<>).Name)
                 {

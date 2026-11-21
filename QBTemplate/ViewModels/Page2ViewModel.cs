@@ -10,7 +10,7 @@ using QBTemplate.Views;
 namespace QBTemplate.ViewModels
 {
     // 一覧コントロールの使い方を示すサンプルページ
-    [DIUserControl<Page2>]
+    [DIPage<Page2>(CacheMode = PageCacheMode.Enabled)]
     public partial class Page2ViewModel : ViewModelBase
     {
         #region Local Class

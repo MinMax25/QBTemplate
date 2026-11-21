@@ -65,7 +65,7 @@ namespace QBTemplate.Services
                 desktop.MainWindow = (Window)_shellWindow;
             }
 
-            _navigationService.Initialize(_shellWindow.GetNavigationHost());
+            _navigationService.Initialize(_shellWindow.GetEnabledPageHost(), _shellWindow.GetDisabledPageHost());
             _shellWindow.ShowWindow();
             _navigationService.NavigateTo(GetViewModelName(_settingService.StartUpPage));
         }

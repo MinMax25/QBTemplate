@@ -6,16 +6,12 @@ namespace QBTemplate.Contracts.Services
     {
         event EventHandler<string> Navigated;
 
-        bool CanGoBack { get; }
+        // enabledHost:キャッシュ有効のページを保持する領域 / disabledHost:キャッシュ無効のページを表示する領域
+        void Initialize(Panel enabledHost, ContentControl disabledHost);
 
-        void Initialize(ContentControl host);
+        bool NavigateTo(string pageKey, object parameter = null);
 
-        bool NavigateTo(string pageKey, object parameter = null, bool clearNavigation = false);
-
-        void GoBack();
-
+        // 表示中のページを手放し、表示領域との関連付けを解除する
         void UnsubscribeNavigation();
-
-        void CleanNavigation();
     }
 }

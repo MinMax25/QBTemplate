@@ -121,12 +121,6 @@ namespace QBTemplate.ViewModels
             IsPaneOpen = !IsPaneOpen;
         }
 
-        [RelayCommand(CanExecute = nameof(CanGoBack))]
-        private void GoBack()
-        {
-            Navigation.GoBack();
-        }
-
         [RelayCommand]
         private async Task ShowAboutAsync()
         {
@@ -228,18 +222,11 @@ namespace QBTemplate.ViewModels
             {
                 _isSyncingSelection = false;
             }
-
-            GoBackCommand.NotifyCanExecuteChanged();
         }
 
         #endregion
 
         #region General
-
-        private bool CanGoBack()
-        {
-            return Navigation.CanGoBack;
-        }
 
         private void NavigateBySelection(NavMenuItem item)
         {

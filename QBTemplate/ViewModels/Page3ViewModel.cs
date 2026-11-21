@@ -8,7 +8,7 @@ using QBTemplate.Views;
 namespace QBTemplate.ViewModels
 {
     // ダイアログの使い方を示すサンプルページ
-    [DIUserControl<Page3>]
+    [DIPage<Page3>]
     public partial class Page3ViewModel : ViewModelBase
     {
         #region Fields

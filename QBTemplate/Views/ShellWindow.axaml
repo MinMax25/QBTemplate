@@ -120,7 +120,11 @@
                 </Grid>
             </SplitView.Pane>
 
-            <ContentControl x:Name="NavigationHost" Focusable="False" Background="{DynamicResource QBWorkspaceBackground}" />
+            <!-- 2つの表示領域は同じ領域を共有し、表示中のページがある側だけが見える -->
+            <Grid Background="{DynamicResource QBWorkspaceBackground}">
+                <Panel x:Name="EnabledPageHost" Focusable="False" />
+                <ContentControl x:Name="DisabledPageHost" Focusable="False" />
+            </Grid>
         </SplitView>
         <progress:ProgressOverlayHost Grid.RowSpan="2" />
     </Grid>

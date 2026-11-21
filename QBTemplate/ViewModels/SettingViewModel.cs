@@ -8,7 +8,7 @@ using QBTemplate.Views;
 
 namespace QBTemplate.ViewModels
 {
-    [DIUserControl<SettingPage>]
+    [DIPage<SettingPage>]
     public partial class SettingViewModel : ViewModelBase
     {
         #region Properties
