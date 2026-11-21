@@ -1,0 +1,57 @@
+# QBTemplate 概要
+
+## QBTemplateとは
+
+QBTemplateは、QBシリーズの新しいC# / Avaloniaアプリケーションを始めるための雛形です。WPF版QBTemplateのMVVM・DIの考え方を引き継ぎつつ、AvaloniaのFluentテーマでViewを構成します。共通UI機能は別リポジトリの[libQBAvalonia](https://github.com/MinMax25/libQBAvalonia)をProjectReferenceで参照します。
+
+雛形を別プロジェクトへ複写する際のルールは[ルートREADME](../README.md)に記載しています。ここでは、実装済みの機能と責務を俯瞰します。
+
+## 現行環境と依存関係
+
+| 項目 | 現行構成 |
+|---|---|
+| Target Framework | `net10.0` |
+| UI | Avalonia 12.1.6（Desktop / Fluentテーマ） |
+| MVVM | CommunityToolkit.Mvvm 8.4.2 |
+| DI・ホスト | Microsoft.Extensions.Hosting 11.0.0 |
+| 共通ライブラリ | `libQBAvalonia`（ProjectReference） |
+| その他 | Avalonia.Controls.DataGrid 12.1.2、Xaml.Behaviors.Avalonia 12.1.5、Material.Icons.Avalonia 3.0.2 |
+
+上記は`QBTemplate.csproj`に記載された値であり、各移植先プロジェクトの技術選定を強制するものではありません。ビルドとリポジトリ配置は[READMEの「開発環境の準備」](../README.md#開発環境の準備)を参照してください。
+
+## 主な機能
+
+| 領域 | QBTemplateに含まれるもの | 詳細 |
+|---|---|---|
+| 起動とホスト | Avalonia初期化、DI構築、単一起動の制御、終了処理 | [Architecture](Architecture.md) |
+| DIとページ | 属性によるView/ViewModelの登録、ページ単位のDIスコープ | [Architecture](Architecture.md)、[Navigation](Navigation.md) |
+| 画面遷移 | サイドバーによる切り替え、キャッシュするページと再生成するページ | [Navigation](Navigation.md) |
+| 設定UI | テーマ・アクセントカラー・言語などの設定 | [Settings](Settings.md)、[Localization](Localization.md) |
+| 設定保存 | TOML、破損ファイルのバックアップ、読み取り不能時の起動中止、保存失敗の通知 | [Settings](Settings.md) |
+| ローカライズ | 内蔵`en-US` / `ja-JP`、外部RESXパック、動的な言語切り替え | [Localization](Localization.md) |
+| ダイアログ | libQBAvaloniaの共通ダイアログを利用し、アプリ側で通知文言を用意 | [Architecture](Architecture.md)、[libQBAvalonia概要](https://github.com/MinMax25/libQBAvalonia/blob/main/docs/Overview.md) |
+| サンプルView | `Page1`～`Page5`、設定画面、About画面 | [Navigation](Navigation.md) |
+| 検証 | ページ寿命、キー解決、設定処理、言語パック検証、Bindingなどの自動テスト | [Navigation](Navigation.md)、[Localization](Localization.md)、[Settings](Settings.md) |
+
+## リポジトリ間の役割
+
+- **libQBAvalonia**：DI属性の定義、Dialog / Window / Progress等の共通サービス、UndoRedo、ローカライズ基盤、TOMLストア、Binding支援などを提供します。
+- **QBTemplate**：アプリのComposition Root、属性スキャンとDI登録、画面遷移・ページ寿命、設定モデルと保存先、言語選択UI、通知文言と起動継続の判断を担当します。
+
+共通ライブラリが提供する機能を、QBTemplateがすべて画面上でデモしているとは限りません。公開型の索引は[libQBAvalonia ClassReference](https://github.com/MinMax25/libQBAvalonia/blob/main/docs/ClassReference.md)を参照してください。
+
+## テンプレートとして使う際の注意
+
+- 雛形の複写先は明示的に指定します。QBTemplateのGit履歴は引き継がず、新しいプロジェクトで独立させます。
+- フォルダ・ソリューション・アセンブリ・リソース・コード等の識別子を新しいプロジェクト名へ揃えます。
+- `Page1`～`Page5`のサンプル表示や設定項目は、移植先アプリの要件に合わせて扱います。未確定の新機能を雛形に推測で追加しません。
+- `libQBAvalonia`は現時点ではProjectReferenceを使用しています。パッケージ配布方式が確定したことを意味しません。
+
+詳しい複写・名称変更・Git初期化手順は[README](../README.md)を参照してください。
+
+## 関連文書
+
+- [Architecture](Architecture.md)：構成、DI、起動と終了
+- [Navigation](Navigation.md)：ページ遷移とVisual Treeキャッシュ
+- [Localization](Localization.md)：内蔵・外部言語と動的切り替え
+- [Settings](Settings.md)：TOML設定と異常処理
