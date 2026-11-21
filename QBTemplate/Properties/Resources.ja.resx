@@ -159,6 +159,45 @@
   <data name="Alert_FileNotFound" xml:space="preserve">
     <value>ファイルが見つかりません！</value>
   </data>
+  <data name="Setting_Notice_FileInvalid" xml:space="preserve">
+    <value>設定ファイルの内容が不正だったため、既定の設定で起動しました。
+
+設定ファイル:
+{0}
+
+元のファイルの退避先:
+{1}</value>
+  </data>
+  <data name="Setting_Notice_LanguageInvalid" xml:space="preserve">
+    <value>保存されていた言語設定&quot;{0}&quot;が不正なため、英語(en-US)を使用します。ほかの設定は変更していません。</value>
+  </data>
+  <data name="Setting_Error_ReadFailed" xml:space="preserve">
+    <value>設定ファイルを読み込めないため、アプリケーションを起動できません。ファイルは変更していません。
+
+設定ファイル:
+{0}
+
+理由:
+{1}</value>
+  </data>
+  <data name="Setting_Error_BackupFailed" xml:space="preserve">
+    <value>設定ファイルの内容が不正で、バックアップも作成できないため、アプリケーションを起動できません。ファイルは変更していません。
+
+設定ファイル:
+{0}
+
+理由:
+{1}</value>
+  </data>
+  <data name="Setting_Error_SaveFailed" xml:space="preserve">
+    <value>設定を保存できませんでした。以前の設定ファイルは変更していません。
+
+設定ファイル:
+{0}
+
+理由:
+{1}</value>
+  </data>
   <data name="Alert_AlreadyRunning" xml:space="preserve">
     <value>アプリケーションは既に起動しています。</value>
   </data>

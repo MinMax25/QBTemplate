@@ -24,10 +24,12 @@ namespace QBTemplate.Class.Services
 
         #region Methods
 
-        // 設定の読み込み
-        void Load();
+        // 設定の読み込み。起動を継続できる範囲の事象は戻り値で、
+        // 読み取り不能・バックアップ失敗はSettingStoreExceptionの派生例外で通知する
+        SettingLoadReport Load();
 
-        // 設定の保存
+        // 設定の保存。失敗時はSettingSaveExceptionを投げる。Loadが完了していない場合は、
+        // 既定値で原本を上書きしないよう何もしない
         void Save();
 
         #endregion

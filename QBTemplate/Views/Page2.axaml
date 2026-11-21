@@ -42,7 +42,7 @@
                             Command="{Binding DeleteCommand}" />
                     </StackPanel>
                     <TextBox
-                        Watermark="{loc:Loc Key=QBTemplate.Resources.Sample_FilterWatermark}"
+                        PlaceholderText="{loc:Loc Key=QBTemplate.Resources.Sample_FilterWatermark}"
                         Text="{Binding FilterText, UpdateSourceTrigger=PropertyChanged}" />
                 </DockPanel>
                 <DataGrid

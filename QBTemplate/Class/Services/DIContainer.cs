@@ -51,9 +51,9 @@ namespace QBTemplate.Class.Services
 
         #region Methods
 
+        // 設定の読み込みは、失敗時に起動を中止できるよう、メインウィンドウ生成前にAppが明示的に行う
         public void Initialize()
         {
-            SettingService?.Load();
         }
 
         public void Flush()

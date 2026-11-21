@@ -159,6 +159,45 @@
   <data name="Alert_FileNotFound" xml:space="preserve">
     <value>File Not Found!</value>
   </data>
+  <data name="Setting_Notice_FileInvalid" xml:space="preserve">
+    <value>The settings file was invalid, so the application started with default settings.
+
+Settings file:
+{0}
+
+The original file was saved as:
+{1}</value>
+  </data>
+  <data name="Setting_Notice_LanguageInvalid" xml:space="preserve">
+    <value>The saved language setting &quot;{0}&quot; is not valid, so English (en-US) is used. Other settings were not changed.</value>
+  </data>
+  <data name="Setting_Error_ReadFailed" xml:space="preserve">
+    <value>The settings file could not be read, so the application cannot start. The file was not changed.
+
+Settings file:
+{0}
+
+Reason:
+{1}</value>
+  </data>
+  <data name="Setting_Error_BackupFailed" xml:space="preserve">
+    <value>The settings file is invalid and could not be backed up, so the application cannot start. The file was not changed.
+
+Settings file:
+{0}
+
+Reason:
+{1}</value>
+  </data>
+  <data name="Setting_Error_SaveFailed" xml:space="preserve">
+    <value>The settings could not be saved. The previous settings file was not changed.
+
+Settings file:
+{0}
+
+Reason:
+{1}</value>
+  </data>
   <data name="Alert_AlreadyRunning" xml:space="preserve">
     <value>Application is already running.</value>
   </data>

@@ -19,6 +19,12 @@ namespace QBTemplate.Class.Services
         // テーマの切り替えを管理するサービス
         private readonly IThemeSelectorService ThemeSelector;
 
+        // 言語設定が不正なときに戻す既定の言語
+        public const string DefaultLanguage = "en-US";
+
+        // Loadが正常に完了したか。完了前のSaveで原本を上書きしないための判定に使う
+        private bool isLoaded;
+
         // ベーステーマ (Dark/Light)
         [ObservableProperty]
         private BaseTheme baseTheme = BaseTheme.Dark;
@@ -29,7 +35,7 @@ namespace QBTemplate.Class.Services
 
         // アプリケーションの表示言語 (カルチャコード)
         [ObservableProperty]
-        private string language = "en-US";
+        private string language = DefaultLanguage;
 
         // 起動時に表示する初期ページ
         [ObservableProperty]
@@ -70,25 +76,67 @@ namespace QBTemplate.Class.Services
 
         #region General
 
-        public void Load()
+        public SettingLoadReport Load()
         {
-            var settings = SettingStore.Load();
+            // 読み取り不能・バックアップ失敗は例外としてそのまま伝わり、isLoadedはfalseのままになる
+            var result = SettingStore.Load();
+            var settings = result.Settings;
+
+            // 言語コードだけが不正な場合は、ほかの設定を維持したままen-USへ戻す。
+            // 言語パックの有無(M-4)とは別に、コード自体が文化名として成立するかだけを見る
+            string invalidLanguage = null;
+            var language = settings.Language;
+            if (!IsValidLanguageCode(language))
+            {
+                invalidLanguage = language;
+                language = DefaultLanguage;
+            }
 
             BaseTheme = settings.BaseTheme;
             ThemeColor = settings.ThemeColor;
-            Language = settings.Language;
+            Language = language;
             StartUpPage = settings.StartUpPage;
 
             ApplyLanguage(Language);
 
             ThemeSelector?.SetTheme(BaseTheme, ThemeColor);
+
+            isLoaded = true;
+
+            return new SettingLoadReport(result.BackupPath, invalidLanguage);
+        }
+
+        // 言語コードが、実在する文化名または登録済みの言語パックのコードか。
+        // パックの読み込み可否の検証は含めない
+        public static bool IsValidLanguageCode(string languageCode)
+        {
+            if (string.IsNullOrWhiteSpace(languageCode))
+            {
+                return false;
+            }
+
+            if (libQBAvalonia.Localization.LocalizationManager.Instance.AvailableLanguages
+                .Any(l => string.Equals(l.Code, languageCode, StringComparison.OrdinalIgnoreCase)))
+            {
+                return true;
+            }
+
+            try
+            {
+                CultureInfo.GetCultureInfo(languageCode, predefinedOnly: true);
+                return true;
+            }
+            catch (CultureNotFoundException)
+            {
+                return false;
+            }
         }
 
         // 指定カルチャを各Resxおよびスレッドカルチャへ反映し、LocalizationManager経由で
         // Bindingしている全UI要素へ即時反映する。
         // SetCultureの通知(PropertyChanged)はBindingを同期的に再評価させるため、
         // 通知が飛ぶ前に各静的Cultureとスレッドカルチャを設定し終えておく必要がある。
-        private static void ApplyLanguage(string cultureCode)
+        public static void ApplyLanguage(string cultureCode)
         {
             var culture = new CultureInfo(cultureCode);
 
@@ -102,6 +150,12 @@ namespace QBTemplate.Class.Services
 
         public void Save()
         {
+            // 読み込みに失敗(または未実施)の状態で保存すると、既定値で原本を上書きしてしまう
+            if (!isLoaded)
+            {
+                return;
+            }
+
             var settings = new AppSettings
             {
                 BaseTheme = BaseTheme,

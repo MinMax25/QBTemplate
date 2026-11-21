@@ -14,6 +14,7 @@ using libQBAvalonia.WindowServices;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using QBTemplate.Class;
 using QBTemplate.Class.Services;
 using QBTemplate.Contracts.Services;
 using QBTemplate.Models;
@@ -36,6 +37,13 @@ namespace QBTemplate
         }
 
         private static IHost _host;
+
+        // 設定ファイルの既定の保存先。実行ディレクトリではなく、ユーザーが通常書き込める
+        // %APPDATA%\<アプリ名>\Setting.toml とする(Windowsの既知フォルダAPIで解決する)
+        private static readonly string SettingFilePath = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+            Assembly.GetExecutingAssembly().GetName().Name,
+            "Setting.toml");
 
         public override void Initialize()
         {
@@ -63,6 +71,10 @@ namespace QBTemplate
             LocalizationManager.Instance.RegisterResourceManager("QBTemplate.Resources", QBTemplate.Resources.ResourceManager);
             LocalizationManager.Instance.Initialize(Path.Combine(appLocation, "Languages"));
 
+            // 設定の読み込み前(読み取り失敗による起動中止の通知など)もOSのUI言語に依存しないよう、
+            // 初期言語をen-USに統一する。読み込みに成功したら、保存済みの言語がSettingServiceで適用される
+            SettingService.ApplyLanguage(SettingService.DefaultLanguage);
+
             RegisterDialogTexts();
 
             bool isNewInstance;
@@ -83,22 +95,55 @@ namespace QBTemplate
                     .ConfigureServices(ConfigureServices)
                     .Build();
 
+            // 設定の読み込みはメインウィンドウの生成前に行い、読み取れない場合は通常起動を中止する
+            SettingLoadReport settingReport;
+            try
+            {
+                settingReport = _host.Services.GetRequiredService<ISettingService>().Load();
+            }
+            catch (Exception ex)
+            {
+                // 設定の入出力失敗に限らず、予期しない例外でも既定設定で起動を続けず、原本を保護して中止する
+                AbortStartup(desktop, appName, ex);
+                return;
+            }
+
             // メインウィンドウの生成はUIスレッドで行う必要があるため、同期的に起動する
             _host.StartAsync().GetAwaiter().GetResult();
+
+            NotifySettingReport(desktop, appName, settingReport);
+        }
+
+        // 設定ファイルを保護するため通常起動を中止し、理由を通知する。
+        // ホストを破棄して_hostをnullに戻すことで、終了時に設定が保存(上書き)されないようにする
+        private static void AbortStartup(IClassicDesktopStyleApplicationLifetime desktop, string appName, Exception exception)
+        {
+            _host.Dispose();
+            _host = null;
+
+            var dialog = StartupNotice.CreateDialog(appName, StartupNotice.StartupFailure(exception, SettingFilePath), DialogType.Error);
+            desktop.MainWindow = dialog;
+            dialog.Show();
+        }
+
+        // 起動は継続するが通知が必要な事象(設定の不正)を、メインウィンドウをオーナーにして表示する
+        private static void NotifySettingReport(IClassicDesktopStyleApplicationLifetime desktop, string appName, SettingLoadReport report)
+        {
+            var message = StartupNotice.FromReport(SettingFilePath, report);
+            if (message == null)
+            {
+                return;
+            }
+
+            var dialog = StartupNotice.CreateDialog(appName, message, DialogType.Alert);
+            dialog.Show(desktop.MainWindow);
         }
 
         // メインウィンドウが存在しないため、オーナーなしで表示できる共通ダイアログを使って通知する
         private static void ShowAlreadyRunning(IClassicDesktopStyleApplicationLifetime desktop, string appName)
         {
-            var vm = new GenericDialogViewModel
-            {
-                Title = appName,
-                Message = LocalizationManager.Instance.Require(() => QBTemplate.Resources.Alert_AlreadyRunning),
-                ShowCancel = false
-            };
-
-            var dialog = new GenericDialog { DataContext = vm };
-            vm.CompletionSource.Task.ContinueWith(_ => Dispatcher.UIThread.Post(dialog.Close));
+            var message = LocalizationManager.Instance.Require(() => QBTemplate.Resources.Alert_AlreadyRunning);
+            var dialog = StartupNotice.CreateDialog(appName, message, DialogType.Alert);
             desktop.MainWindow = dialog;
             dialog.Show();
         }
@@ -130,9 +175,8 @@ namespace QBTemplate
             services.AddSingleton<INavigationService, NavigationService>();
 
             // 設定ストア(ジェネリック型のためDI属性スキャンの対象外。ここで手動登録する)
-            var settingFilePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Setting.toml");
             services.AddSingleton<ISettingStore<AppSettings>>(
-                new TomlSettingStore<AppSettings>(settingFilePath));
+                new TomlSettingStore<AppSettings>(SettingFilePath));
 
             services.AddSingleton<IDialogService, DialogService>();
             services.AddSingleton<IProgressDialogService, ProgressDialogService>();
@@ -197,7 +241,17 @@ namespace QBTemplate
 
         private async void OnExit(object sender, ControlledApplicationLifetimeExitEventArgs e)
         {
-            GetService<IDIContainer>()?.Flush();
+            try
+            {
+                GetService<IDIContainer>()?.Flush();
+            }
+            catch (SettingSaveException ex)
+            {
+                // 保存に失敗しても終了は止めず、失敗を確実に通知する
+                var appName = Assembly.GetExecutingAssembly().GetName().Name;
+                StartupNotice.TryShowAndWait(
+                    StartupNotice.CreateDialog(appName, StartupNotice.SaveFailure(ex), DialogType.Error));
+            }
 
             if (_host == null)
                 return;

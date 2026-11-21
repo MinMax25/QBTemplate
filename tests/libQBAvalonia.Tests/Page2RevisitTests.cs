@@ -14,9 +14,8 @@ namespace libQBAvalonia.Tests;
 // 実アプリ(QBTemplate.App)のスタイル・テーマでViewを生成し、2リージョン構成のナビゲーションをヘッドレスで検証する
 public class Page2RevisitTests
 {
-    // ヘッドレスセッションはプロセス内で1つだけ作り、全テストで共有する
-    private static readonly Lazy<HeadlessUnitTestSession> Session =
-        new(() => HeadlessUnitTestSession.StartNew(typeof(QBTemplate.App)));
+    // ヘッドレスセッションはプロセス内で1つだけ作り、全テストで共有する(HeadlessTestSession)
+    private static Lazy<HeadlessUnitTestSession> Session => HeadlessTestSession.Instance;
 
     private sealed class StubContainer : IDIContainer
     {

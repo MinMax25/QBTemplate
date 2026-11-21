@@ -25,7 +25,18 @@ namespace QBTemplate.Class.Services
     internal sealed class EnumTomlConverter<TEnum> : TomlConverter<TEnum>
         where TEnum : struct, System.Enum
     {
-        public override TEnum Read(TomlReader reader) => System.Enum.Parse<TEnum>(reader.GetString());
+        // 数値文字列や未定義の名前も受け付けるEnum.Parseではなく、定義済みの名前だけを受け付ける
+        public override TEnum Read(TomlReader reader)
+        {
+            var text = reader.GetString();
+
+            if (!System.Enum.IsDefined(typeof(TEnum), text))
+            {
+                throw new FormatException($"'{text}' is not a defined value of {typeof(TEnum).Name}.");
+            }
+
+            return System.Enum.Parse<TEnum>(text);
+        }
 
         public override void Write(TomlWriter writer, TEnum value) => writer.WriteStringValue(value.ToString());
     }
