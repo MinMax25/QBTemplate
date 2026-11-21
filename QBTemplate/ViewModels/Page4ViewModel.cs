@@ -1,3 +1,7 @@
+using Avalonia;
+using Avalonia.Controls.ApplicationLifetimes;
+using libQBAvalonia.ProgressServices;
+using libQBAvalonia.Localization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using libQBAvalonia.Attributes;
@@ -11,6 +15,8 @@ namespace QBTemplate.ViewModels
     [DIUserControl<Page4>]
     public partial class Page4ViewModel : ViewModelBase
     {
+        private readonly IProgressDialogService progressDialog;
+
         #region Fields
 
         // 1ステップあたりの待機時間(ミリ秒)。時間のかかる処理の代わり
@@ -32,9 +38,10 @@ namespace QBTemplate.ViewModels
 
         #region ctor
 
-        public Page4ViewModel(IDIContainer diContainer)
+        public Page4ViewModel(IDIContainer diContainer, IProgressDialogService progressDialog)
             : base(diContainer)
         {
+            this.progressDialog = progressDialog;
         }
 
         #endregion
@@ -68,6 +75,42 @@ namespace QBTemplate.ViewModels
 
         #endregion
 
+        [RelayCommand]
+        private async Task ShowProgressAsync(string mode)
+        {
+            var owner = (Application.Current?.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.MainWindow;
+            if (owner == null) return;
+            bool modal = mode.StartsWith("Modal", StringComparison.Ordinal);
+            bool indeterminate = mode.EndsWith("Indeterminate", StringComparison.Ordinal);
+            var text = LocalizationManager.Instance;
+            var workingText = text.Require(() => Resources.Sample_ProgressSubMessage);
+            var options = new ProgressOptions
+            {
+                Presentation = modal ? ProgressPresentation.Modal : ProgressPresentation.Overlay,
+                Title = modal ? text.Require(() => Resources.Sample_ModalProgress) : text.Require(() => Resources.Sample_OverlayProgress),
+                Message = text.Require(() => Resources.Sample_ProgressMessage),
+                SubMessage = workingText,
+                IsIndeterminate = indeterminate,
+                CanCancel = true,
+                CancellingText = text.Require(() => Resources.Sample_Cancelling)
+            };
+            try
+            {
+                await progressDialog.RunAsync(owner, options, async (progress, token) =>
+                {
+                    for (var step = 1; step <= 20; step++)
+                    {
+                        await Task.Delay(StepDelayMilliseconds, token);
+                        progress.Report(new ProgressUpdate(Percent: step * 5, SubMessage: $"{workingText} {step}/20"));
+                    }
+                });
+                StatusText = Resources.Sample_Status_Completed;
+            }
+            catch (OperationCanceledException) { StatusText = Resources.Sample_Status_Canceled; }
+        }
+
+
+
         #endregion
     }
-}
+}

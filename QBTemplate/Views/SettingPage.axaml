@@ -23,7 +23,7 @@
         <ScrollViewer Grid.Row="1" Margin="{StaticResource MediumLeftRightMargin}">
             <StackPanel>
                 <HeaderedContentControl Classes="GroupBox" Header="Theme">
-                    <StackPanel Margin="8" Orientation="Horizontal" HorizontalAlignment="Center">
+                    <WrapPanel Margin="4" Orientation="Horizontal">
                         <StackPanel Orientation="Horizontal">
                             <RadioButton
                                 Margin="4"
@@ -98,7 +98,7 @@
                                 </ComboBox.Styles>
                             </ComboBox>
                         </StackPanel>
-                    </StackPanel>
+                    </WrapPanel>
                 </HeaderedContentControl>
             </StackPanel>
         </ScrollViewer>

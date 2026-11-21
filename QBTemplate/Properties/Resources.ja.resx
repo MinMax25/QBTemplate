@@ -333,4 +333,11 @@
   <data name="Sample_Tab2" xml:space="preserve">
     <value>タブ 2</value>
   </data>
+  <data name="Sample_OverlayProgress" xml:space="preserve"><value>オーバーレイ進捗</value></data>
+  <data name="Sample_ModalProgress" xml:space="preserve"><value>モーダル進捗</value></data>
+  <data name="Sample_Indeterminate" xml:space="preserve"><value>進捗率なし</value></data>
+  <data name="Sample_Determinate" xml:space="preserve"><value>進捗率あり</value></data>
+  <data name="Sample_ProgressMessage" xml:space="preserve"><value>処理中…</value></data>
+  <data name="Sample_ProgressSubMessage" xml:space="preserve"><value>作業中…</value></data>
+  <data name="Sample_Cancelling" xml:space="preserve"><value>キャンセル中…</value></data>
 </root>

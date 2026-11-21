@@ -20,6 +20,7 @@
             <TextBlock Classes="PageTitle" Text="{loc:Loc Key={x:Static p:Resources.Title_Page4}}" />
         </StackPanel>
         <ScrollViewer Grid.Row="1" Margin="{StaticResource MediumLeftRightMargin}">
+            <StackPanel VerticalAlignment="Top">
             <HeaderedContentControl
                 Classes="GroupBox"
                 Header="{loc:Loc Key={x:Static p:Resources.Sample_Group_Async}}">
@@ -44,18 +45,31 @@
                             TextAlignment="Right"
                             Text="{Binding Progress, StringFormat={}{0}%}" />
                         <ProgressBar
-                            Height="16"
+                            Height="8"
                             Minimum="0"
                             Maximum="100"
                             Value="{Binding Progress, Mode=OneWay}" />
                     </DockPanel>
                     <TextBlock Margin="8,4" Text="{Binding StatusText}" />
                     <StackPanel Orientation="Horizontal">
-                        <Button Classes="Action" Width="120" Content="{loc:Loc Key={x:Static p:Resources.Sample_Run}}" Command="{Binding RunCommand}" />
+                        <Button Classes="Action Primary" Width="120" Content="{loc:Loc Key={x:Static p:Resources.Sample_Run}}" Command="{Binding RunCommand}" />
                         <Button Classes="Action" Width="120" Content="{loc:Loc Key={x:Static p:Resources.Button_Cancel}}" Command="{Binding RunCancelCommand}" />
                     </StackPanel>
                 </StackPanel>
             </HeaderedContentControl>
+            <HeaderedContentControl Classes="GroupBox" Header="{loc:Loc Key={x:Static p:Resources.Sample_OverlayProgress}}">
+                <WrapPanel>
+                    <Button Classes="Action" Content="{loc:Loc Key={x:Static p:Resources.Sample_Indeterminate}}" Command="{Binding ShowProgressCommand}" CommandParameter="OverlayIndeterminate" />
+                    <Button Classes="Action Primary" Content="{loc:Loc Key={x:Static p:Resources.Sample_Determinate}}" Command="{Binding ShowProgressCommand}" CommandParameter="OverlayDeterminate" />
+                </WrapPanel>
+            </HeaderedContentControl>
+            <HeaderedContentControl Classes="GroupBox" Header="{loc:Loc Key={x:Static p:Resources.Sample_ModalProgress}}">
+                <WrapPanel>
+                    <Button Classes="Action" Content="{loc:Loc Key={x:Static p:Resources.Sample_Indeterminate}}" Command="{Binding ShowProgressCommand}" CommandParameter="ModalIndeterminate" />
+                    <Button Classes="Action Primary" Content="{loc:Loc Key={x:Static p:Resources.Sample_Determinate}}" Command="{Binding ShowProgressCommand}" CommandParameter="ModalDeterminate" />
+                </WrapPanel>
+            </HeaderedContentControl>
+            </StackPanel>
         </ScrollViewer>
     </Grid>
 </UserControl>

@@ -8,6 +8,7 @@ using Avalonia.Threading;
 using libQBAvalonia.Attributes;
 using libQBAvalonia.DialogServices;
 using libQBAvalonia.Localization;
+using libQBAvalonia.ProgressServices;
 using libQBAvalonia.Settings;
 using libQBAvalonia.WindowServices;
 using Microsoft.Extensions.Configuration;
@@ -136,6 +137,7 @@ namespace QBTemplate
                 new TomlSettingStore<AppSettings>(settingFilePath));
 
             services.AddSingleton<IDialogService, DialogService>();
+            services.AddSingleton<IProgressDialogService, ProgressDialogService>();
             services.AddSingleton<IWindowService, WindowService>();
 
             //

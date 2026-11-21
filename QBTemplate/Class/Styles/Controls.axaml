@@ -3,27 +3,15 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:mi="using:Material.Icons.Avalonia">
 
-    <!-- GroupBox: AvaloniaにはGroupBoxがないため、HeaderedContentControlにクラスを付けて代用する -->
     <Style Selector="HeaderedContentControl.GroupBox">
-        <Setter Property="Margin" Value="4" />
+        <Setter Property="Margin" Value="4,4,4,12" />
+        <Setter Property="Padding" Value="12,4,12,12" />
         <Setter Property="Template">
             <ControlTemplate>
-                <Border
-                    BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
-                    BorderThickness="1"
-                    CornerRadius="4">
+                <Border Background="{DynamicResource QBPanelBackground}" BorderBrush="{DynamicResource QBSubtleBorder}" BorderThickness="1" CornerRadius="8">
                     <DockPanel>
-                        <Border
-                            DockPanel.Dock="Top"
-                            Background="{DynamicResource SystemAccentColor}"
-                            CornerRadius="3,3,0,0"
-                            Padding="8,4">
-                            <ContentPresenter Content="{TemplateBinding Header}" FontWeight="SemiBold" Foreground="White" />
-                        </Border>
-                        <ContentPresenter
-                            Padding="{TemplateBinding Padding}"
-                            Content="{TemplateBinding Content}"
-                            ContentTemplate="{TemplateBinding ContentTemplate}" />
+                        <ContentPresenter DockPanel.Dock="Top" Margin="16,12,16,4" Content="{TemplateBinding Header}" FontSize="14" FontWeight="SemiBold" />
+                        <ContentPresenter Padding="{TemplateBinding Padding}" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
                     </DockPanel>
                 </Border>
             </ControlTemplate>
@@ -32,11 +20,11 @@
 
     <!-- Button -->
     <Style Selector="Button">
-        <Setter Property="Focusable" Value="False" />
+        <Setter Property="CornerRadius" Value="5" />
     </Style>
     <Style Selector="Button.Action">
-        <Setter Property="Margin" Value="8" />
-        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Margin" Value="4" />
+        <Setter Property="MinHeight" Value="32" />
         <Setter Property="HorizontalContentAlignment" Value="Center" />
     </Style>
     <Style Selector="Button.CommandPanel">
@@ -52,21 +40,30 @@
     <Style Selector="DataGrid.Standard">
         <Setter Property="Margin" Value="4" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="BorderBrush" Value="Gray" />
+        <Setter Property="BorderBrush" Value="{DynamicResource QBSubtleBorder}" />
         <Setter Property="HeadersVisibility" Value="All" />
         <Setter Property="AutoGenerateColumns" Value="False" />
         <Setter Property="SelectionMode" Value="Single" />
         <Setter Property="RowHeaderWidth" Value="24" />
         <Setter Property="CanUserResizeColumns" Value="True" />
         <Setter Property="CanUserSortColumns" Value="False" />
-        <Setter Property="GridLinesVisibility" Value="All" />
+        <Setter Property="GridLinesVisibility" Value="Horizontal" />
     </Style>
 
-    <!-- DataGridのグループ行: アクセントを20%で背景へ重ねた色(ThemeSelectorServiceが設定する) -->
+    <!-- Theme-aware group header surface -->
     <Style Selector="DataGridRowGroupHeader">
         <Setter Property="Background" Value="{DynamicResource QBGroupRowBackground}" />
     </Style>
 
+    <Style Selector="Button.Primary">
+        <Setter Property="BorderBrush" Value="{DynamicResource SystemAccentColor}" />
+        <Setter Property="BorderThickness" Value="2" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Border.Tile">
+        <Setter Property="Background" Value="{DynamicResource QBTileBackground}" />
+        <Setter Property="CornerRadius" Value="8" />
+    </Style>
     <!-- アイコン -->
     <Style Selector="mi|MaterialIcon.PageIcon">
         <Setter Property="Width" Value="20" />

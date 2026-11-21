@@ -7,41 +7,50 @@
 
     <Application.Resources>
         <ResourceDictionary>
-            <!-- WPF版に合わせ、入力欄・ComboBox・DataGrid見出し・Expander本文の背景はページ背景と同じ色にし、Expander見出しはアクセント色にする -->
             <ResourceDictionary.ThemeDictionaries>
                 <ResourceDictionary x:Key="Dark">
-                    <Color x:Key="QBInputBackground">#252525</Color>
-                    <SolidColorBrush x:Key="TextControlBackground" Color="{StaticResource QBInputBackground}" />
-                    <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="{StaticResource QBInputBackground}" />
-                    <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="{StaticResource QBInputBackground}" />
-                    <SolidColorBrush x:Key="ComboBoxBackground" Color="{StaticResource QBInputBackground}" />
-                    <SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="{StaticResource QBInputBackground}" />
-                    <SolidColorBrush x:Key="ComboBoxBackgroundPressed" Color="{StaticResource QBInputBackground}" />
-                    <SolidColorBrush x:Key="ComboBoxBackgroundFocused" Color="{StaticResource QBInputBackground}" />
-                    <SolidColorBrush x:Key="DataGridColumnHeaderBackgroundBrush" Color="{StaticResource QBInputBackground}" />
-                    <SolidColorBrush x:Key="ExpanderHeaderBackground" Color="{DynamicResource SystemAccentColor}" />
-                    <SolidColorBrush x:Key="ExpanderHeaderBackgroundPointerOver" Color="{DynamicResource SystemAccentColor}" />
-                    <SolidColorBrush x:Key="ExpanderHeaderBackgroundPressed" Color="{DynamicResource SystemAccentColor}" />
-                    <SolidColorBrush x:Key="ExpanderHeaderForeground" Color="White" />
-                    <SolidColorBrush x:Key="ExpanderContentBackground" Color="{StaticResource QBInputBackground}" />
-                    <SolidColorBrush x:Key="ExpanderContentBorderBrush" Color="{DynamicResource SystemAccentColor}" />
+                    <SolidColorBrush x:Key="QBWorkspaceBackground" Color="#1B1E24" />
+                    <SolidColorBrush x:Key="TextControlBackground" Color="#20242B" />
+                    <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#30363E" />
+                    <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#20242B" />
+                    <SolidColorBrush x:Key="ComboBoxBackground" Color="#20242B" />
+                    <SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="#30363E" />
+                    <SolidColorBrush x:Key="ComboBoxBackgroundFocused" Color="#20242B" />
+                    <SolidColorBrush x:Key="QBPrimaryText" Color="#E6E8ED" />
+                    <SolidColorBrush x:Key="QBSecondaryText" Color="#AFB7C3" />
+                    <SolidColorBrush x:Key="QBPanelBackground" Color="#292D33" />
+                    <SolidColorBrush x:Key="QBNavPaneBackground" Color="#20242B" />
+                    <SolidColorBrush x:Key="QBSubtleBorder" Color="#3B414B" />
+                    <SolidColorBrush x:Key="QBGroupRowBackground" Color="#30353C" />
+                    <SolidColorBrush x:Key="QBTileBackground" Color="#343A42" />
+                    <SolidColorBrush x:Key="ExpanderHeaderBackground" Color="#30353C" />
+                    <SolidColorBrush x:Key="ExpanderHeaderBackgroundPointerOver" Color="#3B424B" />
+                    <SolidColorBrush x:Key="ExpanderHeaderBackgroundPressed" Color="#414952" />
+                    <SolidColorBrush x:Key="ExpanderContentBackground" Color="#292D33" />
+                    <SolidColorBrush x:Key="ExpanderContentBorderBrush" Color="#414750" />
+                    <SolidColorBrush x:Key="DataGridColumnHeaderBackgroundBrush" Color="#30353C" />
                 </ResourceDictionary>
                 <ResourceDictionary x:Key="Light">
-                    <Color x:Key="QBInputBackground">#FFFFFF</Color>
-                    <SolidColorBrush x:Key="TextControlBackground" Color="{StaticResource QBInputBackground}" />
-                    <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="{StaticResource QBInputBackground}" />
-                    <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="{StaticResource QBInputBackground}" />
-                    <SolidColorBrush x:Key="ComboBoxBackground" Color="{StaticResource QBInputBackground}" />
-                    <SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="{StaticResource QBInputBackground}" />
-                    <SolidColorBrush x:Key="ComboBoxBackgroundPressed" Color="{StaticResource QBInputBackground}" />
-                    <SolidColorBrush x:Key="ComboBoxBackgroundFocused" Color="{StaticResource QBInputBackground}" />
-                    <SolidColorBrush x:Key="DataGridColumnHeaderBackgroundBrush" Color="{StaticResource QBInputBackground}" />
-                    <SolidColorBrush x:Key="ExpanderHeaderBackground" Color="{DynamicResource SystemAccentColor}" />
-                    <SolidColorBrush x:Key="ExpanderHeaderBackgroundPointerOver" Color="{DynamicResource SystemAccentColor}" />
-                    <SolidColorBrush x:Key="ExpanderHeaderBackgroundPressed" Color="{DynamicResource SystemAccentColor}" />
-                    <SolidColorBrush x:Key="ExpanderHeaderForeground" Color="White" />
-                    <SolidColorBrush x:Key="ExpanderContentBackground" Color="{StaticResource QBInputBackground}" />
-                    <SolidColorBrush x:Key="ExpanderContentBorderBrush" Color="{DynamicResource SystemAccentColor}" />
+                    <SolidColorBrush x:Key="QBWorkspaceBackground" Color="#F5F6F8" />
+                    <SolidColorBrush x:Key="TextControlBackground" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#F5F6F8" />
+                    <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="ComboBoxBackground" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="#F5F6F8" />
+                    <SolidColorBrush x:Key="ComboBoxBackgroundFocused" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="QBPrimaryText" Color="#252C37" />
+                    <SolidColorBrush x:Key="QBSecondaryText" Color="#647285" />
+                    <SolidColorBrush x:Key="QBPanelBackground" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="QBNavPaneBackground" Color="#EDF0F4" />
+                    <SolidColorBrush x:Key="QBSubtleBorder" Color="#DDE2E9" />
+                    <SolidColorBrush x:Key="QBGroupRowBackground" Color="#F0F2F5" />
+                    <SolidColorBrush x:Key="QBTileBackground" Color="#F2F4F7" />
+                    <SolidColorBrush x:Key="ExpanderHeaderBackground" Color="#F2F4F7" />
+                    <SolidColorBrush x:Key="ExpanderHeaderBackgroundPointerOver" Color="#E9ECF0" />
+                    <SolidColorBrush x:Key="ExpanderHeaderBackgroundPressed" Color="#E0E4E9" />
+                    <SolidColorBrush x:Key="ExpanderContentBackground" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="ExpanderContentBorderBrush" Color="#DDE1E6" />
+                    <SolidColorBrush x:Key="DataGridColumnHeaderBackgroundBrush" Color="#F2F4F7" />
                 </ResourceDictionary>
             </ResourceDictionary.ThemeDictionaries>
             <ResourceDictionary.MergedDictionaries>

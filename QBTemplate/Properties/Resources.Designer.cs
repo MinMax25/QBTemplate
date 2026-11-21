@@ -60,6 +60,14 @@ namespace QBTemplate {
             }
         }
         
+        public static string Sample_OverlayProgress => ResourceManager.GetString("Sample_OverlayProgress", resourceCulture);
+        public static string Sample_ModalProgress => ResourceManager.GetString("Sample_ModalProgress", resourceCulture);
+        public static string Sample_Indeterminate => ResourceManager.GetString("Sample_Indeterminate", resourceCulture);
+        public static string Sample_Determinate => ResourceManager.GetString("Sample_Determinate", resourceCulture);
+        public static string Sample_ProgressMessage => ResourceManager.GetString("Sample_ProgressMessage", resourceCulture);
+        public static string Sample_ProgressSubMessage => ResourceManager.GetString("Sample_ProgressSubMessage", resourceCulture);
+        public static string Sample_Cancelling => ResourceManager.GetString("Sample_Cancelling", resourceCulture);
+
         /// <summary>
         ///   Application is already running. に類似しているローカライズされた文字列を検索します。
         /// </summary>

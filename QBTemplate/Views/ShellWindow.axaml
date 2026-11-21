@@ -8,6 +8,7 @@
     xmlns:p="using:QBTemplate"
     xmlns:loc="using:libQBAvalonia.Localization"
     xmlns:vm="using:QBTemplate.ViewModels"
+    xmlns:progress="using:libQBAvalonia.ProgressServices"
     x:DataType="vm:ShellViewModel"
     mc:Ignorable="d"
     Title="{Binding Title}"
@@ -17,8 +18,8 @@
     MinHeight="600"
     Width="1300"
     Height="800">
-    <Grid RowDefinitions="Auto,*">
-        <Menu Grid.Row="0" Focusable="False">
+    <Grid RowDefinitions="Auto,*" Background="{DynamicResource QBWorkspaceBackground}">
+        <Menu Grid.Row="0" Focusable="False" Background="{DynamicResource QBNavPaneBackground}">
             <MenuItem Header="{loc:Loc Key={x:Static p:Resources.File}}">
                 <MenuItem Header="{loc:Loc Key={x:Static p:Resources.File_New}}" Command="{Binding NewFileCommand}" />
                 <Separator />
@@ -41,13 +42,8 @@
             PaneBackground="{DynamicResource QBNavPaneBackground}"
             IsPaneOpen="{Binding IsPaneOpen, Mode=TwoWay}">
             <SplitView.Pane>
-                <Grid RowDefinitions="Auto,*,Auto" TextElement.Foreground="White">
+                <Grid RowDefinitions="Auto,*,Auto">
                     <Grid.Styles>
-                        <!-- ペインはテーマに関わらず暗い色のため、アイコンは常に白にする -->
-                        <Style Selector="mi|MaterialIcon">
-                            <Setter Property="Foreground" Value="White" />
-                        </Style>
-                        <!-- 選択項目はアクセントを80%で重ねた色にする(Fluentの既定の選択色より具体的なセレクターで上書きする) -->
                         <Style Selector="ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter, ListBoxItem:selected:pointerover /template/ ContentPresenter#PART_ContentPresenter, ListBoxItem:selected:pressed /template/ ContentPresenter#PART_ContentPresenter">
                             <Setter Property="Background" Value="{DynamicResource QBNavSelectedBackground}" />
                         </Style>
@@ -78,8 +74,8 @@
                         <ListBox.ItemTemplate>
                             <DataTemplate>
                                 <Panel>
-                                    <Separator IsVisible="{Binding IsSeparator}" />
-                                    <Grid Height="48" ColumnDefinitions="48,*" IsVisible="{Binding IsItem}">
+                                    
+                                    <Grid Height="40" ColumnDefinitions="48,*" IsVisible="{Binding IsItem}">
                                         <mi:MaterialIcon
                                             Grid.Column="0"
                                             Kind="{Binding Icon}"
@@ -88,7 +84,7 @@
                                             HorizontalAlignment="Center"
                                             VerticalAlignment="Center"
                                             ToolTip.Tip="{Binding Label}" />
-                                        <TextBlock Grid.Column="1" VerticalAlignment="Center" FontSize="16" Text="{Binding Label}" />
+                                        <TextBlock Grid.Column="1" VerticalAlignment="Center" FontSize="14" Text="{Binding Label}" />
                                     </Grid>
                                 </Panel>
                             </DataTemplate>
@@ -107,7 +103,7 @@
                         </ListBox.Styles>
                         <ListBox.ItemTemplate>
                             <DataTemplate>
-                                <Grid Height="48" ColumnDefinitions="48,*">
+                                <Grid Height="40" ColumnDefinitions="48,*">
                                     <mi:MaterialIcon
                                         Grid.Column="0"
                                         Kind="{Binding Icon}"
@@ -116,7 +112,7 @@
                                         HorizontalAlignment="Center"
                                         VerticalAlignment="Center"
                                         ToolTip.Tip="{Binding Label}" />
-                                    <TextBlock Grid.Column="1" VerticalAlignment="Center" FontSize="16" Text="{Binding Label}" />
+                                    <TextBlock Grid.Column="1" VerticalAlignment="Center" FontSize="14" Text="{Binding Label}" />
                                 </Grid>
                             </DataTemplate>
                         </ListBox.ItemTemplate>
@@ -124,7 +120,8 @@
                 </Grid>
             </SplitView.Pane>
 
-            <ContentControl x:Name="NavigationHost" Focusable="False" />
+            <ContentControl x:Name="NavigationHost" Focusable="False" Background="{DynamicResource QBWorkspaceBackground}" />
         </SplitView>
+        <progress:ProgressOverlayHost Grid.RowSpan="2" />
     </Grid>
 </Window>

@@ -333,4 +333,11 @@
   <data name="Sample_Tab2" xml:space="preserve">
     <value>Tab 2</value>
   </data>
+  <data name="Sample_OverlayProgress" xml:space="preserve"><value>Overlay progress</value></data>
+  <data name="Sample_ModalProgress" xml:space="preserve"><value>Modal progress</value></data>
+  <data name="Sample_Indeterminate" xml:space="preserve"><value>Indeterminate</value></data>
+  <data name="Sample_Determinate" xml:space="preserve"><value>Determinate</value></data>
+  <data name="Sample_ProgressMessage" xml:space="preserve"><value>Processing…</value></data>
+  <data name="Sample_ProgressSubMessage" xml:space="preserve"><value>Working…</value></data>
+  <data name="Sample_Cancelling" xml:space="preserve"><value>Cancelling…</value></data>
 </root>

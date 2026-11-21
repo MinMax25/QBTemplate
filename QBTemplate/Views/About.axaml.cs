@@ -1,6 +1,6 @@
 using System.Diagnostics;
 using Avalonia.Controls;
-using Avalonia.Input;
+using Avalonia.Interactivity;
 
 namespace QBTemplate.Views
 {
@@ -12,7 +12,7 @@ namespace QBTemplate.Views
             InitializeComponent();
         }
 
-        private void OnLinkPressed(object sender, PointerPressedEventArgs e)
+        private void OnLinkClicked(object sender, RoutedEventArgs e)
         {
             if (sender is Control { Tag: string url })
             {
