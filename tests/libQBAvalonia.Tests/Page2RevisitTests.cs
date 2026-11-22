@@ -11,10 +11,8 @@ using Xunit;
 
 namespace libQBAvalonia.Tests;
 
-// 実アプリ(QBTemplate.App)のスタイル・テーマでViewを生成し、2リージョン構成のナビゲーションをヘッドレスで検証する
 public class Page2RevisitTests
 {
-    // ヘッドレスセッションはプロセス内で1つだけ作り、全テストで共有する(HeadlessTestSession)
     private static Lazy<HeadlessUnitTestSession> Session => HeadlessTestSession.Instance;
 
     private sealed class StubContainer : IDIContainer
@@ -34,7 +32,6 @@ public class Page2RevisitTests
         public void OnNavigatedTo(object parameter) => Log.Add("to");
     }
 
-    // アタッチ時に例外を投げるページ(表示への追加・差し替え自体が失敗する)
     private sealed class ThrowOnAttachPage : UserControl
     {
         protected override void OnAttachedToVisualTree(Avalonia.VisualTreeAttachmentEventArgs e)
@@ -43,7 +40,6 @@ public class Page2RevisitTests
         }
     }
 
-    // アタッチを後から失敗させられるページ(表示の復元自体の失敗を再現する)
     private sealed class FlakyAttachPage : UserControl
     {
         public bool FailOnAttach { get; set; }
@@ -59,7 +55,6 @@ public class Page2RevisitTests
         }
     }
 
-    // Visual Treeへの着脱回数を数えるページ
     private sealed class CountingPage : UserControl
     {
         public int Attached { get; private set; }
@@ -90,7 +85,6 @@ public class Page2RevisitTests
         public PageCacheMode GetCacheMode(string key) => _pages[key].Mode;
         public Control GetPage(string key) => _pages[key].Page;
 
-        // 実際のPageServiceと同じく、キャッシュ有効のページは何もしない
         public void Release(Control page)
         {
             if (_pages.Values.Any(p => ReferenceEquals(p.Page, page) && p.Mode == PageCacheMode.Disabled))
@@ -100,7 +94,6 @@ public class Page2RevisitTests
         }
     }
 
-    // 実アプリのShellWindowと同じ構成: 2つの表示領域が同じ領域を共有する
     private sealed class Shell
     {
         public Panel EnabledHost { get; } = new();
@@ -117,8 +110,6 @@ public class Page2RevisitTests
         public Control? Shown => DisabledHost.Content as Control ?? EnabledHost.Children.FirstOrDefault(c => c.IsVisible);
     }
 
-    // Page2(グループ化DataGrid)をEnabledで保持したまま、別ページへ切り替えて戻す。
-    // Visual Treeから外れないため、再表示で例外にならず、View・ItemsSourceも作り直されない
     [Fact]
     public async Task CachedPage2StaysInTheVisualTreeAcrossSwitches()
     {
@@ -157,7 +148,6 @@ public class Page2RevisitTests
         }, CancellationToken.None);
     }
 
-    // 再表示後も選択項目が保持される
     [Fact]
     public async Task SelectionIsKeptAcrossSwitches()
     {
@@ -187,7 +177,6 @@ public class Page2RevisitTests
         }, CancellationToken.None);
     }
 
-    // 切り替え(Disabled表示中を含む)の間も、Enabledページは領域に残り続ける
     [Fact]
     public async Task EnabledPageIsNotRemovedWhileADisabledPageIsShown()
     {
@@ -215,7 +204,6 @@ public class Page2RevisitTests
         }, CancellationToken.None);
     }
 
-    // 表示の追加・差し替えが失敗した場合、表示と通知を元の状態へ戻し、新ページを手放す
     [Fact]
     public async Task FailedDisplayRollsBack()
     {
@@ -243,7 +231,6 @@ public class Page2RevisitTests
         }, CancellationToken.None);
     }
 
-    // 表示の復元自体が失敗しても、元の例外を保持して復旧失敗を伝え、表示中のページを破棄しない
     [Fact]
     public async Task FailedRestoreIsReportedAndDoesNotReleaseADisplayedPage()
     {
@@ -263,7 +250,6 @@ public class Page2RevisitTests
             shell.Window.UpdateLayout();
             currentVm.Log.Clear();
 
-            // 切り替えの失敗後、旧ページへ戻す際にも失敗させる
             current.FailOnAttach = true;
             var ex = Assert.Throws<AggregateException>(() => nav.NavigateTo("next"));
 
@@ -271,15 +257,13 @@ public class Page2RevisitTests
             Assert.Contains(ex.InnerExceptions, e => e.Message == "restore failed");
             Assert.Contains("rollback was incomplete", ex.Message);
 
-            // 旧ページは破棄されない。新ページは、表示から外れている場合に限って解放される
             Assert.DoesNotContain(current, pages.Released);
             Assert.Equal(!ReferenceEquals(shell.DisabledHost.Content, next), pages.Released.Contains(next));
-            // 復帰通知は、表示を復元できていないため行わない
+             
             Assert.Equal(["from"], currentVm.Log);
         }, CancellationToken.None);
     }
 
-    // 実アプリのShellWindow(AXAML)に2つの表示領域があり、同じ領域を共有している
     [Fact]
     public async Task ShellWindowDefinesBothPageHostsInTheSameArea()
     {

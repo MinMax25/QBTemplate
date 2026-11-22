@@ -6,56 +6,51 @@ using libQBAvalonia.Attributes;
 using QBTemplate.Class;
 using QBTemplate.Views;
 
-namespace QBTemplate.ViewModels
+namespace QBTemplate.ViewModels;
+
+[DIWindow<About>]
+public partial class AboutViewModel : ViewModelBase
 {
-    [DIWindow<About>]
-    public partial class AboutViewModel : ViewModelBase
+    #region Fields
+
+    [ObservableProperty]
+    private string _license;
+
+    [ObservableProperty]
+    private string _applicationName;
+
+    [ObservableProperty]
+    private string _version;
+
+    [ObservableProperty]
+    private string _copyright = "© 2026 Min Max";
+
+    #endregion
+
+    #region ctor
+
+    public AboutViewModel()
     {
-        #region Fields
+        ApplicationName = typeof(App).Assembly.GetName().Name;
 
-        // ライセンス情報のテキスト
-        [ObservableProperty]
-        private string _license;
+        string fullName = typeof(App).Assembly.Location;
+        FileVersionInfo info = FileVersionInfo.GetVersionInfo(fullName);
 
-        // アプリケーション名
-        [ObservableProperty]
-        private string _applicationName;
+        Version = $"Version {info.FileVersion}";
 
-        // バージョン情報文字列
-        [ObservableProperty]
-        private string _version;
+        string assemblyLocation = Assembly.GetExecutingAssembly().Location;
+        string directory = Path.GetDirectoryName(assemblyLocation);
 
-        // コピーライト表記
-        [ObservableProperty]
-        private string _copyright = "© 2026 Min Max";
-
-        #endregion
-
-        #region ctor
-
-        public AboutViewModel()
+        if (directory != null)
         {
-            ApplicationName = typeof(App).Assembly.GetName().Name;
+            string path = Path.Combine(directory, @"Resources\license.txt");
 
-            string fullName = typeof(App).Assembly.Location;
-            FileVersionInfo info = FileVersionInfo.GetVersionInfo(fullName);
-
-            Version = $"Version {info.FileVersion}";
-
-            string assemblyLocation = Assembly.GetExecutingAssembly().Location;
-            string directory = Path.GetDirectoryName(assemblyLocation);
-
-            if (directory != null)
+            if (File.Exists(path))
             {
-                string path = Path.Combine(directory, @"Resources\license.txt");
-
-                if (File.Exists(path))
-                {
-                    License = File.ReadAllText(path);
-                }
+                License = File.ReadAllText(path);
             }
         }
-
-        #endregion
     }
+
+    #endregion
 }

@@ -11,13 +11,10 @@ using Xunit;
 
 namespace libQBAvalonia.Tests;
 
-// 言語選択ComboBoxのComboBoxItemが IsEnabled を IsSelectable へBindingしても、
-// 通常の言語項目でBindingエラーが出ないこと、見出しだけが選択不可であることを検証する
 public class LanguageSelectorBindingTests
 {
     private static Lazy<HeadlessUnitTestSession> Session => HeadlessTestSession.Instance;
 
-    // Bindingエリアの警告以上を記録するログシンク
     private sealed class BindingLogSink : ILogSink
     {
         public List<string> Messages { get; } = [];
@@ -65,7 +62,6 @@ public class LanguageSelectorBindingTests
                     new LanguageInfo { Code = "de-DE", DisplayName = "Deutsch", IsBuiltIn = false },
                 ];
 
-                // SettingPage.axamlの言語選択と同じStyle(ComboBoxItemのIsEnabledをIsSelectableへBinding)
                 var comboBox = new ComboBox { ItemsSource = items };
                 var style = new Style(x => x.OfType<ComboBoxItem>());
                 style.Setters.Add(new Setter(InputElement.IsEnabledProperty, new Binding("IsSelectable")));

@@ -2,38 +2,31 @@ using libQBAvalonia.DialogServices;
 using libQBAvalonia.WindowServices;
 using QBTemplate.Contracts.Services;
 
-namespace QBTemplate.Class.Services
+namespace QBTemplate.Class.Services;
+
+public interface IDIContainer
 {
-    public interface IDIContainer
-    {
-        #region Properties
+    #region Properties
 
-        #region Services
+    #region Services
 
-        // ナビゲーションサービス
-        INavigationService Navigation { get; }
+    INavigationService Navigation { get; }
 
-        // ダイアログサービス
-        IDialogService Dialog { get; }
+    IDialogService Dialog { get; }
 
-        // ウィンドウサービス
-        IWindowService WindowService { get; }
+    IWindowService WindowService { get; }
 
-        // 設定管理サービス
-        ISettingService SettingService { get; }
+    ISettingService SettingService { get; }
 
-        #endregion
+    #endregion
 
-        #endregion
+    #endregion
 
-        #region Methods
+    #region Methods
 
-        // コンテナの初期化処理
-        void Initialize();
+    void Initialize();
 
-        // データの保存等の終了前処理
-        void Flush();
+    void Flush();
 
-        #endregion
-    }
+    #endregion
 }

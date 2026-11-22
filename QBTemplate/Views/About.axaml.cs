@@ -2,23 +2,22 @@ using System.Diagnostics;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 
-namespace QBTemplate.Views
-{
-    public partial class About
-        : Window
-    {
-        public About()
-        {
-            InitializeComponent();
-        }
+namespace QBTemplate.Views;
 
-        private void OnLinkClicked(object sender, RoutedEventArgs e)
+public partial class About
+    : Window
+{
+    public About()
+    {
+        InitializeComponent();
+    }
+
+    private void OnLinkClicked(object sender, RoutedEventArgs e)
+    {
+        if (sender is Control { Tag: string url })
         {
-            if (sender is Control { Tag: string url })
-            {
-                Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
-                e.Handled = true;
-            }
+            Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
+            e.Handled = true;
         }
     }
 }

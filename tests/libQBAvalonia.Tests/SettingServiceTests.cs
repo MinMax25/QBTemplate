@@ -8,8 +8,6 @@ using Xunit;
 
 namespace libQBAvalonia.Tests;
 
-// 設定サービス(M-3)の、言語コードのフォールバック、起動中止時の原本保護、保存失敗の伝播を検証する。
-// 言語の適用は静的なカルチャを書き換えるため、各テストの後で既定へ戻す
 public sealed class SettingServiceTests : IDisposable
 {
     private readonly string _directory = Path.Combine(Path.GetTempPath(), "QBSettingTests", Guid.NewGuid().ToString("N"));
@@ -18,7 +16,6 @@ public sealed class SettingServiceTests : IDisposable
 
     private readonly CultureInfo _originalUiCulture = Thread.CurrentThread.CurrentUICulture;
 
-    // 読み込みの失敗を再現し、Saveが呼ばれたかを記録するストア
     private sealed class ThrowingStore(SettingStoreException exception) : ISettingStore<AppSettings>
     {
         public int SaveCount { get; private set; }
@@ -69,7 +66,6 @@ public sealed class SettingServiceTests : IDisposable
         Assert.Equal("Red", service.ThemeColor);
         Assert.Equal(Pages.Page3, service.StartUpPage);
 
-        // ファイル自体は不正ではないので、バックアップは作られない
         Assert.Empty(Directory.GetFiles(_directory, "*.bak"));
     }
 
@@ -112,7 +108,6 @@ public sealed class SettingServiceTests : IDisposable
         Assert.True(File.Exists(report.BackupPath));
         Assert.Equal("StartUpPage = \"Page99\"\nThemeColor = \"Red\"\n", File.ReadAllText(report.BackupPath));
 
-        // ファイル全体が不正なので、正常な項目も含めて既定値になる
         Assert.Equal("Steel", service.ThemeColor);
         Assert.Equal(Pages.Page1, service.StartUpPage);
     }
@@ -125,7 +120,6 @@ public sealed class SettingServiceTests : IDisposable
 
         Assert.Throws<SettingReadException>(() => service.Load());
 
-        // 起動を中止した後の終了処理でSaveが呼ばれても、既定値で原本を上書きしない
         service.Save();
         Assert.Equal(0, store.SaveCount);
     }
@@ -188,12 +182,10 @@ public sealed class SettingServiceTests : IDisposable
     {
         LocalizationManager.Instance.RegisterResourceManager("QBTemplate.Resources", QBTemplate.Resources.ResourceManager);
 
-        // OSのUI言語が日本語の環境を再現し、Appが起動時に行う初期言語の適用を行う
         Thread.CurrentThread.CurrentUICulture = new CultureInfo("ja-JP");
         LocalizationManager.Instance.SetCulture("ja-JP");
         SettingService.ApplyLanguage(SettingService.DefaultLanguage);
 
-        // 読み込み失敗による起動中止の通知(設定の読み込み前に表示される)が英語になる
         var message = QBTemplate.Class.StartupNotice.StartupFailure(
             new SettingReadException(SettingPath, new IOException("locked")), SettingPath);
         Assert.Contains("could not be read", message);
@@ -214,7 +206,6 @@ public sealed class SettingServiceTests : IDisposable
         var ja = QBTemplate.Class.StartupNotice.SaveFailure(new SettingSaveException(SettingPath, new IOException("x")));
         Assert.Contains("保存できませんでした", ja);
 
-        // 起動後の動的な言語切り替えが従来どおり動く
         service.Language = "en-US";
         var en = QBTemplate.Class.StartupNotice.SaveFailure(new SettingSaveException(SettingPath, new IOException("x")));
         Assert.Contains("could not be saved", en);

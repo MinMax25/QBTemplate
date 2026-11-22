@@ -1,9 +1,8 @@
-namespace QBTemplate.Contracts.ViewModels
-{
-    public interface INavigationAware
-    {
-        void OnNavigatedTo(object parameter);
+namespace QBTemplate.Contracts.ViewModels;
 
-        void OnNavigatedFrom();
-    }
+public interface INavigationAware
+{
+    void OnNavigatedTo(object parameter);
+
+    void OnNavigatedFrom();
 }

@@ -6,14 +6,10 @@ using Xunit;
 
 namespace libQBAvalonia.Tests;
 
-// 設定ストア(M-3)の、ファイルなし・内容不正・読み取り不能・バックアップ・保存失敗の分類を検証する。
-// アクセス拒否やI/Oエラーは、OS権限に依存せず「ディレクトリがファイルの位置にある」「別ハンドルが排他的に開いている」
-// という再現しやすい状態で作る
 public class TomlSettingStoreTests : IDisposable
 {
     private readonly string _directory = Path.Combine(Path.GetTempPath(), "QBSettingTests", Guid.NewGuid().ToString("N"));
 
-    // 同じ秒に作られたバックアップ名の衝突を再現するため、時刻を固定する
     private sealed class FixedTimeProvider(DateTimeOffset now) : TimeProvider
     {
         public override DateTimeOffset GetUtcNow() => now.ToUniversalTime();
@@ -86,7 +82,6 @@ public class TomlSettingStoreTests : IDisposable
     [Fact]
     public void SaveThenLoad_RestoresValues_AtAnyCallerSpecifiedPath()
     {
-        // 存在しないディレクトリも作成して保存できる。保存先はライブラリ側で固定されない
         foreach (var path in new[] { SettingPath, Path.Combine(_directory, "nested", "deeper", "Portable.toml") })
         {
             var store = CreateStore(path);
@@ -108,7 +103,6 @@ public class TomlSettingStoreTests : IDisposable
             Assert.Equal(Pages.Page4, loaded.Settings.StartUpPage);
         }
 
-        // 一時ファイルが残らない
         Assert.Empty(Directory.GetFiles(_directory, "*.tmp", SearchOption.AllDirectories));
     }
 
@@ -123,7 +117,6 @@ public class TomlSettingStoreTests : IDisposable
         Assert.Equal(SettingLoadStatus.Invalid, result.Status);
         Assert.False(string.IsNullOrEmpty(result.InvalidReason));
 
-        // 既定値が返り、バックアップに原本のバイト列がそのまま残る
         Assert.Equal("Steel", result.Settings.ThemeColor);
         Assert.Equal($"{SettingPath}.{BackupStamp}.bak", result.BackupPath);
         Assert.Equal(original, File.ReadAllBytes(result.BackupPath!));
@@ -157,7 +150,6 @@ public class TomlSettingStoreTests : IDisposable
         Assert.Single(BackupFiles());
     }
 
-    // 設定内容とは無関係な不具合を再現する型。デシリアライズ時のインスタンス生成で例外になる
     public sealed class ExplodingSettings
     {
         public static bool Armed { get; set; }
@@ -181,7 +173,6 @@ public class TomlSettingStoreTests : IDisposable
         ExplodingSettings.Armed = true;
         try
         {
-            // 設定破損とは判断せず(Invalidを返さず)、バックアップも作らずに例外として伝える
             var ex = Assert.Throws<System.Reflection.TargetInvocationException>(() => store.Load());
             Assert.IsType<InvalidOperationException>(ex.InnerException);
         }
@@ -199,7 +190,6 @@ public class TomlSettingStoreTests : IDisposable
     {
         File.WriteAllText(SettingPath, "broken = [");
 
-        // 先に、同名のバックアップが別の内容で存在する
         var occupied = $"{SettingPath}.{BackupStamp}.bak";
         File.WriteAllText(occupied, "existing backup");
 
@@ -219,7 +209,6 @@ public class TomlSettingStoreTests : IDisposable
     {
         File.WriteAllText(SettingPath, "broken = [");
 
-        // バックアップ先の名前をディレクトリが占有していて、ファイルを作成できない
         Directory.CreateDirectory($"{SettingPath}.{BackupStamp}.bak");
 
         var ex = Assert.Throws<SettingBackupException>(() => CreateStore().Load());
@@ -232,7 +221,6 @@ public class TomlSettingStoreTests : IDisposable
     [Fact]
     public void Load_AccessDenied_IsReadErrorNotCorruption()
     {
-        // ファイルの位置にディレクトリがあり、開こうとするとアクセス拒否になる
         Directory.CreateDirectory(SettingPath);
 
         var ex = Assert.Throws<SettingReadException>(() => CreateStore().Load());
@@ -249,7 +237,6 @@ public class TomlSettingStoreTests : IDisposable
         var original = "ThemeColor = \"Red\"\n";
         File.WriteAllText(SettingPath, original);
 
-        // 別ハンドルが排他的に開いていて、共有違反(I/Oエラー)になる。内容は正常なので、破損扱いにしてはならない
         using (new FileStream(SettingPath, FileMode.Open, FileAccess.Read, FileShare.None))
         {
             var ex = Assert.Throws<SettingReadException>(() => CreateStore().Load());
@@ -269,7 +256,6 @@ public class TomlSettingStoreTests : IDisposable
         store.Save(new AppSettings { ThemeColor = "Red" });
         var before = File.ReadAllBytes(SettingPath);
 
-        // 読み取りだけを許可して開かれていると、置き換えに失敗する
         using (new FileStream(SettingPath, FileMode.Open, FileAccess.Read, FileShare.Read))
         {
             var ex = Assert.Throws<SettingSaveException>(() => store.Save(new AppSettings { ThemeColor = "Blue" }));
@@ -284,7 +270,6 @@ public class TomlSettingStoreTests : IDisposable
     [Fact]
     public void Save_DirectoryCannotBeCreated_Throws()
     {
-        // ディレクトリを作るべき位置に、同名のファイルがある
         var blocker = Path.Combine(_directory, "blocker");
         File.WriteAllText(blocker, "file");
 

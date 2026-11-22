@@ -8,7 +8,6 @@ using Xunit;
 
 namespace libQBAvalonia.Tests;
 
-// 設定ファイルに関する起動時の通知(M-3)の文言と、オーナーなしダイアログの表示を検証する
 public class StartupNoticeTests
 {
     private const string FilePath = @"C:\Users\test\AppData\Roaming\QBTemplate\Setting.toml";
@@ -110,7 +109,6 @@ public class StartupNoticeTests
                 var dialog = StartupNotice.CreateDialog("QBTemplate", "message body", DialogType.Error);
                 var vm = (GenericDialogViewModel)dialog.DataContext!;
 
-                // メインウィンドウがない状態でも表示でき、OKボタンだけを持つ
                 dialog.Show();
                 Assert.True(dialog.IsVisible);
                 Assert.Equal("message body", vm.Message);
@@ -132,7 +130,6 @@ public class StartupNoticeTests
         await HeadlessTestSession.Instance.Value.Dispatch(
             () =>
             {
-                // 一度閉じたウィンドウは再表示できず、Showが例外になる。終了処理を止めずに失敗を返すこと
                 var dialog = StartupNotice.CreateDialog("QBTemplate", "save failed", DialogType.Error);
                 dialog.Show();
                 dialog.Close();
@@ -174,7 +171,6 @@ public class StartupNoticeTests
                 var dialog = StartupNotice.CreateDialog("QBTemplate", "save failed", DialogType.Error);
                 var vm = (GenericDialogViewModel)dialog.DataContext!;
 
-                // 待機中のUIスレッドでOKが押されたものとして、メッセージ処理の中から閉じる
                 Dispatcher.UIThread.Post(() =>
                 {
                     Assert.False(returned);

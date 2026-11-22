@@ -1,12 +1,11 @@
-namespace QBTemplate.Class.Enums
+namespace QBTemplate.Class.Enums;
+
+internal enum PageIcon
 {
-    internal enum PageIcon
-    {
-        Page1,
-        Page2,
-        Page3,
-        Page4,
-        Page5,
-        SettingPage
-    }
+    Page1,
+    Page2,
+    Page3,
+    Page4,
+    Page5,
+    SettingPage
 }

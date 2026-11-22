@@ -7,8 +7,6 @@ using Xunit;
 
 namespace libQBAvalonia.Tests;
 
-// 外部言語パックの検証と、不正なパックがあっても起動を継続するための動作(M-4)を検証する。
-// LocalizationManagerはシングルトンのため、各テストの後で外部パックなしの状態へ戻す
 public sealed class LanguagePackValidationTests : IDisposable
 {
     private const string Group = "QBTemplate.Resources";
@@ -190,7 +188,7 @@ public sealed class LanguagePackValidationTests : IDisposable
         var error = Assert.Single(manager.LanguagePackErrors);
         Assert.Equal(bad, error.Path);
         Assert.False(IsAvailable(manager, "fr-FR"));
-        // 正常だったファイルの内容も適用されない
+         
         Assert.False(manager.TryGetOverride(Group + ".Title_Page1", out _));
     }
 
@@ -314,7 +312,6 @@ public sealed class LanguagePackValidationTests : IDisposable
         Assert.Equal(Path.Combine(_languages, folder), error.Path);
         Assert.Contains("built in", error.Reason);
 
-        // 利用可能言語は内蔵の2件のまま(重複登録なし、DisplayNameなども内蔵のまま)
         Assert.Equal(["en-US", "ja-JP"], manager.AvailableLanguages.Select(l => l.Code).ToArray());
         Assert.All(manager.AvailableLanguages, l => Assert.True(l.IsBuiltIn));
 
@@ -324,7 +321,6 @@ public sealed class LanguagePackValidationTests : IDisposable
         manager.SetCulture("ja-JP");
         Assert.NotEqual("HIJACKED", manager.Require<QBTemplate.Resources>("Title_Page1"));
 
-        // ファイルは変更されない
         Assert.Equal(before, Hash(file));
     }
 
@@ -478,7 +474,6 @@ public sealed class LanguagePackValidationTests : IDisposable
         Assert.Equal("fr-FR", report.UnavailableLanguage);
         Assert.False(report.IsLanguageInvalid);
 
-        // 言語の理由とパックの失敗は、1つの通知にまとめられ、原因は「パックの読み込み失敗」と伝わる
         var message = StartupNotice.FromReport(SettingPath, report);
         Assert.Contains("language pack that could not be loaded", message);
         Assert.Contains("Invalid XML", message);

@@ -1,9 +1,8 @@
 using libQBAvalonia.Enums;
 
-namespace QBTemplate.Services
+namespace QBTemplate.Services;
+
+public interface IThemeSelectorService
 {
-    public interface IThemeSelectorService
-    {
-        void SetTheme(BaseTheme theme, string colorname);
-    }
+    void SetTheme(BaseTheme theme, string colorname);
 }

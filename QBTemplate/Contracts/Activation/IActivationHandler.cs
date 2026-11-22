@@ -1,9 +1,8 @@
-namespace QBTemplate.Contracts.Activation
-{
-    public interface IActivationHandler
-    {
-        bool CanHandle();
+namespace QBTemplate.Contracts.Activation;
 
-        Task HandleAsync();
-    }
+public interface IActivationHandler
+{
+    bool CanHandle();
+
+    Task HandleAsync();
 }
