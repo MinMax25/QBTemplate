@@ -5,6 +5,7 @@ using Avalonia.Styling;
 using Avalonia.Themes.Fluent;
 using libQBAvalonia.Attributes;
 using libQBAvalonia.Enums;
+using QBTemplate.Contracts.Services;
 
 namespace QBTemplate.Services;
 

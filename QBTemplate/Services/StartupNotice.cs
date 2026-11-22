@@ -4,9 +4,9 @@ using Avalonia.Threading;
 using libQBAvalonia.DialogServices;
 using libQBAvalonia.Localization;
 using libQBAvalonia.Settings;
-using QBTemplate.Class.Services;
+using QBTemplate.Models;
 
-namespace QBTemplate.Class;
+namespace QBTemplate.Services;
 
 public static class StartupNotice
 {

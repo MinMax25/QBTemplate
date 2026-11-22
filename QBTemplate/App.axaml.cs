@@ -14,8 +14,6 @@ using libQBAvalonia.WindowServices;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using QBTemplate.Class;
-using QBTemplate.Class.Services;
 using QBTemplate.Contracts.Services;
 using QBTemplate.Models;
 using QBTemplate.Services;

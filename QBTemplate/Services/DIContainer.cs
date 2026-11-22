@@ -3,7 +3,7 @@ using libQBAvalonia.DialogServices;
 using libQBAvalonia.WindowServices;
 using QBTemplate.Contracts.Services;
 
-namespace QBTemplate.Class.Services;
+namespace QBTemplate.Services;
 
 [DISingleton<IDIContainer>]
 public class DIContainer : IDIContainer, IDisposable

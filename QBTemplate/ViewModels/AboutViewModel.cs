@@ -3,7 +3,6 @@ using System.IO;
 using System.Reflection;
 using CommunityToolkit.Mvvm.ComponentModel;
 using libQBAvalonia.Attributes;
-using QBTemplate.Class;
 using QBTemplate.Views;
 
 namespace QBTemplate.ViewModels;

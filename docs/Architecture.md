@@ -10,10 +10,15 @@ QBTemplateはC#・Avalonia（Fluentテーマ）のアプリケーションで、
 QBTemplate/
 ├── QBTemplate/            アプリ本体
 │   ├── App.axaml.cs       起動・終了処理、DI登録
-│   ├── Class/             アプリ固有のサービス・補助クラス（設定、通知、国旗画像など）
-│   ├── Contracts/         サービス・ViewModelのインターフェース
-│   ├── Services/          ナビゲーション、ページ管理、テーマ切り替え
-│   ├── ViewModels/        ViewModel
+│   ├── Behaviors/         DataGridなどに付けるBehavior
+│   ├── Contracts/         サービス・ViewModel・Viewのインターフェース
+│   ├── Converters/        値コンバーター、国旗画像の提供
+│   ├── Extensions/        拡張メソッド
+│   ├── Models/            設定・構成データ、ページ種別
+│   ├── Services/          設定、通知、ナビゲーション、ページ管理、テーマ切り替え
+│   ├── Styles/            スタイル・リソース辞書
+│   ├── Utilities/         ユーティリティ
+│   ├── ViewModels/        ViewModelと表示補助クラス
 │   ├── Views/             View（ShellWindow、Page1〜Page5、About）
 │   ├── Languages/         外部言語パックの配置先（実行時に読み込む）
 │   ├── LanguagePacks/     言語パックのサンプル（配布物には含めない）

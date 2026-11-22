@@ -1,8 +1,7 @@
 using libQBAvalonia.Enums;
 using libQBAvalonia.Settings;
-using QBTemplate.Class.Enums;
-using QBTemplate.Class.Services;
 using Xunit;
+using QBTemplate.Models;
 
 namespace libQBAvalonia.Tests;
 

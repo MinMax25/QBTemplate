@@ -1,4 +1,4 @@
-namespace QBTemplate.Class;
+namespace QBTemplate.Behaviors;
 
 public sealed class GroupExpandRequest
 {

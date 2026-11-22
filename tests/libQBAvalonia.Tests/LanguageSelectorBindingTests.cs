@@ -6,8 +6,8 @@ using Avalonia.Logging;
 using Avalonia.Styling;
 using Avalonia.Threading;
 using libQBAvalonia.Localization;
-using QBTemplate.Class;
 using Xunit;
+using QBTemplate.ViewModels;
 
 namespace libQBAvalonia.Tests;
 

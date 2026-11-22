@@ -1,4 +1,4 @@
-namespace QBTemplate.Class;
+namespace QBTemplate.Utilities;
 
 public static class MultiStartupUtil
 {

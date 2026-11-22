@@ -1,8 +1,7 @@
 using Avalonia.Media;
 using libQBAvalonia.Attributes;
 using libQBAvalonia.Localization;
-using QBTemplate.Class;
-using QBTemplate.Class.Services;
+using QBTemplate.Contracts.Services;
 using QBTemplate.Services;
 using QBTemplate.Views;
 

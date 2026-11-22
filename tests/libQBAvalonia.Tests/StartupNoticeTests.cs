@@ -2,9 +2,9 @@ using Avalonia.Threading;
 using libQBAvalonia.DialogServices;
 using libQBAvalonia.Localization;
 using libQBAvalonia.Settings;
-using QBTemplate.Class;
-using QBTemplate.Class.Services;
 using Xunit;
+using QBTemplate.Models;
+using QBTemplate.Services;
 
 namespace libQBAvalonia.Tests;
 

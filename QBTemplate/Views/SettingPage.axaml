@@ -6,7 +6,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:mi="using:Material.Icons.Avalonia"
     xmlns:loc="using:libQBAvalonia.Localization"
-    xmlns:local="using:QBTemplate.Class"
+    xmlns:local="using:QBTemplate.ViewModels"
     mc:Ignorable="d"
     d:DesignHeight="1000"
     d:DesignWidth="1200">

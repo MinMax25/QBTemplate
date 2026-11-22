@@ -1,9 +1,8 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using libQBAvalonia.Attributes;
-using QBTemplate.Class;
-using QBTemplate.Class.Enums;
-using QBTemplate.Class.Services;
+using QBTemplate.Contracts.Services;
+using QBTemplate.Models;
 using QBTemplate.Views;
 
 namespace QBTemplate.ViewModels;

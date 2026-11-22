@@ -3,7 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using libQBAvalonia.Localization;
 using Material.Icons;
 
-namespace QBTemplate.Class;
+namespace QBTemplate.ViewModels;
 
 public partial class NavMenuItem : ObservableObject
 {

@@ -1,9 +1,9 @@
 using System.Globalization;
 using System.Security.Cryptography;
 using libQBAvalonia.Localization;
-using QBTemplate.Class;
-using QBTemplate.Class.Services;
 using Xunit;
+using QBTemplate.Models;
+using QBTemplate.Services;
 
 namespace libQBAvalonia.Tests;
 
@@ -426,7 +426,7 @@ public sealed class LanguagePackValidationTests : IDisposable
 
     private string SettingPath => Path.Combine(_root, "Setting.toml");
 
-    private SettingService CreateService() => new(new libQBAvalonia.Settings.TomlSettingStore<QBTemplate.Class.Services.AppSettings>(SettingPath), null!);
+    private SettingService CreateService() => new(new libQBAvalonia.Settings.TomlSettingStore<QBTemplate.Models.AppSettings>(SettingPath), null!);
 
     [Fact]
     public void Notice_MultipleBadPacks_AreAggregatedIntoOneMessage()
@@ -470,7 +470,7 @@ public sealed class LanguagePackValidationTests : IDisposable
         Assert.Equal("en-US", service.Language);
         Assert.Equal(libQBAvalonia.Enums.BaseTheme.Light, service.BaseTheme);
         Assert.Equal("Red", service.ThemeColor);
-        Assert.Equal(QBTemplate.Class.Enums.Pages.Page3, service.StartUpPage);
+        Assert.Equal(QBTemplate.Models.Pages.Page3, service.StartUpPage);
         Assert.Equal("fr-FR", report.UnavailableLanguage);
         Assert.False(report.IsLanguageInvalid);
 

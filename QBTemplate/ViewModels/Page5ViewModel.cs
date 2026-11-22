@@ -1,6 +1,5 @@
 using libQBAvalonia.Attributes;
-using QBTemplate.Class;
-using QBTemplate.Class.Services;
+using QBTemplate.Contracts.Services;
 using QBTemplate.Views;
 
 namespace QBTemplate.ViewModels;

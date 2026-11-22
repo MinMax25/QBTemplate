@@ -3,10 +3,11 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using libQBAvalonia.Attributes;
 using libQBAvalonia.Enums;
 using libQBAvalonia.Settings;
-using QBTemplate.Class.Enums;
+using QBTemplate.Contracts.Services;
+using QBTemplate.Models;
 using QBTemplate.Services;
 
-namespace QBTemplate.Class.Services;
+namespace QBTemplate.Services;
 
 [DISingleton<ISettingService>]
 public partial class SettingService : ObservableObject, ISettingService

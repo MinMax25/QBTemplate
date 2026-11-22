@@ -1,8 +1,9 @@
 using libQBAvalonia.DialogServices;
 using libQBAvalonia.WindowServices;
 using QBTemplate.Contracts.Services;
+using QBTemplate.Services;
 
-namespace QBTemplate.Class.Services;
+namespace QBTemplate.Contracts.Services;
 
 public interface IDIContainer
 {

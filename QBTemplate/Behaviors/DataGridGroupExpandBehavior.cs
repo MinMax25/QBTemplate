@@ -2,9 +2,8 @@ using Avalonia;
 using Avalonia.Collections;
 using Avalonia.Controls;
 using Avalonia.Xaml.Interactivity;
-using QBTemplate.Class;
 
-namespace QBTemplate.Class.Behaviors;
+namespace QBTemplate.Behaviors;
 
 public class DataGridGroupExpandBehavior : Behavior<DataGrid>
 {

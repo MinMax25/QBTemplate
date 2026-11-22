@@ -56,7 +56,7 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceInclude Source="/Styles/_FontSizes.axaml" />
                 <ResourceInclude Source="/Styles/_Thickness.axaml" />
-                <ResourceInclude Source="/Class/Styles/Converter.axaml" />
+                <ResourceInclude Source="/Styles/Converter.axaml" />
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Application.Resources>
@@ -66,6 +66,6 @@
         <materialIcons:MaterialIconStyles />
         <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
         <StyleInclude Source="/Styles/TextBlock.axaml" />
-        <StyleInclude Source="/Class/Styles/Controls.axaml" />
+        <StyleInclude Source="/Styles/Controls.axaml" />
     </Application.Styles>
 </Application>

@@ -3,7 +3,7 @@
 using System.ComponentModel;
 using libQBAvalonia.Localization;
 
-namespace QBTemplate.Class;
+namespace QBTemplate.ViewModels;
 
 public sealed class LanguageGroupHeaderItem : INotifyPropertyChanged
 {

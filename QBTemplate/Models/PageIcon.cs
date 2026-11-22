@@ -1,4 +1,4 @@
-namespace QBTemplate.Class.Enums;
+namespace QBTemplate.Models;
 
 internal enum PageIcon
 {

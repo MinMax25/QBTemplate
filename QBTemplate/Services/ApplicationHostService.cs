@@ -2,11 +2,10 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Microsoft.Extensions.Hosting;
-using QBTemplate.Class.Enums;
-using QBTemplate.Class.Services;
 using QBTemplate.Contracts.Activation;
 using QBTemplate.Contracts.Services;
 using QBTemplate.Contracts.Views;
+using QBTemplate.Models;
 using QBTemplate.ViewModels;
 
 namespace QBTemplate.Services;

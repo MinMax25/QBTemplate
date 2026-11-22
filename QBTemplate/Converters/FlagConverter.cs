@@ -4,7 +4,7 @@ using System.Globalization;
 using Avalonia.Data.Converters;
 using Avalonia.Media.Imaging;
 
-namespace QBTemplate.Class.ValueConverters;
+namespace QBTemplate.Converters;
 
 public class FlagConverter : IValueConverter
 {

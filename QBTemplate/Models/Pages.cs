@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace QBTemplate.Class.Enums;
+namespace QBTemplate.Models;
 
 [JsonConverter(typeof(JsonStringEnumConverter<Pages>))]
 public enum Pages

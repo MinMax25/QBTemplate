@@ -1,8 +1,7 @@
 using libQBAvalonia.Enums;
-using QBTemplate.Class.Enums;
 using Tomlyn.Serialization;
 
-namespace QBTemplate.Class.Services;
+namespace QBTemplate.Models;
 
 public sealed class AppSettings
 {

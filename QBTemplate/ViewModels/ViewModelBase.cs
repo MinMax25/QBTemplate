@@ -1,11 +1,11 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using libQBAvalonia.DialogServices;
 using libQBAvalonia.WindowServices;
-using QBTemplate.Class.Services;
 using QBTemplate.Contracts.Services;
 using QBTemplate.Contracts.ViewModels;
+using QBTemplate.Services;
 
-namespace QBTemplate.Class;
+namespace QBTemplate.ViewModels;
 
 public abstract partial class ViewModelBase : ObservableObject, INavigationAware, IDisposable
 {

@@ -1,6 +1,6 @@
 using libQBAvalonia.Enums;
 
-namespace QBTemplate.Services;
+namespace QBTemplate.Contracts.Services;
 
 public interface IThemeSelectorService
 {

@@ -2,9 +2,9 @@ using System.Globalization;
 using libQBAvalonia.Enums;
 using libQBAvalonia.Localization;
 using libQBAvalonia.Settings;
-using QBTemplate.Class.Enums;
-using QBTemplate.Class.Services;
 using Xunit;
+using QBTemplate.Models;
+using QBTemplate.Services;
 
 namespace libQBAvalonia.Tests;
 
@@ -186,7 +186,7 @@ public sealed class SettingServiceTests : IDisposable
         LocalizationManager.Instance.SetCulture("ja-JP");
         SettingService.ApplyLanguage(SettingService.DefaultLanguage);
 
-        var message = QBTemplate.Class.StartupNotice.StartupFailure(
+        var message = QBTemplate.Services.StartupNotice.StartupFailure(
             new SettingReadException(SettingPath, new IOException("locked")), SettingPath);
         Assert.Contains("could not be read", message);
         Assert.Equal("en-US", Thread.CurrentThread.CurrentUICulture.Name);
@@ -203,11 +203,11 @@ public sealed class SettingServiceTests : IDisposable
 
         service.Load();
 
-        var ja = QBTemplate.Class.StartupNotice.SaveFailure(new SettingSaveException(SettingPath, new IOException("x")));
+        var ja = QBTemplate.Services.StartupNotice.SaveFailure(new SettingSaveException(SettingPath, new IOException("x")));
         Assert.Contains("保存できませんでした", ja);
 
         service.Language = "en-US";
-        var en = QBTemplate.Class.StartupNotice.SaveFailure(new SettingSaveException(SettingPath, new IOException("x")));
+        var en = QBTemplate.Services.StartupNotice.SaveFailure(new SettingSaveException(SettingPath, new IOException("x")));
         Assert.Contains("could not be saved", en);
     }
 
@@ -223,7 +223,7 @@ public sealed class SettingServiceTests : IDisposable
 
         Assert.Equal("en-US", service.Language);
         Assert.Contains("could not be saved",
-            QBTemplate.Class.StartupNotice.SaveFailure(new SettingSaveException(SettingPath, new IOException("x"))));
+            QBTemplate.Services.StartupNotice.SaveFailure(new SettingSaveException(SettingPath, new IOException("x"))));
     }
 
     [Theory]

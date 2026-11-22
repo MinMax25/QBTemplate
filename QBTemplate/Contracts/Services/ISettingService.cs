@@ -1,8 +1,8 @@
 using System.ComponentModel;
 using libQBAvalonia.Enums;
-using QBTemplate.Class.Enums;
+using QBTemplate.Models;
 
-namespace QBTemplate.Class.Services;
+namespace QBTemplate.Contracts.Services;
 
 public interface ISettingService : INotifyPropertyChanged, IDisposable
 {

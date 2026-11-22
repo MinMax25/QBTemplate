@@ -1,7 +1,7 @@
 using System.IO;
 using System.Text.RegularExpressions;
 
-namespace QBTemplate.Class.Extensions;
+namespace QBTemplate.Extensions;
 
 public static class StringExtensions
 {

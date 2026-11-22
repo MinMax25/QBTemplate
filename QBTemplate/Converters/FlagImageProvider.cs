@@ -3,7 +3,7 @@
 using System.Globalization;
 using System.IO;
 
-namespace QBTemplate.Class.ValueConverters;
+namespace QBTemplate.Converters;
 
 public static class FlagImageProvider
 {

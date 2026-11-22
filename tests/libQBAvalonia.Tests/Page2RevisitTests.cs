@@ -1,7 +1,6 @@
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.LogicalTree;
-using QBTemplate.Class.Services;
 using QBTemplate.Contracts.Services;
 using QBTemplate.Services;
 using QBTemplate.ViewModels;

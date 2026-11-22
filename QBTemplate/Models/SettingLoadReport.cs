@@ -1,6 +1,6 @@
 using libQBAvalonia.Localization;
 
-namespace QBTemplate.Class.Services;
+namespace QBTemplate.Models;
 
 public sealed record SettingLoadReport(
     string BackupPath,
