@@ -32,8 +32,7 @@ public partial class Page4ViewModel : ViewModelBase
 
     #region ctor
 
-    public Page4ViewModel(IDIContainer diContainer, IProgressDialogService progressDialog)
-        : base(diContainer)
+    public Page4ViewModel(IProgressDialogService progressDialog)
     {
         this.progressDialog = progressDialog;
     }

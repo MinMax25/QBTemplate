@@ -53,7 +53,7 @@ enumはTOML上で名前の文字列として保存する（例：`BaseTheme = "D
 
 ## 保存（終了時）
 
-終了時（`App.OnExit`）に `IDIContainer.Flush()` が `SettingService.Save()` を呼びます。
+終了時（`App.OnExit`）に `ISettingService.Save()` が呼ばれます。
 
 - 設定の読み込みが完了していない場合は保存しません。既定値で原本を上書きしないためです。
 - 一時ファイルへ書き切ってから置き換えるため、保存に失敗しても既存の設定ファイルは保存前の内容のまま残ります。

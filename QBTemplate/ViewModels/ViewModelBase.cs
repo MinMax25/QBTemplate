@@ -1,9 +1,5 @@
 using CommunityToolkit.Mvvm.ComponentModel;
-using libQBAvalonia.DialogServices;
-using libQBAvalonia.WindowServices;
-using QBTemplate.Contracts.Services;
 using QBTemplate.Contracts.ViewModels;
-using QBTemplate.Services;
 
 namespace QBTemplate.ViewModels;
 
@@ -16,59 +12,12 @@ public abstract partial class ViewModelBase : ObservableObject, INavigationAware
     [ObservableProperty]
     private bool isCommandEnabled = true;
 
-    protected internal IDIContainer DIContainer;
-
-    #endregion
-
-    #region Properties
-
-    #region Services
-
-    protected internal ISettingService SettingService
-    {
-        get
-        {
-            return DIContainer?.SettingService;
-        }
-    }
-
-    protected internal INavigationService Navigation
-    {
-        get
-        {
-            return DIContainer?.Navigation;
-        }
-    }
-
-    protected internal IDialogService Dialog
-    {
-        get
-        {
-            return DIContainer?.Dialog;
-        }
-    }
-
-    protected internal IWindowService WindowService
-    {
-        get
-        {
-            return DIContainer?.WindowService;
-        }
-    }
-
-    #endregion
-
     #endregion
 
     #region ctor
 
     public ViewModelBase()
     {
-    }
-
-    public ViewModelBase(IDIContainer dIContainer)
-    {
-        DIContainer = dIContainer;
     }
 
     #endregion

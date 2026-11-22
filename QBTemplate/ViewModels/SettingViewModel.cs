@@ -10,13 +10,19 @@ namespace QBTemplate.ViewModels;
 [DIPage<SettingPage>]
 public partial class SettingViewModel : ViewModelBase
 {
+    #region Fields
+
+    private readonly ISettingService _settingService;
+
+    #endregion
+
     #region Properties
 
     public ISettingService Setting
     {
         get
         {
-            return SettingService;
+            return _settingService;
         }
     }
 
@@ -100,9 +106,9 @@ public partial class SettingViewModel : ViewModelBase
 
     #region ctor
 
-    public SettingViewModel(IDIContainer diContainer)
-        : base(diContainer)
+    public SettingViewModel(ISettingService settingService)
     {
+        _settingService = settingService;
         AccentColors = ThemeSelectorService.AccentColors
             .OrderBy(x => x.Key, StringComparer.Ordinal)
             .ToDictionary(x => x.Key, x => (Brush)new SolidColorBrush(x.Value));

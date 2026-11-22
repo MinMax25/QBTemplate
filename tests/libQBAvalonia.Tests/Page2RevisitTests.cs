@@ -14,16 +14,6 @@ public class Page2RevisitTests
 {
     private static Lazy<HeadlessUnitTestSession> Session => HeadlessTestSession.Instance;
 
-    private sealed class StubContainer : IDIContainer
-    {
-        public INavigationService Navigation => null!;
-        public libQBAvalonia.DialogServices.IDialogService Dialog => null!;
-        public libQBAvalonia.WindowServices.IWindowService WindowService => null!;
-        public ISettingService SettingService => null!;
-        public void Initialize() { }
-        public void Flush() { }
-    }
-
     private sealed class FakeNavVm : QBTemplate.Contracts.ViewModels.INavigationAware
     {
         public List<string> Log { get; } = [];
@@ -114,7 +104,7 @@ public class Page2RevisitTests
     {
         await Session.Value.Dispatch(() =>
         {
-            var vm = new Page2ViewModel(new StubContainer());
+            var vm = new Page2ViewModel();
             var page2 = new Page2(vm);
             var counting = new CountingPage { Content = page2 };
             var other = new TextBlock { Text = "other" };
@@ -152,7 +142,7 @@ public class Page2RevisitTests
     {
         await Session.Value.Dispatch(() =>
         {
-            var vm = new Page2ViewModel(new StubContainer());
+            var vm = new Page2ViewModel();
             var pages = new FakePageService();
             pages.Add("page2", new Page2(vm), PageCacheMode.Enabled);
             pages.Add("other", new TextBlock(), PageCacheMode.Disabled);

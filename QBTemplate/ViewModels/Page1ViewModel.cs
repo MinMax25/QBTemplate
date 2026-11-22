@@ -1,6 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using libQBAvalonia.Attributes;
+using libQBAvalonia.DialogServices;
 using QBTemplate.Contracts.Services;
 using QBTemplate.Models;
 using QBTemplate.Views;
@@ -11,6 +12,8 @@ namespace QBTemplate.ViewModels;
 public partial class Page1ViewModel : ViewModelBase
 {
     #region Fields
+
+    private readonly IDialogService _dialog;
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(ClearCommand))]
@@ -46,9 +49,9 @@ public partial class Page1ViewModel : ViewModelBase
 
     #region ctor
 
-    public Page1ViewModel(IDIContainer diContainer)
-        : base(diContainer)
+    public Page1ViewModel(IDialogService dialog)
     {
+        _dialog = dialog;
     }
 
     #endregion
@@ -60,7 +63,7 @@ public partial class Page1ViewModel : ViewModelBase
     [RelayCommand]
     private async Task SelectFileAsync()
     {
-        var selected = await Dialog.ShowOpenFileDialog(Resources.Common_OpenFile, path: FilePath);
+        var selected = await _dialog.ShowOpenFileDialog(Resources.Common_OpenFile, path: FilePath);
         if (string.IsNullOrEmpty(selected))
         {
             return;

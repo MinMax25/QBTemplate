@@ -57,8 +57,7 @@ public partial class Page2ViewModel : ViewModelBase
 
     #region ctor
 
-    public Page2ViewModel(IDIContainer diContainer)
-        : base(diContainer)
+    public Page2ViewModel()
     {
         foreach (var category in Categories)
         {

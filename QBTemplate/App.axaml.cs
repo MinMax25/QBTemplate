@@ -223,7 +223,7 @@ public partial class App
     {
         try
         {
-            GetService<IDIContainer>()?.Flush();
+            GetService<ISettingService>()?.Save();
         }
         catch (SettingSaveException ex)
         {

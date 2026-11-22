@@ -48,7 +48,7 @@ Enabledのページは、ContentControlで差し替えるとVisual Treeへの着
 
 ### 寿命の仕組み
 
-`PageService` がページごとにDIスコープ(`IServiceScope`)を作り、View/ViewModelをそのスコープから解決します。ViewModel(`IDisposable`)の破棄はスコープが行うため、ページ側で手動Disposeしません。ルートから直接解決すると、破棄可能なTransientがアプリ終了まで保持されるため、この方式にしています。Singleton(`IDIContainer`、各種サービス)はルートが所有し、ページの破棄では破棄されません。
+`PageService` がページごとにDIスコープ(`IServiceScope`)を作り、View/ViewModelをそのスコープから解決します。ViewModel(`IDisposable`)の破棄はスコープが行うため、ページ側で手動Disposeしません。ルートから直接解決すると、破棄可能なTransientがアプリ終了まで保持されるため、この方式にしています。Singleton(各種サービス)はルートが所有し、ページの破棄では破棄されません。
 
 ### OnNavigatedTo / OnNavigatedFrom
 

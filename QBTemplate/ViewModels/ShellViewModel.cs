@@ -6,7 +6,9 @@ using Avalonia.Controls.ApplicationLifetimes;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using libQBAvalonia.Attributes;
+using libQBAvalonia.DialogServices;
 using libQBAvalonia.Localization;
+using libQBAvalonia.WindowServices;
 using Material.Icons;
 using QBTemplate.Contracts.Services;
 using QBTemplate.Contracts.Views;
@@ -33,6 +35,11 @@ public partial class ShellViewModel : ViewModelBase
     private bool _isPaneOpen;
 
     private bool _isSyncingSelection;
+
+    private readonly INavigationService _navigation;
+    private readonly IDialogService _dialog;
+    private readonly IWindowService _windowService;
+    private readonly ISettingService _settingService;
 
     #endregion
 
@@ -78,11 +85,19 @@ public partial class ShellViewModel : ViewModelBase
 
     #region ctor
 
-    public ShellViewModel(IDIContainer diContainer)
-        : base(diContainer)
+    public ShellViewModel(
+        INavigationService navigation,
+        IDialogService dialog,
+        IWindowService windowService,
+        ISettingService settingService)
     {
+        _navigation = navigation;
+        _dialog = dialog;
+        _windowService = windowService;
+        _settingService = settingService;
+
         Title = AppName;
-        Navigation.Navigated += OnNavigated;
+        _navigation.Navigated += OnNavigated;
         LocalizationManager.Instance.PropertyChanged += OnLocalizationChanged;
     }
 
@@ -115,14 +130,14 @@ public partial class ShellViewModel : ViewModelBase
     [RelayCommand]
     private async Task ShowAboutAsync()
     {
-        await WindowService.ShowWindowWithCallbackAsync<About, AboutViewModel, object>();
+        await _windowService.ShowWindowWithCallbackAsync<About, AboutViewModel, object>();
     }
 
     [RelayCommand]
     private void ShowDocument()
     {
         string baseDir = AppDomain.CurrentDomain.BaseDirectory;
-        string language = string.IsNullOrEmpty(SettingService.Language) ? "en-US" : SettingService.Language;
+        string language = string.IsNullOrEmpty(_settingService.Language) ? "en-US" : _settingService.Language;
 
         string path = language switch
         {
@@ -155,7 +170,7 @@ public partial class ShellViewModel : ViewModelBase
     [RelayCommand]
     private async Task OpenFileAsync()
     {
-        var path = await Dialog.ShowOpenFileDialog(Resources.Common_OpenFile);
+        var path = await _dialog.ShowOpenFileDialog(Resources.Common_OpenFile);
 
         if (path == null)
         {
@@ -166,7 +181,7 @@ public partial class ShellViewModel : ViewModelBase
     [RelayCommand]
     private async Task SaveFileAsync()
     {
-        var path = await Dialog.ShowSaveFileDialog(Resources.Common_SaveFile);
+        var path = await _dialog.ShowSaveFileDialog(Resources.Common_SaveFile);
 
         if (path == null)
         {
@@ -180,7 +195,7 @@ public partial class ShellViewModel : ViewModelBase
         if (Application.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop
             && desktop.MainWindow is Window mainWindow)
         {
-            WindowService.CloseWindow(mainWindow);
+            _windowService.CloseWindow(mainWindow);
         }
     }
 
@@ -218,7 +233,7 @@ public partial class ShellViewModel : ViewModelBase
             return;
         }
 
-        Navigation.NavigateTo(item.TargetPageType.FullName);
+        _navigation.NavigateTo(item.TargetPageType.FullName);
     }
 
     #endregion
@@ -229,7 +244,7 @@ public partial class ShellViewModel : ViewModelBase
     {
         if (disposing)
         {
-            Navigation.Navigated -= OnNavigated;
+            _navigation.Navigated -= OnNavigated;
             LocalizationManager.Instance.PropertyChanged -= OnLocalizationChanged;
         }
 
