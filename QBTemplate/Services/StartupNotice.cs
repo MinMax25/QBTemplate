@@ -117,6 +117,12 @@ public static class StartupNotice
         return messages.Count == 0 ? null : string.Join(Environment.NewLine + Environment.NewLine, messages);
     }
 
+    // 設定ファイル以外の起動失敗（Host構築・起動など）。設定ファイル用の文言を使わない
+    public static string HostFailure(Exception exception)
+    {
+        return Format(() => QBTemplate.Resources.Startup_Error_Failed, Reason(exception));
+    }
+
     public static string StartupFailure(Exception exception, string filePath)
     {
         return exception switch

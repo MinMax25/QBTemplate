@@ -47,6 +47,16 @@ public class StartupNoticeTests
     }
 
     [Fact]
+    public void HostFailure_UsesGeneralMessageInsteadOfSettingFileMessage()
+    {
+        var message = StartupNotice.HostFailure(new InvalidOperationException("host broke"));
+
+        Assert.Contains("unexpected error", message);
+        Assert.Contains("host broke", message);
+        Assert.DoesNotContain("Settings file", message);
+    }
+
+    [Fact]
     public void StartupFailure_DistinguishesReadFailureFromBackupFailure()
     {
         var io = new IOException("sharing violation");

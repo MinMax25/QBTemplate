@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Reflection;
 using System.Text;
 using Avalonia;
@@ -24,7 +25,7 @@ namespace QBTemplate;
 public partial class App
     : Application
 {
-    private static IHost _host;
+    private static ShutdownCoordinator _shutdownCoordinator;
 
     private static readonly string SettingFilePath = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
@@ -41,6 +42,7 @@ public partial class App
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
             desktop.ShutdownMode = ShutdownMode.OnMainWindowClose;
+            desktop.ShutdownRequested += OnShutdownRequested;
             desktop.Exit += OnExit;
             OnStartup(desktop);
         }
@@ -63,36 +65,76 @@ public partial class App
 
         string appName = Assembly.GetExecutingAssembly().GetName().Name;
 
-        _host = Host.CreateDefaultBuilder(desktop.Args)
-                .ConfigureAppConfiguration(c =>
-                {
-                    c.SetBasePath(appLocation);
-                })
-                .ConfigureServices(ConfigureServices)
-                .Build();
+        IHost host;
+        try
+        {
+            host = Host.CreateDefaultBuilder(desktop.Args)
+                    .ConfigureAppConfiguration(c =>
+                    {
+                        c.SetBasePath(appLocation);
+                    })
+                    .ConfigureServices(ConfigureServices)
+                    .Build();
+        }
+        catch (Exception ex)
+        {
+            ShowStartupFailure(desktop, appName, StartupNotice.HostFailure(ex));
+            return;
+        }
 
         SettingLoadReport settingReport;
         try
         {
-            settingReport = _host.Services.GetRequiredService<ISettingService>().Load();
+            settingReport = host.Services.GetRequiredService<ISettingService>().Load();
         }
         catch (Exception ex)
         {
-            AbortStartup(desktop, appName, ex);
+            AbortStartup(desktop, appName, host, StartupNotice.StartupFailure(ex, SettingFilePath));
             return;
         }
 
-        _host.StartAsync().GetAwaiter().GetResult();
+        try
+        {
+            host.StartAsync().GetAwaiter().GetResult();
+        }
+        catch (Exception ex)
+        {
+            AbortStartupAfterHostStart(desktop, appName, host, ex);
+            return;
+        }
+
+        _shutdownCoordinator = CreateShutdownCoordinator(desktop, appName, host);
+        if (desktop.MainWindow is Window mainWindow)
+        {
+            mainWindow.Closing += OnMainWindowClosing;
+        }
 
         NotifySettingReport(desktop, appName, settingReport);
     }
 
-    private static void AbortStartup(IClassicDesktopStyleApplicationLifetime desktop, string appName, Exception exception)
+    // 設定読込失敗。Hostは未起動のため、同期で破棄してから通知する
+    private static void AbortStartup(IClassicDesktopStyleApplicationLifetime desktop, string appName, IHost host, string message)
     {
-        _host.Dispose();
-        _host = null;
+        host.Dispose();
+        ShowStartupFailure(desktop, appName, message);
+    }
 
-        var dialog = StartupNotice.CreateDialog(appName, StartupNotice.StartupFailure(exception, SettingFilePath), DialogType.Error);
+    // Host起動の途中で失敗した場合。既に表示されたShellを閉じ、通知のあとHostを破棄する。
+    // 旧ShellはMainWindowを差し替えた後に閉じる（MainWindowの終了でShutdownが起きないようにするため）
+    // StartAsyncは待たない。起動途中のHostを停止する手段がなく、ApplicationHostServiceの停止は何もしない
+    private static void AbortStartupAfterHostStart(IClassicDesktopStyleApplicationLifetime desktop, string appName, IHost host, Exception exception)
+    {
+        Trace.TraceError($"Host startup failed: {exception}");
+
+        var previousMainWindow = desktop.MainWindow;
+        ShowStartupFailure(desktop, appName, StartupNotice.HostFailure(exception));
+        previousMainWindow?.Close();
+        host.Dispose();
+    }
+
+    private static void ShowStartupFailure(IClassicDesktopStyleApplicationLifetime desktop, string appName, string message)
+    {
+        var dialog = StartupNotice.CreateDialog(appName, message, DialogType.Error);
         desktop.MainWindow = dialog;
         dialog.Show();
     }
@@ -107,6 +149,79 @@ public partial class App
 
         var dialog = StartupNotice.CreateDialog(appName, message, DialogType.Alert);
         dialog.Show(desktop.MainWindow);
+    }
+
+    private static ShutdownCoordinator CreateShutdownCoordinator(IClassicDesktopStyleApplicationLifetime desktop, string appName, IHost host)
+    {
+        return new ShutdownCoordinator(
+            saveSettings: () => host.Services.GetService<ISettingService>()?.Save(),
+            stopHostAsync: () => host.StopAsync(),
+            disposeHost: () => host.Dispose(),
+            reportSaveFailure: exception =>
+            {
+                if (exception is SettingSaveException saveException)
+                {
+                    StartupNotice.TryShowAndWait(
+                        StartupNotice.CreateDialog(appName, StartupNotice.SaveFailure(saveException), DialogType.Error));
+                }
+            },
+            requestShutdown: () => desktop.TryShutdown());
+    }
+
+    // ウィンドウの×・Alt+F4・メニューの閉じるは、非同期の終了処理が完了するまでキャンセルして待つ
+    private static void OnMainWindowClosing(object sender, WindowClosingEventArgs e)
+    {
+        var coordinator = _shutdownCoordinator;
+        if (coordinator == null)
+        {
+            return;
+        }
+
+        if (e.CloseReason == WindowCloseReason.OSShutdown)
+        {
+            // OSの終了は拒否できず、非同期処理の完了も保証できないため、同期の範囲だけで終了する
+            coordinator.RunSynchronousShutdown("OSShutdown");
+            return;
+        }
+
+        if (coordinator.TryBeginShutdown())
+        {
+            e.Cancel = true;
+            return;
+        }
+
+        if (coordinator.State == ShutdownCoordinator.ShutdownState.Stopping)
+        {
+            e.Cancel = true;
+        }
+    }
+
+    // ShutdownRequested は OS 終了専用ではない（実行時の型に OS 判定の情報がない）。
+    // 通常のウィンドウ終了はClosingで取り消すため、ここには届かない。
+    // Running で届いた場合は StopAsync を待たず、保存と Dispose だけを行い、終了要求は拒否しない。
+    // 停止の完了は保証しない。終了処理の実行中に届いた要求は、その処理を妨げないよう拒否する
+    private static void OnShutdownRequested(object sender, ShutdownRequestedEventArgs e)
+    {
+        var coordinator = _shutdownCoordinator;
+        if (coordinator == null)
+        {
+            return;
+        }
+
+        switch (coordinator.State)
+        {
+            case ShutdownCoordinator.ShutdownState.Running:
+                coordinator.RunSynchronousShutdown("ShutdownRequested");
+                break;
+            case ShutdownCoordinator.ShutdownState.Stopping:
+                e.Cancel = true;
+                break;
+        }
+    }
+
+    private static void OnExit(object sender, ControlledApplicationLifetimeExitEventArgs e)
+    {
+        _shutdownCoordinator?.RunSynchronousShutdown("Exit");
     }
 
     // 二重起動側からの要求で呼ばれる。メインウィンドウの生成前に届いた要求は、これから表示されるため何もしない
@@ -159,26 +274,5 @@ public partial class App
         DIAttributeRegistrar.Register(services, Assembly.GetExecutingAssembly());
 
         services.Configure<AppConfig>(context.Configuration.GetSection(nameof(AppConfig)));
-    }
-
-    private async void OnExit(object sender, ControlledApplicationLifetimeExitEventArgs e)
-    {
-        try
-        {
-            _host?.Services.GetService<ISettingService>()?.Save();
-        }
-        catch (SettingSaveException ex)
-        {
-            var appName = Assembly.GetExecutingAssembly().GetName().Name;
-            StartupNotice.TryShowAndWait(
-                StartupNotice.CreateDialog(appName, StartupNotice.SaveFailure(ex), DialogType.Error));
-        }
-
-        if (_host == null)
-            return;
-
-        await _host.StopAsync();
-        _host.Dispose();
-        _host = null;
     }
 }

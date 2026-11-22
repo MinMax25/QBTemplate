@@ -203,6 +203,12 @@ Settings file:
 Reason:
 {1}</value>
   </data>
+  <data name="Startup_Error_Failed" xml:space="preserve">
+    <value>The application could not start because an unexpected error occurred.
+
+Reason:
+{0}</value>
+  </data>
   <data name="Setting_Error_SaveFailed" xml:space="preserve">
     <value>The settings could not be saved. The previous settings file was not changed.
 

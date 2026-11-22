@@ -672,6 +672,15 @@ namespace QBTemplate {
         }
         
         /// <summary>
+        ///   The application could not start because an unexpected error occurred. に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Startup_Error_Failed {
+            get {
+                return ResourceManager.GetString("Startup_Error_Failed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   The settings could not be saved. The previous settings file was not changed. に類似しているローカライズされた文字列を検索します。
         /// </summary>
         public static string Setting_Error_SaveFailed {
