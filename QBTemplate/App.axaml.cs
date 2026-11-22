@@ -24,15 +24,6 @@ namespace QBTemplate;
 public partial class App
     : Application
 {
-    public static T GetService<T>()
-    {
-        if (_host is not null && _host.Services.GetService<T>() is T service)
-        {
-            return service;
-        }
-        return default;
-    }
-
     private static IHost _host;
 
     private static readonly string SettingFilePath = Path.Combine(
@@ -174,7 +165,7 @@ public partial class App
     {
         try
         {
-            GetService<ISettingService>()?.Save();
+            _host?.Services.GetService<ISettingService>()?.Save();
         }
         catch (SettingSaveException ex)
         {
