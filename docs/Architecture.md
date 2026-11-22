@@ -44,7 +44,7 @@ QBTemplate/
 DIコンテナはMicrosoft.Extensions.DependencyInjectionを使います。`App.ConfigureServices` が次の2通りで登録します。
 
 - 手動登録：`IPageService`、`INavigationService`、`ISettingStore<AppSettings>`（ジェネリック型のため属性の走査対象外）、共通ライブラリのサービス（`IDialogService`、`IProgressDialogService`、`IWindowService`）を登録します。
-- 属性による登録：アプリのアセンブリ内で `DIAttribute` を持つ型を走査して登録します。
+- 属性による登録：アプリのアセンブリ内で `DIAttribute` を持つ型を走査し、`Services/DIAttributeRegistrar.cs` が登録します。属性の種別は型の厳密比較で判定します。未対応の属性、抽象型・オープンジェネリック・型の不整合、同じサービス型を別の実装型へ登録する競合は、起動時（ホスト構築時）に例外で検出します。手動登録との衝突は検査しません。
 
 | 属性 | 登録内容 |
 |---|---|

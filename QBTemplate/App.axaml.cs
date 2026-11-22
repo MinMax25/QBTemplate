@@ -165,58 +165,9 @@ public partial class App
         services.AddSingleton<IProgressDialogService, ProgressDialogService>();
         services.AddSingleton<IWindowService, WindowService>();
 
-        foreach (var t in GetDITargets().ToArray())
-        {
-            var attr = t.GetCustomAttribute<DIAttribute>();
-            var attrtype = attr.GetType();
-
-            if (attrtype.Name == typeof(DIWindowAttribute<,>).Name)
-            {
-                services.AddTransient(t);
-                services.AddTransient(attr.Type1, attr.Type2);
-            }
-            else if (attrtype.Name == typeof(DIWindowAttribute<>).Name)
-            {
-                services.AddTransient(t);
-                services.AddTransient(attr.Type1);
-            }
-            else if (attrtype.Name == typeof(DIPageAttribute<>).Name)
-            {
-                services.AddTransient(t);
-                services.AddTransient(attr.Type1);
-                services.AddSingleton(new PageRegistration(t, attr.Type1, ((DIPageAttribute)attr).CacheMode));
-            }
-            else if (attrtype.Name == typeof(DIUserControlAttribute<>).Name)
-            {
-                services.AddTransient(t);
-                services.AddTransient(attr.Type1);
-            }
-            else if (attrtype.Name == typeof(DISingletonAttribute<>).Name)
-            {
-                services.AddSingleton(attr.Type1, t);
-            }
-            else if (attrtype == typeof(DISingletonAttribute))
-            {
-                services.AddSingleton(t);
-            }
-            else
-            {
-                throw new InvalidOperationException();
-            }
-        }
+        DIAttributeRegistrar.Register(services, Assembly.GetExecutingAssembly());
 
         services.Configure<AppConfig>(context.Configuration.GetSection(nameof(AppConfig)));
-    }
-
-    private static IEnumerable<Type> GetDITargets()
-    {
-        foreach (var t in Assembly.GetExecutingAssembly().GetTypes())
-        {
-            if (t.GetCustomAttribute<DIAttribute>() is DIAttribute)
-            {
-                yield return t;
-            }
-        }
     }
 
     private async void OnExit(object sender, ControlledApplicationLifetimeExitEventArgs e)

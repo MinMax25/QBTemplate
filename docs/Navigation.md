@@ -12,7 +12,7 @@
 | `[DIUserControl<TView>]` | 通常のUserControlとViewModelのDI登録だけ。ナビゲーション対象にならず、キャッシュ機能もない |
 | `[DIWindow<...>]` / `[DISingleton<...>]` | ウィンドウ登録 / Singleton登録 |
 
-属性の定義は共通ライブラリの `Attributes/DIAttributes.cs`、属性を走査して登録する処理はQBTemplateの `App.ConfigureServices` にあります。
+属性の定義は共通ライブラリの `Attributes/DIAttributes.cs`、属性を走査して登録する処理はQBTemplateの `Services/DIAttributeRegistrar.cs`（`App.ConfigureServices` から呼び出し）にあります。
 
 ### PageCacheMode
 
