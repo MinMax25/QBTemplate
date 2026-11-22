@@ -10,5 +10,7 @@ public interface IShellWindow
 
     void ShowWindow();
 
+    void ActivateWindow();
+
     void CloseWindow();
 }

@@ -17,7 +17,7 @@ QBTemplate/
 │   ├── Models/            設定・構成データ、ページ種別
 │   ├── Services/          設定、通知、ナビゲーション、ページ管理、テーマ切り替え
 │   ├── Styles/            スタイル・リソース辞書
-│   ├── Utilities/         ユーティリティ
+│   ├── Utilities/         単一起動の制御（Mutex、パイプ）、Windowsの前面化補助
 │   ├── ViewModels/        ViewModelと表示補助クラス
 │   ├── Views/             View（ShellWindow、Page1〜Page5、About）
 │   ├── Languages/         外部言語パックの配置先（実行時に読み込む）
@@ -57,14 +57,17 @@ DIコンテナはMicrosoft.Extensions.DependencyInjectionを使います。`App.
 
 ## 起動と終了の流れ
 
+起動方式は `Models/AppOptions.cs` の `AllowMultipleInstances` で切り替えます（既定は `false` の単一起動）。`true` にすると、以下の単一起動の制御（Mutex、パイプ、前面化補助）をすべて使わず、常に新しいプロセスを通常起動します。多重起動では複数のプロセスが同じ設定ファイルを読み書きし、各プロセスは終了時にメモリ上の設定全体を保存するため、後から終了したプロセスの内容が先のプロセスの変更を上書きします（排他制御はしません）。単一起動と多重起動のビルドが混在すると、単一起動のプロセスがあっても多重起動のビルドは起動します。
+
+以下は単一起動（既定）の動作です。単一起動の判定は、Avaloniaの初期化より前の `Program.Main` で行います（`Utilities/SingleInstanceGuard.cs`）。名前付きMutexを取得できた最初のプロセスだけが起動を続けます。既に起動中の場合は、名前付きパイプで起動済みプロセスへ「ウィンドウを表示・アクティブ化する」要求を送り、UIを作らずに終了します。要求を受けたプロセスは、最小化されていれば元の状態（通常・最大化）へ復元し、`Window.Activate()` を呼びます。Windowsでは、要求の送信前に二重起動側が `AllowSetForegroundWindow` で先行プロセスへ前面化の権限を委譲します（`Utilities/Platform/WindowsForegroundActivation.cs`。先行プロセスのPIDは接続したパイプから取得します）。Windows以外のOSではこの補助は何もしません（`Utilities/ForegroundActivation.cs`）。権限委譲は前面化を保証するものではなく、失敗してもAvaloniaによる復元と `Window.Activate()` は行われます。OSの制約により、前面化できずタスクバーの点滅にとどまる場合があります。パイプは現在のユーザーだけが接続でき、Mutexは最初のプロセスが終了すると解放されます。
+
 `App.OnStartup`（`App.axaml.cs`）の処理順は次のとおりです。
 
 1. 内蔵リソースを `LocalizationManager` へ登録し、`Languages` フォルダの外部言語パックを読み込みます（詳細は[Localization](Localization.md)を参照してください）。
 2. 初期言語を `en-US` に統一します。
 3. 共通ダイアログの既定文言を `LocalizationManager` 経由に差し替えます。
-4. Mutexで二重起動を検出します。既に起動中なら通知して終了します。
-5. ホストを構築し、メインウィンドウの生成前に設定を読み込みます。読み込めない場合は通常起動を中止します（詳細は[Settings](Settings.md)を参照してください）。
-6. ホストを開始してメインウィンドウを表示し、通知すべき事象があればダイアログで知らせます。
+4. ホストを構築し、メインウィンドウの生成前に設定を読み込みます。読み込めない場合は通常起動を中止します（詳細は[Settings](Settings.md)を参照してください）。
+5. ホストを開始してメインウィンドウを表示し、通知すべき事象があればダイアログで知らせます。
 
 終了時（`App.OnExit`）は設定を保存します。保存に失敗しても終了は止めず、失敗を通知します。
 

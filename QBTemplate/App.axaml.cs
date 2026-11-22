@@ -15,6 +15,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using QBTemplate.Contracts.Services;
+using QBTemplate.Contracts.Views;
 using QBTemplate.Models;
 using QBTemplate.Services;
 
@@ -23,8 +24,6 @@ namespace QBTemplate;
 public partial class App
     : Application
 {
-    private static Mutex _mutex;
-
     public static T GetService<T>()
     {
         if (_host is not null && _host.Services.GetService<T>() is T service)
@@ -71,15 +70,7 @@ public partial class App
 
         RegisterDialogTexts();
 
-        bool isNewInstance;
         string appName = Assembly.GetExecutingAssembly().GetName().Name;
-        _mutex = new Mutex(true, appName, out isNewInstance);
-
-        if (!isNewInstance)
-        {
-            ShowAlreadyRunning(desktop, appName);
-            return;
-        }
 
         _host = Host.CreateDefaultBuilder(desktop.Args)
                 .ConfigureAppConfiguration(c =>
@@ -127,12 +118,22 @@ public partial class App
         dialog.Show(desktop.MainWindow);
     }
 
-    private static void ShowAlreadyRunning(IClassicDesktopStyleApplicationLifetime desktop, string appName)
+    // 二重起動側からの要求で呼ばれる。メインウィンドウの生成前に届いた要求は、これから表示されるため何もしない
+    public static void ActivateMainWindow()
     {
-        var message = LocalizationManager.Instance.Require(() => QBTemplate.Resources.Alert_AlreadyRunning);
-        var dialog = StartupNotice.CreateDialog(appName, message, DialogType.Alert);
-        desktop.MainWindow = dialog;
-        dialog.Show();
+        if (Current?.ApplicationLifetime is not IClassicDesktopStyleApplicationLifetime { MainWindow: Window window })
+        {
+            return;
+        }
+
+        if (window is IShellWindow shellWindow)
+        {
+            shellWindow.ActivateWindow();
+        }
+        else
+        {
+            window.Activate();
+        }
     }
 
     private static void RegisterDialogTexts()
