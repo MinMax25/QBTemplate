@@ -50,7 +50,7 @@ Privateリポジトリのcloneには、それぞれへのアクセス権とGitHu
 
 ## AI Agentへの依頼例
 
-以下は、Codex・AntigravityなどのAI開発AgentにQBTemplateを使って新規アプリの土台を作成させる場合のプロンプト例です。**実際の依頼では、テンプレートの配置場所と新Projectの絶対パス、アプリの目的を具体的な値に置き換えてください。** この例だけを根拠に複写先や実装する機能を推測させないでください。
+以下は、Codex・Claude Code・AntigravityなどのAI開発AgentにQBTemplateを使って新規アプリの土台を作成させる場合のプロンプト例です。**実際の依頼では、テンプレートの配置場所と新Projectの絶対パス、アプリの目的を具体的な値に置き換えてください。** この例だけを根拠に複写先や実装する機能を推測させないでください。
 
 ```text
 QBTemplate（C# / Avalonia）を雛形として、新しいアプリのProjectを作成してください。
