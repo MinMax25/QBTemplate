@@ -4,7 +4,7 @@
 [![Avalonia UI](https://img.shields.io/badge/Avalonia%20UI-12.1.6-purple)](https://avaloniaui.net/)
 [![CommunityToolkit.Mvvm](https://img.shields.io/badge/MVVM%20Toolkit-8.4.2-orange)](https://github.com/CommunityToolkit/dotnet)
 
-C#・Avaloniaアプリケーションの新規Projectを作成するための雛形です。`projects\wpfapp\QBTemplate`（WPF・MahApps.Metro）のMVVM層とDIを引き継ぎ、ViewをAvalonia（Fluentテーマ）で作り直したものです。共通ライブラリとして `projects\avalonia\lib\libQBAvalonia` をProject参照します。
+C#・Avaloniaアプリケーションの新規Projectを作成するための雛形です。Avalonia（Fluentテーマ）、CommunityToolkit.Mvvm、DIを採用し、ページ遷移、設定管理、多言語対応などの共通機能を備えています。共通ライブラリとして `libQBAvalonia` をProject参照します。
 
 ## 開発環境の準備
 
