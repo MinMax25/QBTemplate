@@ -48,6 +48,36 @@ Privateリポジトリのcloneには、それぞれへのアクセス権とGitHu
 
 共通ライブラリ側の仕様は [libQBAvalonia](https://github.com/MinMax25/libQBAvalonia) の `docs/` にあります。外部言語パックの配置方法は [QBTemplate/Languages/README.md](QBTemplate/Languages/README.md) も参照してください。
 
+## AI Agentへの依頼例
+
+以下は、Codex・AntigravityなどのAI開発AgentにQBTemplateを使って新規アプリの土台を作成させる場合のプロンプト例です。**実際の依頼では、テンプレートの配置場所と新Projectの絶対パス、アプリの目的を具体的な値に置き換えてください。** この例だけを根拠に複写先や実装する機能を推測させないでください。
+
+```text
+QBTemplate（C# / Avalonia）を雛形として、新しいアプリのProjectを作成してください。
+
+テンプレート: C:\workspace\QBTemplate
+新Projectの保存先（ProjectPath）: C:\workspace\MyNewApp
+アプリの目的: （ここに新しいアプリの目的を記入）
+
+作業前にQBTemplateのREADME.mdとdocs/を確認し、複写・名称変更・初期範囲・検証のルールに従ってください。
+
+要件:
+- QBTemplate本体は変更せず、指定したProjectPathに独立した新Projectを作成する。
+- ProjectPathの末尾をProject名として使い、ソリューション・Project・名前空間・関連する識別子を適切に変更する。
+- 共通ライブラリlibQBAvaloniaへの参照を、新しい配置先から解決できるようにする。勝手に別実装へ置き換えない。
+- QBTemplateの開発用tests/や.git・bin・obj等の不要な資産はコピーしない。新Project用テストは必要な場合に別途設計する。
+- Page1～Page5等はデモ用。新アプリの画面が明確な場合は、不要なView・ViewModel・DI/ナビゲーション登録・関連リソースを削除する。画面が未確定なら一時的な保持を明示し、完成した機能として扱わない。
+- 新アプリ固有の機能は、指定された要件の範囲で実装する。未指定の機能や仕様は推測して追加しない。
+- 新ProjectのREADMEを、そのアプリの目的と実際の構成に合わせて作成する。テンプレートのREADMEをそのまま残さない。
+- restore/buildを実行し、可能な範囲で起動・画面切り替え・設定・言語切り替え等を確認する。
+- コピー対象・名称変更・サンプル削除・依存関係・検証結果を最後に報告する。
+- Gitの初期化はREADMEのルールに従う。コミット・pushは明示的な依頼なしに行わない。
+
+作業は複写 → 名称変更 → 不要なサンプル整理 → 検証の順に進めてください。
+```
+
+> **補足:** 画面の仕様がまだない段階では、デモ画面の削除を急いでナビゲーション機構まで壊さないようにしてください。一方、画面が確定した後は「テストが参照している」という理由で不要なデモ画面を残さないことが重要です。
+
 ## 使用条件
 
 ユーザーがQBTemplateを雛形として使用するよう明示した場合、指定されたProjectPathへ複写して使用します。名称やProjectカテゴリの類似だけを理由に、QBTemplateの使用や複写先を推測しません。
