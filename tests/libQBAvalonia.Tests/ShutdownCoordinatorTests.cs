@@ -17,6 +17,8 @@ public sealed class ShutdownCoordinatorTests
 
         public List<Exception> ReportedSaveFailures { get; } = new();
 
+        public TaskCompletionSource StopStarted { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
         public TaskCompletionSource StopCompletion { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
         public Exception? SaveException { get; set; }
@@ -43,6 +45,7 @@ public sealed class ShutdownCoordinatorTests
                 stopHostAsync: async () =>
                 {
                     Calls.Add("stop");
+                    StopStarted.TrySetResult();
                     await StopCompletion.Task;
                     if (StopException != null)
                     {
@@ -84,7 +87,7 @@ public sealed class ShutdownCoordinatorTests
         Assert.Equal(ShutdownCoordinator.ShutdownState.Stopping, coordinator.State);
 
         // StopAsync の完了前は Dispose も終了要求も行われない
-        await Task.Yield();
+        await spy.StopStarted.Task.WaitAsync(TimeSpan.FromSeconds(5), TestContext.Current.CancellationToken);
         Assert.Equal(new[] { "save", "stop" }, spy.Calls);
 
         spy.StopCompletion.SetResult();
@@ -151,6 +154,7 @@ public sealed class ShutdownCoordinatorTests
         var coordinator = spy.Create();
 
         coordinator.TryBeginShutdown();
+        await spy.StopStarted.Task.WaitAsync(TimeSpan.FromSeconds(5), TestContext.Current.CancellationToken);
         Assert.Equal(new[] { "save", "stop" }, spy.Calls);
 
         spy.StopCompletion.SetResult();
@@ -218,6 +222,7 @@ public sealed class ShutdownCoordinatorTests
         var coordinator = spy.Create();
 
         coordinator.TryBeginShutdown();
+        await spy.StopStarted.Task.WaitAsync(TimeSpan.FromSeconds(5), TestContext.Current.CancellationToken);
         coordinator.RunSynchronousShutdown("Exit");
 
         Assert.Equal(new[] { "save", "stop" }, spy.Calls);

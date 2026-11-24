@@ -1,5 +1,8 @@
 # QBTemplate
 
+更新者：Codex
+最終更新日時：2026-11-24 11:40
+
 [![.NET](https://img.shields.io/badge/.NET-10.0-blueviolet)](https://dotnet.microsoft.com/)
 [![Avalonia UI](https://img.shields.io/badge/Avalonia%20UI-12.1.6-purple)](https://avaloniaui.net/)
 [![CommunityToolkit.Mvvm](https://img.shields.io/badge/MVVM%20Toolkit-8.4.2-orange)](https://github.com/CommunityToolkit/dotnet)
@@ -24,10 +27,14 @@ git clone https://github.com/MinMax25/libQBAvalonia.git lib/libQBAvalonia
 dotnet restore QBTemplate/QBTemplate.sln
 dotnet build QBTemplate/QBTemplate.sln -c Debug
 dotnet build QBTemplate/QBTemplate.sln -c Release
-dotnet test QBTemplate/QBTemplate.sln -c Debug
+cd QBTemplate
+dotnet test -c Debug
+dotnet test -c Release
 ```
 
 Privateリポジトリのcloneには、それぞれへのアクセス権とGitHub認証が必要です。ProjectReferenceはパッケージの配布・復元方法が確定するまで維持しています。ローカルで作成される `Setting.toml` や認証情報はコミットしないでください。
+
+テストは xUnit.net v3 を使用します。リポジトリルートの global.json が dotnet test のランナーを Microsoft.Testing.Platform に設定するため、上記のように QBTemplate ディレクトリ内で実行してください。Visual Studio では QBTemplate.sln を開いてテスト エクスプローラーから実行できます。
 
 ## 主な特徴
 
@@ -99,7 +106,7 @@ QBTemplate（C# / Avalonia）を雛形として、新しいアプリのProject�
 
 - QBTemplate自体は変更しません。
 - 指定されたProjectPathの末尾を新Project名として使用します。
-- ソース資産と `.gitignore` を複写します。
+- ソース資産と `.gitignore` を複写します。QBTemplateのテストランナー専用の `global.json` は複写しません。
 - `.git`、`.vs`、`.claude`、`graphify-out`、`bin`、`obj` およびその他の環境固有情報・生成物は複写しません。
 - `tests/` 以下のQBTemplate開発・保守用テストプロジェクトは複写しません。新Projectのテストは、必要に応じて新Projectの仕様に合わせて別途作成します。
 - コピー、名称変更、内容置換、検証を段階的に行い、前段階の結果を確認してから次へ進みます。

@@ -113,23 +113,27 @@ public class StartupNoticeTests
     [Fact]
     public async Task Dialog_ShowsWithoutOwnerAndClosesWhenConfirmed()
     {
-        await HeadlessTestSession.Instance.Value.Dispatch(
+        var session = HeadlessTestSession.Instance.Value;
+        var closed = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var dialog = await session.Dispatch(
             () =>
             {
-                var dialog = StartupNotice.CreateDialog("QBTemplate", "message body", DialogType.Error);
-                var vm = (GenericDialogViewModel)dialog.DataContext!;
+                var window = StartupNotice.CreateDialog("QBTemplate", "message body", DialogType.Error);
+                var vm = (GenericDialogViewModel)window.DataContext!;
+                window.Closed += (_, _) => closed.SetResult();
 
-                dialog.Show();
-                Assert.True(dialog.IsVisible);
+                window.Show();
+                Assert.True(window.IsVisible);
                 Assert.Equal("message body", vm.Message);
                 Assert.False(vm.ShowCancel);
 
                 vm.OkCommand.Execute(null);
-                Dispatcher.UIThread.RunJobs();
-
-                Assert.False(dialog.IsVisible);
+                return window;
             },
             CancellationToken.None);
+
+        await closed.Task.WaitAsync(TimeSpan.FromSeconds(5), TestContext.Current.CancellationToken);
+        await session.Dispatch(() => Assert.False(dialog.IsVisible), CancellationToken.None);
     }
 
     [Fact]
