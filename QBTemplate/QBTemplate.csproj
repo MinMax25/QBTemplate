@@ -55,11 +55,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Avalonia" Version="12.1.6" />
-    <PackageReference Include="Avalonia.Desktop" Version="12.1.6" />
-    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.6" />
+    <PackageReference Include="Avalonia" Version="12.2.0" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.0" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.0" />
     <PackageReference Include="Avalonia.Controls.DataGrid" Version="12.1.2" />
-    <PackageReference Include="Xaml.Behaviors.Avalonia" Version="12.1.5" />
+    <PackageReference Include="Xaml.Behaviors.Avalonia" Version="12.2.0" />
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     <PackageReference Include="Material.Icons.Avalonia" Version="3.0.2" />
     <!-- Avalonia.Desktop経由で引き込まれるTmds.DBus.Protocol 0.21.2の脆弱性(GHSA-xrw6-gwf8-vvr9)を避けるため、修正済みの版を直接指定する -->
