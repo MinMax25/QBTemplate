@@ -1,0 +1,37 @@
+<UserControl
+    x:Class="QBTemplate.Views.Buttons"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:mi="using:Material.Icons.Avalonia"
+    xmlns:loc="using:libQBAvalonia.Localization"
+    mc:Ignorable="d"
+    d:DesignHeight="450"
+    d:DesignWidth="1000">
+    <Grid RowDefinitions="48,*">
+        <StackPanel
+            Grid.Row="0"
+            Margin="{StaticResource MediumLeftMargin}"
+            VerticalAlignment="Center"
+            Orientation="Horizontal">
+            <mi:MaterialIcon Classes="PageIcon" Kind="GestureTapButton" />
+            <TextBlock Classes="PageTitle" Text="{loc:Loc Key=QBTemplate.Resources.Title_Buttons}" />
+        </StackPanel>
+        <ScrollViewer Grid.Row="1" Margin="{StaticResource MediumLeftRightMargin}">
+            <StackPanel>
+                <HeaderedContentControl Classes="GroupBox" Header="{loc:Loc Key=QBTemplate.Resources.Sample_Group_Buttons}">
+                    <StackPanel Margin="4" Spacing="8">
+                        <TextBlock TextWrapping="Wrap" Text="{loc:Loc Key=QBTemplate.Resources.Sample_CommandHint}" />
+                        <ToggleButton IsChecked="{Binding IsCountingEnabled}" Content="{loc:Loc Key=QBTemplate.Resources.Sample_EnableOption}" />
+                        <WrapPanel>
+                            <Button Classes="Action" Command="{Binding CountCommand}" Content="{loc:Loc Key=QBTemplate.Resources.Sample_Count}" />
+                            <Button Classes="Action" Command="{Binding ClearCommand}" Content="{loc:Loc Key=QBTemplate.Resources.Title_Command_Clear}" />
+                        </WrapPanel>
+                        <TextBlock Text="{Binding CountValue}" />
+                    </StackPanel>
+                </HeaderedContentControl>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

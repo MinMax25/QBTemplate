@@ -3,15 +3,15 @@ using QBTemplate.ViewModels;
 
 namespace QBTemplate.Views;
 
-public partial class Page4
+public partial class Selection
     : UserControl
 {
-    public Page4()
+    public Selection()
     {
         InitializeComponent();
     }
 
-    public Page4(Page4ViewModel viewModel)
+    public Selection(SelectionViewModel viewModel)
         : this()
     {
         DataContext = viewModel;

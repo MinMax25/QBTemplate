@@ -52,7 +52,7 @@ public sealed class SettingServiceTests : IDisposable
     {
         File.WriteAllText(
             SettingPath,
-            "BaseTheme = \"Light\"\nThemeColor = \"Red\"\nLanguage = \"not a language!\"\nStartUpPage = \"Page3\"\n");
+            "BaseTheme = \"Light\"\nThemeColor = \"Red\"\nLanguage = \"not a language!\"\nStartUpPage = \"Dialogs\"\n");
         var service = CreateService();
 
         var report = service.Load();
@@ -64,7 +64,7 @@ public sealed class SettingServiceTests : IDisposable
         Assert.Equal("en-US", service.Language);
         Assert.Equal(BaseTheme.Light, service.BaseTheme);
         Assert.Equal("Red", service.ThemeColor);
-        Assert.Equal(Pages.Page3, service.StartUpPage);
+        Assert.Equal(Pages.Dialogs, service.StartUpPage);
 
         Assert.Empty(Directory.GetFiles(_directory, "*.bak"));
     }
@@ -93,7 +93,7 @@ public sealed class SettingServiceTests : IDisposable
         Assert.False(report.IsFileInvalid);
         Assert.False(report.IsLanguageInvalid);
         Assert.Equal("en-US", service.Language);
-        Assert.Equal(Pages.Page1, service.StartUpPage);
+        Assert.Equal(Pages.TextInput, service.StartUpPage);
     }
 
     [Fact]
@@ -109,7 +109,7 @@ public sealed class SettingServiceTests : IDisposable
         Assert.Equal("StartUpPage = \"Page99\"\nThemeColor = \"Red\"\n", File.ReadAllText(report.BackupPath));
 
         Assert.Equal("Steel", service.ThemeColor);
-        Assert.Equal(Pages.Page1, service.StartUpPage);
+        Assert.Equal(Pages.TextInput, service.StartUpPage);
     }
 
     [Fact]
@@ -164,7 +164,7 @@ public sealed class SettingServiceTests : IDisposable
         service.Load();
         service.ThemeColor = "Orange";
         service.Language = "ja-JP";
-        service.StartUpPage = Pages.Page5;
+        service.StartUpPage = Pages.Layout;
         service.Save();
 
         var reloaded = CreateService();
@@ -174,7 +174,7 @@ public sealed class SettingServiceTests : IDisposable
         Assert.False(report.IsLanguageInvalid);
         Assert.Equal("Orange", reloaded.ThemeColor);
         Assert.Equal("ja-JP", reloaded.Language);
-        Assert.Equal(Pages.Page5, reloaded.StartUpPage);
+        Assert.Equal(Pages.Layout, reloaded.StartUpPage);
     }
 
     [Fact]

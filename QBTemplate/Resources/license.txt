@@ -1,3 +1,1 @@
-QBTemplate
-
-(ライセンス文言はダミーです。実際のライセンスが決まり次第、差し替えてください。)
+This is placeholder license text. Replace it with the appropriate license information for your application.

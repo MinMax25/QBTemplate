@@ -13,7 +13,7 @@ public sealed class AppSettings
     public string Language { get; set; } = "en-US";
 
     [TomlConverter(typeof(EnumTomlConverter<Pages>))]
-    public Pages StartUpPage { get; set; } = Pages.Page1;
+    public Pages StartUpPage { get; set; } = Pages.TextInput;
 }
 
 internal sealed class EnumTomlConverter<TEnum> : TomlConverter<TEnum>

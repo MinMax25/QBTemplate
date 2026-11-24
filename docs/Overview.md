@@ -1,5 +1,8 @@
 # QBTemplate 概要
 
+更新者：Codex
+最終更新日時：2026-11-24 11:19
+
 ## QBTemplateとは
 
 QBTemplateは、QBシリーズの新しいC# / Avaloniaアプリケーションを始めるための雛形です。WPF版QBTemplateのMVVM・DIの考え方を引き継ぎつつ、AvaloniaのFluentテーマでViewを構成します。共通UI機能は別リポジトリの[libQBAvalonia](https://github.com/MinMax25/libQBAvalonia)をProjectReferenceで参照します。
@@ -26,12 +29,18 @@ QBTemplateは、QBシリーズの新しいC# / Avaloniaアプリケーション�
 | 起動とホスト | Avalonia初期化、DI構築、単一起動の制御、終了処理 | [Architecture](Architecture.md) |
 | DIとページ | 属性によるView/ViewModelの登録、ページ単位のDIスコープ | [Architecture](Architecture.md)、[Navigation](Navigation.md) |
 | 画面遷移 | サイドバーによる切り替え、キャッシュするページと再生成するページ | [Navigation](Navigation.md) |
-| 設定UI | テーマ・アクセントカラー・言語などの設定 | [Settings](Settings.md)、[Localization](Localization.md) |
+| 設定UI | 起動ページ・テーマ・アクセントカラー・言語の設定 | [Settings](Settings.md)、[Localization](Localization.md) |
 | 設定保存 | TOML、破損ファイルのバックアップ、読み取り不能時の起動中止、保存失敗の通知 | [Settings](Settings.md) |
 | ローカライズ | 内蔵`en-US` / `ja-JP`、外部RESXパック、動的な言語切り替え | [Localization](Localization.md) |
 | ダイアログ | libQBAvaloniaの共通ダイアログを利用し、アプリ側で通知文言を用意 | [Architecture](Architecture.md)、[libQBAvalonia概要](https://github.com/MinMax25/libQBAvalonia/blob/main/docs/Overview.md) |
-| サンプルView | `Page1`～`Page5`、設定画面、About画面 | [Navigation](Navigation.md) |
+| サンプルView | 用途別の7つのデモページ、設定画面、About画面 | [Navigation](Navigation.md) |
 | 検証 | ページ寿命、キー解決、設定処理、言語パック検証、Bindingなどの自動テスト | [Navigation](Navigation.md)、[Localization](Localization.md)、[Settings](Settings.md) |
+
+## サンプルの参照先
+
+Views/ と ViewModels/ にページ名で対応する実装があります。Text Input、Selection、Buttons、Collections、Layout は Avalonia のコントロールと CommunityToolkit.Mvvm の状態通知・コマンド・入力検証を使います。
+
+Dialogs は libQBAvalonia の IDialogService、GenericDialogOptions、ThreeButtonDialogOptions を使います。未保存の変更のサンプルでは First を保存、Second を保存しない、Third をキャンセルとして表示します。Esc と × も Third を返します。Progress の Overlay と Modal は IProgressDialogService.RunAsync、ProgressOptions、ProgressUpdate を使用します。
 
 ## リポジトリ間の役割
 
@@ -44,10 +53,19 @@ QBTemplateは、QBシリーズの新しいC# / Avaloniaアプリケーション�
 
 - 雛形の複写先は明示的に指定します。QBTemplateのGit履歴は引き継がず、新しいプロジェクトで独立させます。
 - フォルダ・ソリューション・アセンブリ・リソース・コード等の識別子を新しいプロジェクト名へ揃えます。
-- `Page1`～`Page5`のサンプル表示や設定項目は、移植先アプリの要件に合わせて扱います。未確定の新機能を雛形に推測で追加しません。
+- 用途別の7つのデモページのサンプル表示や設定項目は、移植先アプリの要件に合わせて扱います。未確定の新機能を雛形に推測で追加しません。
 - `libQBAvalonia`は現時点ではProjectReferenceを使用しています。パッケージ配布方式が確定したことを意味しません。
 
 詳しい複写・名称変更・Git初期化手順は[README](../README.md)を参照してください。
+
+## デスクトップでの確認項目
+
+- サイドバーから全ページを開き、Text Input・Selection・Buttons の入力や操作結果が他ページから戻っても残ることを確認します。Dialogs は再表示時に結果欄が初期化されます。
+- Collections では行の編集・列ヘッダーのソート・フィルター・グループの開閉、Layout ではスプリッターのドラッグとスクロールを確認します。
+- Dialogs ではネイティブのファイル・フォルダー選択と各メッセージを試します。未保存の変更は3つのボタン、Enter、Esc、ウィンドウの×で結果を確認します。
+- Progress ではインライン・Overlay・Modal の完了とキャンセルを確認します。
+- Settings で起動ページを変更してアプリを終了・再起動し、選択先に遷移することを確認します。日本語と英語の切り替え後にタイトル・操作結果の表示を確認します。
+- ヘルプの About でアプリ名・バージョンと英語のライセンス用プレースホルダーを確認します。
 
 ## 関連文書
 

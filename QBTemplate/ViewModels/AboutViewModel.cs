@@ -42,7 +42,7 @@ public partial class AboutViewModel : ViewModelBase
 
         if (directory != null)
         {
-            string path = Path.Combine(directory, @"Resources\license.txt");
+            string path = Path.Combine(directory, "Resources", "license.txt");
 
             if (File.Exists(path))
             {

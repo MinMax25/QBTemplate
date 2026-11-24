@@ -194,7 +194,7 @@ public class DIAttributeRegistrarTests
 
         DIAttributeRegistrar.Register(services, typeof(DIAttributeRegistrar).Assembly);
 
-        Assert.Equal(6, services.Count(d => d.ServiceType == typeof(PageRegistration)));
+        Assert.Equal(8, services.Count(d => d.ServiceType == typeof(PageRegistration)));
         Assert.Equal(typeof(SettingService), Single(services, typeof(ISettingService)).ImplementationType);
         Assert.Equal(ServiceLifetime.Singleton, Single(services, typeof(IThemeSelectorService)).Lifetime);
     }

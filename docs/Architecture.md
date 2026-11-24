@@ -1,5 +1,8 @@
 # QBTemplate アーキテクチャ
 
+更新者：Codex
+最終更新日時：2026-11-24 11:15
+
 QBTemplateの全体構成、責務分担、DI、共通ライブラリ `libQBAvalonia` との関係を説明します。概要とビルド方法は [README](../README.md) を参照してください。
 
 ## 全体構成
@@ -19,7 +22,7 @@ QBTemplate/
 │   ├── Styles/            スタイル・リソース辞書
 │   ├── Utilities/         単一起動の制御（Mutex、パイプ）、Windowsの前面化補助
 │   ├── ViewModels/        ViewModelと表示補助クラス
-│   ├── Views/             View（ShellWindow、Page1〜Page5、About）
+│   ├── Views/             View（ShellWindow、用途別サンプル、About）
 │   ├── Languages/         外部言語パックの配置先（実行時に読み込む）
 │   ├── LanguagePacks/     言語パックのサンプル（配布物には含めない）
 │   └── Resources/         アイコン、国旗、マニュアル、ライセンス

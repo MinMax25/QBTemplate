@@ -72,11 +72,14 @@ public class ApplicationHostService : IHostedService
         return
             page switch
             {
-                Pages.Page1 => typeof(Page1ViewModel).FullName,
-                Pages.Page2 => typeof(Page2ViewModel).FullName,
-                Pages.Page3 => typeof(Page3ViewModel).FullName,
-                Pages.Page4 => typeof(Page4ViewModel).FullName,
-                Pages.Page5 => typeof(Page5ViewModel).FullName,
+                Pages.Selection => typeof(SelectionViewModel).FullName,
+                Pages.Buttons => typeof(ButtonsViewModel).FullName,
+                Pages.Settings => typeof(SettingViewModel).FullName,
+                Pages.TextInput => typeof(TextInputViewModel).FullName,
+                Pages.Collections => typeof(CollectionsViewModel).FullName,
+                Pages.Dialogs => typeof(DialogsViewModel).FullName,
+                Pages.Progress => typeof(ProgressViewModel).FullName,
+                Pages.Layout => typeof(LayoutViewModel).FullName,
                 _ => throw new NotImplementedException(),
             };
     }

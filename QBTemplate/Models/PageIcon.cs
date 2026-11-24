@@ -2,10 +2,12 @@ namespace QBTemplate.Models;
 
 internal enum PageIcon
 {
-    Page1,
-    Page2,
-    Page3,
-    Page4,
-    Page5,
+    TextInput,
+    Selection,
+    Buttons,
+    Collections,
+    Dialogs,
+    Progress,
+    Layout,
     SettingPage
 }

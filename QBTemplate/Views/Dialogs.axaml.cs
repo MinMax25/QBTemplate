@@ -3,15 +3,15 @@ using QBTemplate.ViewModels;
 
 namespace QBTemplate.Views;
 
-public partial class Page5
+public partial class Dialogs
     : UserControl
 {
-    public Page5()
+    public Dialogs()
     {
         InitializeComponent();
     }
 
-    public Page5(Page5ViewModel viewModel)
+    public Dialogs(DialogsViewModel viewModel)
         : this()
     {
         DataContext = viewModel;

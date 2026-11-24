@@ -1,5 +1,8 @@
 # 設定
 
+更新者：Codex
+最終更新日時：2026-11-24 11:15
+
 設定の保存先、保存形式（TOML）、異常時の処理、バックアップについて、QBTemplate（アプリ側）での扱いと確定した仕様（M-3）を説明します。ストアそのものの仕様は [libQBAvalonia の Settings](https://github.com/MinMax25/libQBAvalonia/blob/main/docs/Settings.md) を参照してください。全体構成は [Architecture](Architecture.md) を参照してください。
 
 ## 保存先と内容
@@ -13,11 +16,13 @@
 | `BaseTheme` | `BaseTheme`（`Dark` / `Light`） | `Dark` |
 | `ThemeColor` | 文字列 | `Steel` |
 | `Language` | カルチャコード | `en-US` |
-| `StartUpPage` | `Pages` | `Page1` |
+| `StartUpPage` | `Pages` | `TextInput` |
 
 enumはTOML上で名前の文字列として保存する（例：`BaseTheme = "Dark"`）。読み込みでは、定義済みの名前だけを受け付け、数値文字列や未定義の名前は不正な内容として扱います。
 
 `Setting.toml` や認証情報はコミットしません。`.gitignore` にも登録済みです。
+
+起動ページは Settings の「起動ページ」で選びます。終了時に StartUpPage の識別子を保存し、次回起動時に対応するViewModelへ遷移します。選択肢は7つのデモページと Settings です。今回の画面再編では旧ページ識別子の移行を扱いません。
 
 ## 責務
 

@@ -1,5 +1,8 @@
 # ローカライズ
 
+更新者：Codex
+最終更新日時：2026-11-24 11:15
+
 内蔵言語、外部言語パック、動的な言語切り替えについて、QBTemplate（アプリ側）での使い方と確定した仕様を説明します。言語パックの検証規則やAPIなど、共通ライブラリ側の仕様は [libQBAvalonia の Localization](https://github.com/MinMax25/libQBAvalonia/blob/main/docs/Localization.md) を参照してください。全体構成は [Architecture](Architecture.md) を参照してください。
 
 ## 内蔵言語
@@ -11,7 +14,7 @@
 AXAMLでは、ローカライズキーを**完全修飾キー文字列**（`グループ名.キー名`）で直接指定します。
 
 ```xml
-<TextBlock Text="{loc:Loc QBTemplate.Resources.Title_Page1}" />
+<TextBlock Text="{loc:Loc QBTemplate.Resources.Title_TextInput}" />
 ```
 
 - 翻訳後の文言からキーを探す逆引きは行いません。同じ文言を持つ別キーがあっても、取り違えません。

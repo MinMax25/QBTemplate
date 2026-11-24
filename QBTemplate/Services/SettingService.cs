@@ -32,7 +32,7 @@ public partial class SettingService : ObservableObject, ISettingService
     private string language = DefaultLanguage;
 
     [ObservableProperty]
-    private Pages startUpPage = Pages.Page1;
+    private Pages startUpPage = Pages.TextInput;
 
     #endregion
 

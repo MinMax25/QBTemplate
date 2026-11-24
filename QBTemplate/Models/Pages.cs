@@ -5,9 +5,12 @@ namespace QBTemplate.Models;
 [JsonConverter(typeof(JsonStringEnumConverter<Pages>))]
 public enum Pages
 {
-    Page1,
-    Page2,
-    Page3,
-    Page4,
-    Page5
+    TextInput,
+    Selection,
+    Buttons,
+    Collections,
+    Layout,
+    Dialogs,
+    Progress,
+    Settings
 }

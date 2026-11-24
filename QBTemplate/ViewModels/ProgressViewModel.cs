@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using libQBAvalonia.ProgressServices;
@@ -10,8 +11,8 @@ using QBTemplate.Views;
 
 namespace QBTemplate.ViewModels;
 
-[DIPage<Page4>]
-public partial class Page4ViewModel : ViewModelBase
+[DIPage<Progress>]
+public partial class ProgressViewModel : ViewModelBase
 {
     private readonly IProgressDialogService progressDialog;
 
@@ -26,15 +27,21 @@ public partial class Page4ViewModel : ViewModelBase
     private int progress;
 
     [ObservableProperty]
-    private string statusText = Resources.Sample_Status_Idle;
+    [NotifyPropertyChangedFor(nameof(StatusText))]
+    private string statusKey = nameof(Resources.Sample_Status_Idle);
+
+    public string StatusText => LocalizationManager.Instance[$"QBTemplate.Resources.{StatusKey}"]
+        ?? QBTemplate.Resources.ResourceManager.GetString(StatusKey)
+        ?? string.Empty;
 
     #endregion
 
     #region ctor
 
-    public Page4ViewModel(IProgressDialogService progressDialog)
+    public ProgressViewModel(IProgressDialogService progressDialog)
     {
         this.progressDialog = progressDialog;
+        LocalizationManager.Instance.PropertyChanged += OnLocalizationChanged;
     }
 
     #endregion
@@ -47,7 +54,7 @@ public partial class Page4ViewModel : ViewModelBase
     private async Task RunAsync(CancellationToken cancellationToken)
     {
         Progress = 0;
-        StatusText = Resources.Sample_Status_Running;
+        StatusKey = nameof(Resources.Sample_Status_Running);
 
         try
         {
@@ -57,11 +64,11 @@ public partial class Page4ViewModel : ViewModelBase
                 Progress = step * 100 / StepCount;
             }
 
-            StatusText = Resources.Sample_Status_Completed;
+            StatusKey = nameof(Resources.Sample_Status_Completed);
         }
         catch (OperationCanceledException)
         {
-            StatusText = Resources.Sample_Status_Canceled;
+            StatusKey = nameof(Resources.Sample_Status_Canceled);
         }
     }
 
@@ -96,9 +103,24 @@ public partial class Page4ViewModel : ViewModelBase
                     progress.Report(new ProgressUpdate(Percent: step * 5, SubMessage: $"{workingText} {step}/20"));
                 }
             });
-            StatusText = Resources.Sample_Status_Completed;
+            StatusKey = nameof(Resources.Sample_Status_Completed);
         }
-        catch (OperationCanceledException) { StatusText = Resources.Sample_Status_Canceled; }
+        catch (OperationCanceledException) { StatusKey = nameof(Resources.Sample_Status_Canceled); }
+    }
+
+    private void OnLocalizationChanged(object sender, PropertyChangedEventArgs e)
+    {
+        OnPropertyChanged(nameof(StatusText));
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            LocalizationManager.Instance.PropertyChanged -= OnLocalizationChanged;
+        }
+
+        base.Dispose(disposing);
     }
 
     #endregion

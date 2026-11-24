@@ -1,5 +1,8 @@
 # ページ遷移とDI属性
 
+更新者：Codex
+最終更新日時：2026-11-24 11:15
+
 サイドバーによるページ切り替え、ページの寿命（キャッシュ）、Visual Treeの扱いを説明します。全体構成は [Architecture](Architecture.md) を参照してください。
 
 ## ページ(ナビゲーション)とDI属性
@@ -20,12 +23,12 @@
 
 ```csharp
 // 状態を保持する作業ページ(入力値・選択状態を、他ページへ移動しても維持する)
-[DIPage<Page1>(CacheMode = PageCacheMode.Enabled)]
-public partial class Page1ViewModel : ViewModelBase { }
+[DIPage<TextInput>(CacheMode = PageCacheMode.Enabled)]
+public partial class TextInputViewModel : ViewModelBase { }
 
 // 表示のたびに新規生成するページ(既定)
-[DIPage<Page5>]
-public partial class Page5ViewModel : ViewModelBase { }
+[DIPage<Layout>]
+public partial class LayoutViewModel : ViewModelBase { }
 ```
 
 | | Enabled(Cached) | Disabled(Transient・既定) |
@@ -75,5 +78,5 @@ Enabledのページは、ContentControlで差し替えるとVisual Treeへの着
 
 ## 実装例とテスト
 
-- 実装例：`Page1` はEnabledで、別ページに移動しても入力値が残ります。`Page5` などはDisabledです。
-- 回帰テストは `tests/libQBAvalonia.Tests/PageLifecycleTests.cs` と `Page2RevisitTests.cs` です。
+- 実装例：`TextInput` はEnabledで、別ページに移動しても入力値が残ります。Selection、Buttons、CollectionsもEnabledです。Layout、Dialogs、Progress、設定画面はDisabledです。
+- 回帰テストは `tests/libQBAvalonia.Tests/PageLifecycleTests.cs` と `CollectionsRevisitTests.cs` です。

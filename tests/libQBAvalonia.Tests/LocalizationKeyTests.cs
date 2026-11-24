@@ -174,7 +174,7 @@ public class LocalizationKeyTests
         manager.RegisterResourceManager(ResourceGroup, QBTemplate.Resources.ResourceManager);
         manager.SetCulture("en-US");
 
-        Assert.False(string.IsNullOrEmpty(manager.Require(() => QBTemplate.Resources.Title_Page1)));
+        Assert.False(string.IsNullOrEmpty(manager.Require(() => QBTemplate.Resources.Title_TextInput)));
         Assert.Throws<KeyNotFoundException>(() => manager.Require<QBTemplate.Resources>("NoSuchKey_ForTest"));
     }
 }

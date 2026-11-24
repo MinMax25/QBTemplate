@@ -36,6 +36,19 @@ Privateリポジトリのcloneには、それぞれへのアクセス権とGitHu
 - 内蔵2言語(`en-US`・`ja-JP`)と、再ビルド不要の外部言語パックに対応しています。再起動なしで言語を切り替えられます。
 - TOMLによる設定の保存と、設定ファイルの異常時の保護（バックアップ・起動継続/中止の判断・通知）に対応しています。
 
+## UIサンプル
+
+| ページ | 確認できる操作 |
+|---|---|
+| Text Input | 必須入力の検証、複数行テキスト、範囲付きの数値入力 |
+| Selection | ComboBox、CheckBox、RadioButton、SliderのBinding |
+| Buttons | ToggleButtonと、実行条件付きのRelayCommand |
+| Collections | ListBox、DataGridの選択・編集・ソート・フィルター・グループ化 |
+| Layout | GridSplitter、Expander、TabControl、ScrollViewer |
+| Dialogs | メッセージ、カスタム、3ボタン、ファイル・フォルダーのダイアログ |
+| Progress | インライン、Overlay、Modalの進捗とキャンセル |
+| Settings | 起動ページ、テーマ、アクセントカラー、言語 |
+
 ## ドキュメント
 
 | 文書 | 内容 |
@@ -66,7 +79,7 @@ QBTemplate（C# / Avalonia）を雛形として、新しいアプリのProject�
 - ProjectPathの末尾をProject名として使い、ソリューション・Project・名前空間・関連する識別子を適切に変更する。
 - 共通ライブラリlibQBAvaloniaへの参照を、新しい配置先から解決できるようにする。勝手に別実装へ置き換えない。
 - QBTemplateの開発用tests/や.git・bin・obj等の不要な資産はコピーしない。新Project用テストは必要な場合に別途設計する。
-- Page1～Page5等はデモ用。新アプリの画面が明確な場合は、不要なView・ViewModel・DI/ナビゲーション登録・関連リソースを削除する。画面が未確定なら一時的な保持を明示し、完成した機能として扱わない。
+- 7つのデモページはデモ用。新アプリの画面が明確な場合は、不要なView・ViewModel・DI/ナビゲーション登録・関連リソースを削除する。画面が未確定なら一時的な保持を明示し、完成した機能として扱わない。
 - 新アプリ固有の機能は、指定された要件の範囲で実装する。未指定の機能や仕様は推測して追加しない。
 - 新ProjectのREADMEを、そのアプリの目的と実際の構成に合わせて作成する。テンプレートのREADMEをそのまま残さない。
 - restore/buildを実行し、可能な範囲で起動・画面切り替え・設定・言語切り替え等を確認する。
@@ -109,7 +122,7 @@ QBTemplate（C# / Avalonia）を雛形として、新しいアプリのProject�
 
 - QBTemplateが持つAvalonia（Fluentテーマ）、CommunityToolkit.Mvvm、DI、Navigation（2つの表示領域によるページ切替）、言語・リソース等の既存構成を、新Projectの初期基盤として引き継ぎます。
 - 新Project固有の機能や、未確定の画面・保存形式・外部連携等は、立ち上げ作業へ推測で実装しません。
-- Page1～Page5等の雛形画面・ViewModel・関連する登録やリソースは、動作説明用のサンプルです。新Project固有の画面に置き換える際は不要なサンプルを削除し、参照やナビゲーション登録も整理します。
+- 7つのデモページの雛形画面・ViewModel・関連する登録やリソースは、動作説明用のサンプルです。新Project固有の画面に置き換える際は不要なサンプルを削除し、ShellViewModelのメニュー、Models/Pages.cs、ApplicationHostServiceの起動ページ対応表を更新し、AppSettingsとSettingServiceの既定値を残すページに揃えます。関連リソースとマニュアルも更新します。
 - 初期段階で必要な画面が未確定の場合に限り、サンプル画面を一時的に残せます。ただし、QBTemplateのテストやサンプルへの依存を理由に、不要な画面を恒久的に残しません。
 
 ## 検証
@@ -118,5 +131,5 @@ QBTemplate（C# / Avalonia）を雛形として、新しいアプリのProject�
 - アプリを起動し、各ページの表示、ダイアログ、言語・テーマ切替が動作することを確認します。
 - Project参照と依存関係が複写先から解決できることを確認します。
 - 意図しない `QBTemplate` の残存、`tests/` を含む除外対象フォルダの混入、古いGit履歴の混入がないことを確認します。
-- 不要となったPage1～Page5等のサンプル画面・ViewModel・登録・参照が、新Projectに残っていないことを確認します。
+- 不要となった7つのデモページのサンプル画面・ViewModel・登録・参照が、新Projectに残っていないことを確認します。
 - Project README、WorkのStatus、必要なhistoryを現行runtime Standardに従って作成・更新します。

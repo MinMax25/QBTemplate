@@ -3,15 +3,15 @@ using QBTemplate.ViewModels;
 
 namespace QBTemplate.Views;
 
-public partial class Page2
+public partial class Buttons
     : UserControl
 {
-    public Page2()
+    public Buttons()
     {
         InitializeComponent();
     }
 
-    public Page2(Page2ViewModel viewModel)
+    public Buttons(ButtonsViewModel viewModel)
         : this()
     {
         DataContext = viewModel;

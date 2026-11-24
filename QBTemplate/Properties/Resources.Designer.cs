@@ -764,46 +764,76 @@ namespace QBTemplate {
         /// <summary>
         ///   Dashboard に類似しているローカライズされた文字列を検索します。
         /// </summary>
-        public static string Title_Page1 {
+        public static string Title_TextInput {
             get {
-                return ResourceManager.GetString("Title_Page1", resourceCulture);
+                return ResourceManager.GetString("Title_TextInput", resourceCulture);
             }
         }
         
         /// <summary>
         ///   Editor に類似しているローカライズされた文字列を検索します。
         /// </summary>
-        public static string Title_Page2 {
+        public static string Title_Collections {
             get {
-                return ResourceManager.GetString("Title_Page2", resourceCulture);
+                return ResourceManager.GetString("Title_Collections", resourceCulture);
             }
         }
         
         /// <summary>
         ///   Library に類似しているローカライズされた文字列を検索します。
         /// </summary>
-        public static string Title_Page3 {
+        public static string Title_Dialogs {
             get {
-                return ResourceManager.GetString("Title_Page3", resourceCulture);
+                return ResourceManager.GetString("Title_Dialogs", resourceCulture);
             }
         }
         
         /// <summary>
         ///   Preview に類似しているローカライズされた文字列を検索します。
         /// </summary>
-        public static string Title_Page4 {
+        public static string Title_Progress {
             get {
-                return ResourceManager.GetString("Title_Page4", resourceCulture);
+                return ResourceManager.GetString("Title_Progress", resourceCulture);
             }
         }
         
         /// <summary>
         ///   About に類似しているローカライズされた文字列を検索します。
         /// </summary>
-        public static string Title_Page5 {
+        public static string Title_Layout {
             get {
-                return ResourceManager.GetString("Title_Page5", resourceCulture);
+                return ResourceManager.GetString("Title_Layout", resourceCulture);
             }
         }
+        public static string Title_Selection => ResourceManager.GetString("Title_Selection", resourceCulture);
+
+        public static string Title_Buttons => ResourceManager.GetString("Title_Buttons", resourceCulture);
+
+        public static string Sample_Notes => ResourceManager.GetString("Sample_Notes", resourceCulture);
+
+        public static string Sample_Quantity => ResourceManager.GetString("Sample_Quantity", resourceCulture);
+
+        public static string Sample_RequiredName => ResourceManager.GetString("Sample_RequiredName", resourceCulture);
+
+        public static string Sample_Count => ResourceManager.GetString("Sample_Count", resourceCulture);
+
+        public static string Sample_CommandHint => ResourceManager.GetString("Sample_CommandHint", resourceCulture);
+
+        public static string Sample_UnsavedTitle => ResourceManager.GetString("Sample_UnsavedTitle", resourceCulture);
+
+        public static string Sample_UnsavedMessage => ResourceManager.GetString("Sample_UnsavedMessage", resourceCulture);
+
+        public static string Sample_SaveChanges => ResourceManager.GetString("Sample_SaveChanges", resourceCulture);
+
+        public static string Sample_DiscardChanges => ResourceManager.GetString("Sample_DiscardChanges", resourceCulture);
+
+        public static string Sample_CustomDialog => ResourceManager.GetString("Sample_CustomDialog", resourceCulture);
+
+        public static string Setting_StartUpPage => ResourceManager.GetString("Setting_StartUpPage", resourceCulture);
+
+        public static string Sample_Group_Splitter => ResourceManager.GetString("Sample_Group_Splitter", resourceCulture);
+
+        public static string Sample_CollectionsHint => ResourceManager.GetString("Sample_CollectionsHint", resourceCulture);
+
     }
 }

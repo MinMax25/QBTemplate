@@ -1,5 +1,5 @@
 <UserControl
-    x:Class="QBTemplate.Views.Page3"
+    x:Class="QBTemplate.Views.Dialogs"
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -15,8 +15,8 @@
             Margin="{StaticResource MediumLeftMargin}"
             VerticalAlignment="Center"
             Orientation="Horizontal">
-            <mi:MaterialIcon Classes="PageIcon" Kind="BookOutline" />
-            <TextBlock Classes="PageTitle" Text="{loc:Loc Key=QBTemplate.Resources.Title_Page3}" />
+            <mi:MaterialIcon Classes="PageIcon" Kind="MessageOutline" />
+            <TextBlock Classes="PageTitle" Text="{loc:Loc Key=QBTemplate.Resources.Title_Dialogs}" />
         </StackPanel>
         <ScrollViewer Grid.Row="1" Margin="{StaticResource MediumLeftRightMargin}">
             <StackPanel>
@@ -29,6 +29,8 @@
                         <Button Classes="Action" Width="130" Content="{loc:Loc Key=QBTemplate.Resources.Title_Dialog_Warning}" Command="{Binding ShowWarningCommand}" />
                         <Button Classes="Action" Width="130" Content="{loc:Loc Key=QBTemplate.Resources.Title_Dialog_Error}" Command="{Binding ShowErrorCommand}" />
                         <Button Classes="Action" Width="130" Content="{loc:Loc Key=QBTemplate.Resources.Title_Dialog_Confirm}" Command="{Binding ShowConfirmCommand}" />
+                        <Button Classes="Action" Content="{loc:Loc Key=QBTemplate.Resources.Sample_CustomDialog}" Command="{Binding ShowCustomDialogCommand}" />
+                        <Button Classes="Action" Content="{loc:Loc Key=QBTemplate.Resources.Sample_UnsavedTitle}" Command="{Binding ShowUnsavedChangesCommand}" />
                     </WrapPanel>
                 </HeaderedContentControl>
                 <HeaderedContentControl

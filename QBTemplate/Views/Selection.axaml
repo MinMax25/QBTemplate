@@ -1,5 +1,5 @@
 <UserControl
-    x:Class="QBTemplate.Views.Page1"
+    x:Class="QBTemplate.Views.Selection"
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -15,49 +15,24 @@
             Margin="{StaticResource MediumLeftMargin}"
             VerticalAlignment="Center"
             Orientation="Horizontal">
-            <mi:MaterialIcon Classes="PageIcon" Kind="ViewDashboardOutline" />
-            <TextBlock Classes="PageTitle" Text="{loc:Loc Key=QBTemplate.Resources.Title_Page1}" />
+            <mi:MaterialIcon Classes="PageIcon" Kind="CheckboxMarkedOutline" />
+            <TextBlock Classes="PageTitle" Text="{loc:Loc Key=QBTemplate.Resources.Title_Selection}" />
         </StackPanel>
         <ScrollViewer Grid.Row="1" Margin="{StaticResource MediumLeftRightMargin}">
             <StackPanel>
                 <HeaderedContentControl
                     Classes="GroupBox"
-                    Header="{loc:Loc Key=QBTemplate.Resources.Sample_Group_TextInput}">
-                    <StackPanel>
-                        <DockPanel Margin="4">
-                            <Label Width="110" VerticalContentAlignment="Center" Content="{loc:Loc Key=QBTemplate.Resources.Sample_Name}" />
-                            <TextBox
-                                MaxLength="64"
-                                PlaceholderText="{loc:Loc Key=QBTemplate.Resources.Sample_NameWatermark}"
-                                Text="{Binding Name, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource TrimConverter}}" />
-                        </DockPanel>
-                        <DockPanel Margin="4">
-                            <Label Width="110" VerticalContentAlignment="Center" Content="{loc:Loc Key=QBTemplate.Resources.Sample_FilePath}" />
-                            <Button
-                                DockPanel.Dock="Right"
-                                Classes="CommandPanel"
-                                Command="{Binding SelectFileCommand}"
-                                ToolTip.Tip="{loc:Loc Key=QBTemplate.Resources.Common_OpenFile}">
-                                <mi:MaterialIcon Kind="FolderOpenOutline" Width="18" Height="18" />
-                            </Button>
-                            <TextBox
-                                MaxLength="256"
-                                Text="{Binding FilePath, UpdateSourceTrigger=PropertyChanged}" />
-                        </DockPanel>
-                    </StackPanel>
-                </HeaderedContentControl>
-
-                <HeaderedContentControl
-                    Classes="GroupBox"
                     Header="{loc:Loc Key=QBTemplate.Resources.Sample_Group_Selection}">
                     <StackPanel>
                         <DockPanel Margin="4">
-                            <Label Width="110" VerticalContentAlignment="Center" Content="{loc:Loc Key=QBTemplate.Resources.Sample_Page}" />
+                            <Label Width="110" VerticalContentAlignment="Center" Content="ComboBox" />
                             <ComboBox
                                 HorizontalAlignment="Left"
                                 Width="160"
-                                SelectedItem="{Binding SelectedPage}"
-                                ItemsSource="{Binding PageChoices}" />
+                                SelectedIndex="{Binding SelectedOption}">
+                                <ComboBoxItem Content="{loc:Loc Key=QBTemplate.Resources.Sample_Tab1}" />
+                                <ComboBoxItem Content="{loc:Loc Key=QBTemplate.Resources.Sample_Tab2}" />
+                            </ComboBox>
                         </DockPanel>
                         <DockPanel Margin="4">
                             <CheckBox
@@ -77,13 +52,13 @@
                                 Width="100"
                                 GroupName="SortOrder"
                                 Content="{loc:Loc Key=QBTemplate.Resources.Sample_SortAscending}"
-                                IsChecked="{Binding IsAscending}" />
+                                IsChecked="{Binding IsAscending, Mode=TwoWay}" />
                             <RadioButton
                                 Margin="4"
                                 Width="100"
                                 GroupName="SortOrder"
                                 Content="{loc:Loc Key=QBTemplate.Resources.Sample_SortDescending}"
-                                IsChecked="{Binding IsAscending, Converter={StaticResource InverseBool}}" />
+                                IsChecked="{Binding IsAscending, Mode=TwoWay, Converter={StaticResource InverseBool}}" />
                         </StackPanel>
                         <DockPanel Margin="4">
                             <Label Width="110" VerticalContentAlignment="Center" Content="{loc:Loc Key=QBTemplate.Resources.Sample_Volume}" />
@@ -100,18 +75,6 @@
                                 IsSnapToTickEnabled="True"
                                 Value="{Binding Volume}" />
                         </DockPanel>
-                    </StackPanel>
-                </HeaderedContentControl>
-
-                <HeaderedContentControl
-                    Classes="GroupBox"
-                    Header="{loc:Loc Key=QBTemplate.Resources.Sample_Group_Buttons}">
-                    <StackPanel Orientation="Horizontal">
-                        <Button
-                            Classes="Action"
-                            Width="120"
-                            Content="{loc:Loc Key=QBTemplate.Resources.Title_Command_Clear}"
-                            Command="{Binding ClearCommand}" />
                     </StackPanel>
                 </HeaderedContentControl>
             </StackPanel>

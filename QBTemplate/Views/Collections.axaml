@@ -1,5 +1,5 @@
 <UserControl
-    x:Class="QBTemplate.Views.Page2"
+    x:Class="QBTemplate.Views.Collections"
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -17,8 +17,8 @@
             Margin="{StaticResource MediumLeftMargin}"
             VerticalAlignment="Center"
             Orientation="Horizontal">
-            <mi:MaterialIcon Classes="PageIcon" Kind="PencilOutline" />
-            <TextBlock Classes="PageTitle" Text="{loc:Loc Key=QBTemplate.Resources.Title_Page2}" />
+            <mi:MaterialIcon Classes="PageIcon" Kind="Table" />
+            <TextBlock Classes="PageTitle" Text="{loc:Loc Key=QBTemplate.Resources.Title_Collections}" />
         </StackPanel>
         <HeaderedContentControl
             Grid.Row="1"
@@ -26,6 +26,8 @@
             Margin="{StaticResource MediumLeftRightMargin}"
             Header="{loc:Loc Key=QBTemplate.Resources.Sample_Group_List}">
             <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Margin="4" TextWrapping="Wrap"
+                           Text="{loc:Loc Key=QBTemplate.Resources.Sample_CollectionsHint}" />
                 <DockPanel DockPanel.Dock="Top" Margin="4">
                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                         <Button
@@ -45,7 +47,16 @@
                         PlaceholderText="{loc:Loc Key=QBTemplate.Resources.Sample_FilterWatermark}"
                         Text="{Binding FilterText, UpdateSourceTrigger=PropertyChanged}" />
                 </DockPanel>
+                <ListBox DockPanel.Dock="Left" Width="135" Margin="4" ItemsSource="{Binding Items}"
+                         SelectedItem="{Binding SelectedListItem, Mode=TwoWay}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Name}" />
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
                 <DataGrid
+                    CanUserSortColumns="True"
                     Classes="Standard"
                     ItemsSource="{Binding ItemsView}"
                     SelectedItem="{Binding SelectedItem}">

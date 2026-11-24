@@ -3,15 +3,15 @@ using QBTemplate.ViewModels;
 
 namespace QBTemplate.Views;
 
-public partial class Page1
+public partial class Progress
     : UserControl
 {
-    public Page1()
+    public Progress()
     {
         InitializeComponent();
     }
 
-    public Page1(Page1ViewModel viewModel)
+    public Progress(ProgressViewModel viewModel)
         : this()
     {
         DataContext = viewModel;

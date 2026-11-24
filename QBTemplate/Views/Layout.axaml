@@ -1,5 +1,5 @@
 <UserControl
-    x:Class="QBTemplate.Views.Page5"
+    x:Class="QBTemplate.Views.Layout"
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -15,11 +15,22 @@
             Margin="{StaticResource MediumLeftMargin}"
             VerticalAlignment="Center"
             Orientation="Horizontal">
-            <mi:MaterialIcon Classes="PageIcon" Kind="InformationOutline" />
-            <TextBlock Classes="PageTitle" Text="{loc:Loc Key=QBTemplate.Resources.Title_Page5}" />
+            <mi:MaterialIcon Classes="PageIcon" Kind="ViewGridOutline" />
+            <TextBlock Classes="PageTitle" Text="{loc:Loc Key=QBTemplate.Resources.Title_Layout}" />
         </StackPanel>
         <ScrollViewer Grid.Row="1" Margin="{StaticResource MediumLeftRightMargin}">
             <StackPanel>
+                <HeaderedContentControl Classes="GroupBox" Header="{loc:Loc Key=QBTemplate.Resources.Sample_Group_Splitter}">
+                    <Grid ColumnDefinitions="*,6,*" Height="100" Margin="4">
+                        <Border Classes="Tile">
+                            <TextBlock Margin="12" Text="{loc:Loc Key=QBTemplate.Resources.Sample_Tab1}" />
+                        </Border>
+                        <GridSplitter Grid.Column="1" ResizeDirection="Columns" Background="{DynamicResource QBSubtleBorder}" />
+                        <Border Grid.Column="2" Classes="Tile">
+                            <TextBlock Margin="12" Text="{loc:Loc Key=QBTemplate.Resources.Sample_Tab2}" />
+                        </Border>
+                    </Grid>
+                </HeaderedContentControl>
                 <HeaderedContentControl
                     Classes="GroupBox"
                     Header="{loc:Loc Key=QBTemplate.Resources.Sample_Group_Expander}">

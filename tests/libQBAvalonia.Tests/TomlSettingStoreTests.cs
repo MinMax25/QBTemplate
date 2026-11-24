@@ -48,14 +48,14 @@ public class TomlSettingStoreTests : IDisposable
         Assert.Equal(SettingLoadStatus.FileNotFound, result.Status);
         Assert.Null(result.BackupPath);
         Assert.Equal("Steel", result.Settings.ThemeColor);
-        Assert.Equal(Pages.Page1, result.Settings.StartUpPage);
+        Assert.Equal(Pages.TextInput, result.Settings.StartUpPage);
         Assert.False(File.Exists(SettingPath));
     }
 
     [Fact]
     public void Load_ValidFile_ReturnsItsValues()
     {
-        File.WriteAllText(SettingPath, "BaseTheme = \"Light\"\nThemeColor = \"Red\"\nLanguage = \"ja-JP\"\nStartUpPage = \"Page3\"\n");
+        File.WriteAllText(SettingPath, "BaseTheme = \"Light\"\nThemeColor = \"Red\"\nLanguage = \"ja-JP\"\nStartUpPage = \"Dialogs\"\n");
 
         var result = CreateStore().Load();
 
@@ -63,7 +63,7 @@ public class TomlSettingStoreTests : IDisposable
         Assert.Equal(BaseTheme.Light, result.Settings.BaseTheme);
         Assert.Equal("Red", result.Settings.ThemeColor);
         Assert.Equal("ja-JP", result.Settings.Language);
-        Assert.Equal(Pages.Page3, result.Settings.StartUpPage);
+        Assert.Equal(Pages.Dialogs, result.Settings.StartUpPage);
         Assert.Empty(BackupFiles());
     }
 
@@ -89,7 +89,7 @@ public class TomlSettingStoreTests : IDisposable
                 BaseTheme = BaseTheme.Light,
                 ThemeColor = "Green",
                 Language = "ja-JP",
-                StartUpPage = Pages.Page4,
+                StartUpPage = Pages.Progress,
             });
 
             Assert.True(File.Exists(path));
@@ -99,7 +99,7 @@ public class TomlSettingStoreTests : IDisposable
             Assert.Equal(BaseTheme.Light, loaded.Settings.BaseTheme);
             Assert.Equal("Green", loaded.Settings.ThemeColor);
             Assert.Equal("ja-JP", loaded.Settings.Language);
-            Assert.Equal(Pages.Page4, loaded.Settings.StartUpPage);
+            Assert.Equal(Pages.Progress, loaded.Settings.StartUpPage);
         }
 
         Assert.Empty(Directory.GetFiles(_directory, "*.tmp", SearchOption.AllDirectories));

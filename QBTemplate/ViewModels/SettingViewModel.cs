@@ -2,6 +2,7 @@ using Avalonia.Media;
 using libQBAvalonia.Attributes;
 using libQBAvalonia.Localization;
 using QBTemplate.Contracts.Services;
+using QBTemplate.Models;
 using QBTemplate.Services;
 using QBTemplate.Views;
 
@@ -24,6 +25,23 @@ public partial class SettingViewModel : ViewModelBase
         {
             return _settingService;
         }
+    }
+
+    public IReadOnlyList<StartPageOption> StartPages { get; } = Enum.GetValues<Pages>()
+        .Select(page => new StartPageOption(page))
+        .ToArray();
+
+    public sealed class StartPageOption(Pages page) : CommunityToolkit.Mvvm.ComponentModel.ObservableObject
+    {
+        public Pages Page { get; } = page;
+
+        public string Title => LocalizationManager.Instance[ResourceKey] ?? Page.ToString();
+
+        internal void RefreshTitle() => OnPropertyChanged(nameof(Title));
+
+        private string ResourceKey => Page == Pages.Settings
+            ? "QBTemplate.Resources.Setting_PageTitle"
+            : $"QBTemplate.Resources.Title_{Page}";
     }
 
     public string SelectedLanguageCode
@@ -109,10 +127,28 @@ public partial class SettingViewModel : ViewModelBase
     public SettingViewModel(ISettingService settingService)
     {
         _settingService = settingService;
+        LocalizationManager.Instance.PropertyChanged += OnLocalizationChanged;
         AccentColors = ThemeSelectorService.AccentColors
             .OrderBy(x => x.Key, StringComparer.Ordinal)
             .ToDictionary(x => x.Key, x => (Brush)new SolidColorBrush(x.Value));
     }
 
     #endregion
+    private void OnLocalizationChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        foreach (var option in StartPages)
+        {
+            option.RefreshTitle();
+        }
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            LocalizationManager.Instance.PropertyChanged -= OnLocalizationChanged;
+        }
+
+        base.Dispose(disposing);
+    }
 }

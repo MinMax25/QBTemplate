@@ -9,8 +9,8 @@ using QBTemplate.Views;
 
 namespace QBTemplate.ViewModels;
 
-[DIPage<Page2>(CacheMode = PageCacheMode.Enabled)]
-public partial class Page2ViewModel : ViewModelBase
+[DIPage<Collections>(CacheMode = PageCacheMode.Enabled)]
+public partial class CollectionsViewModel : ViewModelBase
 {
     #region Local Class
 
@@ -43,6 +43,9 @@ public partial class Page2ViewModel : ViewModelBase
     private SampleItem selectedItem;
 
     [ObservableProperty]
+    private SampleItem selectedListItem;
+
+    [ObservableProperty]
     private GroupExpandRequest groupExpandRequest;
 
     #endregion
@@ -57,7 +60,7 @@ public partial class Page2ViewModel : ViewModelBase
 
     #region ctor
 
-    public Page2ViewModel()
+    public CollectionsViewModel()
     {
         foreach (var category in Categories)
         {

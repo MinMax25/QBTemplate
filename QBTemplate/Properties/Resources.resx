@@ -117,20 +117,20 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="Title_Page1" xml:space="preserve">
-    <value>Dashboard</value>
+  <data name="Title_TextInput" xml:space="preserve">
+    <value>Text Input</value>
   </data>
-  <data name="Title_Page2" xml:space="preserve">
-    <value>Editor</value>
+  <data name="Title_Collections" xml:space="preserve">
+    <value>Collections</value>
   </data>
-  <data name="Title_Page3" xml:space="preserve">
-    <value>Library</value>
+  <data name="Title_Dialogs" xml:space="preserve">
+    <value>Dialogs</value>
   </data>
-  <data name="Title_Page4" xml:space="preserve">
-    <value>Preview</value>
+  <data name="Title_Progress" xml:space="preserve">
+    <value>Progress</value>
   </data>
-  <data name="Title_Page5" xml:space="preserve">
-    <value>About</value>
+  <data name="Title_Layout" xml:space="preserve">
+    <value>Layout</value>
   </data>
   <data name="MenuHelpAboutCaption" xml:space="preserve">
     <value>About {0}</value>
@@ -399,4 +399,19 @@ Reason:
   <data name="Sample_ProgressMessage" xml:space="preserve"><value>Processing…</value></data>
   <data name="Sample_ProgressSubMessage" xml:space="preserve"><value>Working…</value></data>
   <data name="Sample_Cancelling" xml:space="preserve"><value>Cancelling…</value></data>
+  <data name="Title_Selection" xml:space="preserve"><value>Selection</value></data>
+  <data name="Title_Buttons" xml:space="preserve"><value>Buttons</value></data>
+  <data name="Sample_Notes" xml:space="preserve"><value>Notes</value></data>
+  <data name="Sample_Quantity" xml:space="preserve"><value>Quantity</value></data>
+  <data name="Sample_RequiredName" xml:space="preserve"><value>Enter a name.</value></data>
+  <data name="Sample_Count" xml:space="preserve"><value>Increment</value></data>
+  <data name="Sample_CommandHint" xml:space="preserve"><value>Enable the toggle to increment the count. Clear is available once the count is greater than zero.</value></data>
+  <data name="Sample_UnsavedTitle" xml:space="preserve"><value>Unsaved Changes</value></data>
+  <data name="Sample_UnsavedMessage" xml:space="preserve"><value>Do you want to save your changes before closing?</value></data>
+  <data name="Sample_SaveChanges" xml:space="preserve"><value>Save</value></data>
+  <data name="Sample_DiscardChanges" xml:space="preserve"><value>Don't Save</value></data>
+  <data name="Sample_CustomDialog" xml:space="preserve"><value>Custom dialog</value></data>
+  <data name="Setting_StartUpPage" xml:space="preserve"><value>Start page</value></data>
+  <data name="Sample_Group_Splitter" xml:space="preserve"><value>Resizable panes</value></data>
+  <data name="Sample_CollectionsHint" xml:space="preserve"><value>Select an item or edit it in the grid. Click a column header to sort within each group.</value></data>
 </root>

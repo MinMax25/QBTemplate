@@ -70,7 +70,7 @@ public sealed class LanguagePackValidationTests : IDisposable
     [Fact]
     public void ValidPack_IsRegisteredAndNoErrorIsReported()
     {
-        WritePack("fr-FR", "QBTemplate.Resources.resx", Resx(("Title_Page1", "Tableau de bord")));
+        WritePack("fr-FR", "QBTemplate.Resources.resx", Resx(("Title_TextInput", "Tableau de bord")));
 
         var manager = Initialize(_languages);
 
@@ -179,7 +179,7 @@ public sealed class LanguagePackValidationTests : IDisposable
     [Fact]
     public void OneBadFile_DisablesTheWholePack_WithoutPartialLoading()
     {
-        WritePack("fr-FR", "QBTemplate.Resources.resx", Resx(("Title_Page1", "Tableau de bord")));
+        WritePack("fr-FR", "QBTemplate.Resources.resx", Resx(("Title_TextInput", "Tableau de bord")));
         var bad = WritePack("fr-FR", "Other.Resources.resx", "<root><data");
 
         var manager = Initialize(_languages);
@@ -189,14 +189,14 @@ public sealed class LanguagePackValidationTests : IDisposable
         Assert.Equal(bad, error.Path);
         Assert.False(IsAvailable(manager, "fr-FR"));
          
-        Assert.False(manager.TryGetOverride(Group + ".Title_Page1", out _));
+        Assert.False(manager.TryGetOverride(Group + ".Title_TextInput", out _));
     }
 
     [Fact]
     public void BadAndGoodPacks_Mixed_GoodPackIsStillUsable_AndBuiltInsAreUnaffected()
     {
         WritePack("fr-FR", "QBTemplate.Resources.resx", "<root><data");
-        WritePack("de-DE", "QBTemplate.Resources.resx", Resx(("Title_Page1", "Armaturenbrett")));
+        WritePack("de-DE", "QBTemplate.Resources.resx", Resx(("Title_TextInput", "Armaturenbrett")));
 
         var manager = Initialize(_languages);
         manager.SetCulture("de-DE");
@@ -205,7 +205,7 @@ public sealed class LanguagePackValidationTests : IDisposable
         Assert.True(IsAvailable(manager, "de-DE"));
         Assert.True(IsAvailable(manager, "en-US"));
         Assert.True(IsAvailable(manager, "ja-JP"));
-        Assert.Equal("Armaturenbrett", manager.Require<QBTemplate.Resources>("Title_Page1"));
+        Assert.Equal("Armaturenbrett", manager.Require<QBTemplate.Resources>("Title_TextInput"));
     }
 
     [Fact]
@@ -263,16 +263,16 @@ public sealed class LanguagePackValidationTests : IDisposable
     [Fact]
     public void MissingKeysInAValidPack_FallBackToTheBuiltInResources()
     {
-        WritePack("de-DE", "QBTemplate.Resources.resx", Resx(("Title_Page1", "Armaturenbrett")));
+        WritePack("de-DE", "QBTemplate.Resources.resx", Resx(("Title_TextInput", "Armaturenbrett")));
         var manager = Initialize(_languages);
 
         manager.SetCulture("de-DE");
 
         Assert.Empty(manager.LanguagePackErrors);
         Assert.True(IsAvailable(manager, "de-DE"));
-        Assert.Equal("Armaturenbrett", manager.Require<QBTemplate.Resources>("Title_Page1"));
-        var builtIn = QBTemplate.Resources.ResourceManager.GetString("Title_Page2", new CultureInfo("de-DE"));
-        Assert.Equal(builtIn, manager.Require<QBTemplate.Resources>("Title_Page2"));
+        Assert.Equal("Armaturenbrett", manager.Require<QBTemplate.Resources>("Title_TextInput"));
+        var builtIn = QBTemplate.Resources.ResourceManager.GetString("Title_Collections", new CultureInfo("de-DE"));
+        Assert.Equal(builtIn, manager.Require<QBTemplate.Resources>("Title_Collections"));
     }
 
     [Fact]
@@ -284,9 +284,9 @@ public sealed class LanguagePackValidationTests : IDisposable
         manager.PropertyChanged += (_, _) => raised++;
 
         manager.SetCulture("ja-JP");
-        var ja = manager.Require<QBTemplate.Resources>("Title_Page1");
+        var ja = manager.Require<QBTemplate.Resources>("Title_TextInput");
         manager.SetCulture("en-US");
-        var en = manager.Require<QBTemplate.Resources>("Title_Page1");
+        var en = manager.Require<QBTemplate.Resources>("Title_TextInput");
 
         Assert.NotEqual(ja, en);
         Assert.Equal(2, raised);
@@ -303,7 +303,7 @@ public sealed class LanguagePackValidationTests : IDisposable
     [InlineData("JA-jp")]
     public void PackWithABuiltInCode_IsRejected_NotDuplicated_AndDoesNotOverrideTheBuiltInTranslation(string folder)
     {
-        var file = WritePack(folder, "QBTemplate.Resources.resx", Resx(("Title_Page1", "HIJACKED")));
+        var file = WritePack(folder, "QBTemplate.Resources.resx", Resx(("Title_TextInput", "HIJACKED")));
         var before = Hash(file);
         var manager = Initialize(_languages);
 
@@ -316,10 +316,10 @@ public sealed class LanguagePackValidationTests : IDisposable
         Assert.All(manager.AvailableLanguages, l => Assert.True(l.IsBuiltIn));
 
         manager.SetCulture("en-US");
-        Assert.False(manager.TryGetOverride(Group + ".Title_Page1", out _));
-        Assert.NotEqual("HIJACKED", manager.Require<QBTemplate.Resources>("Title_Page1"));
+        Assert.False(manager.TryGetOverride(Group + ".Title_TextInput", out _));
+        Assert.NotEqual("HIJACKED", manager.Require<QBTemplate.Resources>("Title_TextInput"));
         manager.SetCulture("ja-JP");
-        Assert.NotEqual("HIJACKED", manager.Require<QBTemplate.Resources>("Title_Page1"));
+        Assert.NotEqual("HIJACKED", manager.Require<QBTemplate.Resources>("Title_TextInput"));
 
         Assert.Equal(before, Hash(file));
     }
@@ -380,14 +380,14 @@ public sealed class LanguagePackValidationTests : IDisposable
     public void SomeEmptyResx_IsStillValid_WhenAnotherResxHasTranslationData()
     {
         WritePack("fr-FR", "Empty.Resources.resx", Resx());
-        WritePack("fr-FR", "QBTemplate.Resources.resx", Resx(("Title_Page1", "Tableau de bord")));
+        WritePack("fr-FR", "QBTemplate.Resources.resx", Resx(("Title_TextInput", "Tableau de bord")));
 
         var manager = Initialize(_languages);
         manager.SetCulture("fr-FR");
 
         Assert.Empty(manager.LanguagePackErrors);
         Assert.True(IsAvailable(manager, "fr-FR"));
-        Assert.Equal("Tableau de bord", manager.Require<QBTemplate.Resources>("Title_Page1"));
+        Assert.Equal("Tableau de bord", manager.Require<QBTemplate.Resources>("Title_TextInput"));
     }
 
     [Fact]
@@ -462,7 +462,7 @@ public sealed class LanguagePackValidationTests : IDisposable
     {
         WritePack("fr-FR", "QBTemplate.Resources.resx", "<root><data");
         var manager = Initialize(_languages);
-        File.WriteAllText(SettingPath, "BaseTheme = \"Light\"\nThemeColor = \"Red\"\nLanguage = \"fr-FR\"\nStartUpPage = \"Page3\"\n");
+        File.WriteAllText(SettingPath, "BaseTheme = \"Light\"\nThemeColor = \"Red\"\nLanguage = \"fr-FR\"\nStartUpPage = \"Dialogs\"\n");
         var service = CreateService();
 
         var report = service.Load();
@@ -470,7 +470,7 @@ public sealed class LanguagePackValidationTests : IDisposable
         Assert.Equal("en-US", service.Language);
         Assert.Equal(libQBAvalonia.Enums.BaseTheme.Light, service.BaseTheme);
         Assert.Equal("Red", service.ThemeColor);
-        Assert.Equal(QBTemplate.Models.Pages.Page3, service.StartUpPage);
+        Assert.Equal(QBTemplate.Models.Pages.Dialogs, service.StartUpPage);
         Assert.Equal("fr-FR", report.UnavailableLanguage);
         Assert.False(report.IsLanguageInvalid);
 
@@ -514,7 +514,7 @@ public sealed class LanguagePackValidationTests : IDisposable
     [Fact]
     public void Load_SavedLanguageOfAValidExternalPack_IsApplied()
     {
-        WritePack("de-DE", "QBTemplate.Resources.resx", Resx(("Title_Page1", "Armaturenbrett")));
+        WritePack("de-DE", "QBTemplate.Resources.resx", Resx(("Title_TextInput", "Armaturenbrett")));
         Initialize(_languages);
         File.WriteAllText(SettingPath, "Language = \"de-DE\"\n");
         var service = CreateService();
@@ -523,7 +523,7 @@ public sealed class LanguagePackValidationTests : IDisposable
 
         Assert.Equal("de-DE", service.Language);
         Assert.Null(StartupNotice.FromReport(SettingPath, report));
-        Assert.Equal("Armaturenbrett", LocalizationManager.Instance.Require<QBTemplate.Resources>("Title_Page1"));
+        Assert.Equal("Armaturenbrett", LocalizationManager.Instance.Require<QBTemplate.Resources>("Title_TextInput"));
     }
 
     [Theory]

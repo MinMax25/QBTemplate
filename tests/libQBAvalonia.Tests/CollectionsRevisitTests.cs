@@ -10,7 +10,7 @@ using Xunit;
 
 namespace libQBAvalonia.Tests;
 
-public class Page2RevisitTests
+public class CollectionsRevisitTests
 {
     private static Lazy<HeadlessUnitTestSession> Session => HeadlessTestSession.Instance;
 
@@ -100,12 +100,12 @@ public class Page2RevisitTests
     }
 
     [Fact]
-    public async Task CachedPage2StaysInTheVisualTreeAcrossSwitches()
+    public async Task CachedCollectionsStaysInTheVisualTreeAcrossSwitches()
     {
         await Session.Value.Dispatch(() =>
         {
-            var vm = new Page2ViewModel();
-            var page2 = new Page2(vm);
+            var vm = new CollectionsViewModel();
+            var page2 = new Collections(vm);
             var counting = new CountingPage { Content = page2 };
             var other = new TextBlock { Text = "other" };
 
@@ -142,9 +142,9 @@ public class Page2RevisitTests
     {
         await Session.Value.Dispatch(() =>
         {
-            var vm = new Page2ViewModel();
+            var vm = new CollectionsViewModel();
             var pages = new FakePageService();
-            pages.Add("page2", new Page2(vm), PageCacheMode.Enabled);
+            pages.Add("page2", new Collections(vm), PageCacheMode.Enabled);
             pages.Add("other", new TextBlock(), PageCacheMode.Disabled);
 
             var shell = new Shell();

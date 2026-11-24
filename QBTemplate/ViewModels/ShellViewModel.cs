@@ -64,16 +64,13 @@ public partial class ShellViewModel : ViewModelBase
 
     public ObservableCollection<NavMenuItem> MenuItems { get; } =
     [
-        NavMenuItem.CreateSeparator(),
-        NavMenuItem.Create("QBTemplate.Resources.Title_Page1", Resources.Title_Page1, MaterialIconKind.ViewDashboardOutline, typeof(Page1ViewModel)),
-        NavMenuItem.CreateSeparator(),
-        NavMenuItem.Create("QBTemplate.Resources.Title_Page2", Resources.Title_Page2, MaterialIconKind.PencilOutline, typeof(Page2ViewModel)),
-        NavMenuItem.Create("QBTemplate.Resources.Title_Page3", Resources.Title_Page3, MaterialIconKind.BookOutline, typeof(Page3ViewModel)),
-        NavMenuItem.CreateSeparator(),
-        NavMenuItem.Create("QBTemplate.Resources.Title_Page4", Resources.Title_Page4, MaterialIconKind.Monitor, typeof(Page4ViewModel)),
-        NavMenuItem.CreateSeparator(),
-        NavMenuItem.Create("QBTemplate.Resources.Title_Page5", Resources.Title_Page5, MaterialIconKind.InformationOutline, typeof(Page5ViewModel)),
-        NavMenuItem.CreateSeparator()
+        NavMenuItem.Create("QBTemplate.Resources.Title_TextInput", Resources.Title_TextInput, MaterialIconKind.FormTextbox, typeof(TextInputViewModel)),
+        NavMenuItem.Create("QBTemplate.Resources.Title_Selection", Resources.Title_Selection, MaterialIconKind.CheckboxMarkedOutline, typeof(SelectionViewModel)),
+        NavMenuItem.Create("QBTemplate.Resources.Title_Buttons", Resources.Title_Buttons, MaterialIconKind.GestureTapButton, typeof(ButtonsViewModel)),
+        NavMenuItem.Create("QBTemplate.Resources.Title_Collections", Resources.Title_Collections, MaterialIconKind.Table, typeof(CollectionsViewModel)),
+        NavMenuItem.Create("QBTemplate.Resources.Title_Layout", Resources.Title_Layout, MaterialIconKind.ViewGridOutline, typeof(LayoutViewModel)),
+        NavMenuItem.Create("QBTemplate.Resources.Title_Dialogs", Resources.Title_Dialogs, MaterialIconKind.MessageOutline, typeof(DialogsViewModel)),
+        NavMenuItem.Create("QBTemplate.Resources.Title_Progress", Resources.Title_Progress, MaterialIconKind.ProgressClock, typeof(ProgressViewModel))
     ];
 
     public ObservableCollection<NavMenuItem> OptionMenuItems { get; } =
