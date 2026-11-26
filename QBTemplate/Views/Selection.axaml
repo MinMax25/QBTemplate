@@ -6,6 +6,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:mi="using:Material.Icons.Avalonia"
     xmlns:loc="using:libQBAvalonia.Localization"
+    xmlns:qb="using:libQBAvalonia.Controls"
     mc:Ignorable="d"
     d:DesignHeight="450"
     d:DesignWidth="1000">
@@ -28,10 +29,19 @@
                             <Label Width="110" VerticalContentAlignment="Center" Content="ComboBox" />
                             <ComboBox
                                 HorizontalAlignment="Left"
-                                Width="160"
-                                SelectedIndex="{Binding SelectedOption}">
-                                <ComboBoxItem Content="{loc:Loc Key=QBTemplate.Resources.Sample_Tab1}" />
-                                <ComboBoxItem Content="{loc:Loc Key=QBTemplate.Resources.Sample_Tab2}" />
+                                Width="180"
+                                ItemsSource="{Binding Options}"
+                                SelectedValue="{Binding SelectedOption, Mode=TwoWay}"
+                                SelectedValueBinding="{Binding Key}"
+                                PlaceholderText="{loc:Loc Key=QBTemplate.Resources.Sample_SelectOption}"
+                                qb:ComboBoxHelper.IsClearEnabled="True"
+                                qb:ComboBoxHelper.ClearTarget="SelectedValue"
+                                qb:ComboBoxHelper.ClearButtonText="{loc:Loc Key=QBTemplate.Resources.Sample_ClearSelection}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Label}" />
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
                             </ComboBox>
                         </DockPanel>
                         <DockPanel Margin="4">
@@ -74,6 +84,13 @@
                                 TickFrequency="1"
                                 IsSnapToTickEnabled="True"
                                 Value="{Binding Volume}" />
+                        </DockPanel>
+                        <DockPanel Margin="4">
+                            <Label Width="110" VerticalContentAlignment="Center" Content="{loc:Loc Key=QBTemplate.Resources.Sample_Color}" />
+                            <qb:FlyoutColorPicker
+                                HorizontalAlignment="Left"
+                                AutomationProperties.Name="{loc:Loc Key=QBTemplate.Resources.Sample_Color}"
+                                Color="{Binding SelectedColor, Mode=TwoWay}" />
                         </DockPanel>
                     </StackPanel>
                 </HeaderedContentControl>

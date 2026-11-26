@@ -23,7 +23,8 @@
                 <HeaderedContentControl Classes="GroupBox" Header="{loc:Loc Key=QBTemplate.Resources.Sample_Group_TextInput}">
                     <StackPanel Margin="4" Spacing="8">
                         <TextBlock Text="{loc:Loc Key=QBTemplate.Resources.Sample_Name}" />
-                        <TextBox MaxLength="64"
+                        <TextBox Classes="qb-clear-text"
+                                 MaxLength="64"
                                  PlaceholderText="{loc:Loc Key=QBTemplate.Resources.Sample_NameWatermark}"
                                  Text="{Binding Name, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource TrimConverter}}" />
                         <TextBlock Text="{loc:Loc Key=QBTemplate.Resources.Sample_Notes}" />

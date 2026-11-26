@@ -1,7 +1,7 @@
 # QBTemplate
 
-更新者：Codex
-最終更新日時：2026-11-24 11:40
+更新者：Antigravity
+最終更新日時：2026-11-26 16:43
 
 [![.NET](https://img.shields.io/badge/.NET-10.0-blueviolet)](https://dotnet.microsoft.com/)
 [![Avalonia UI](https://img.shields.io/badge/Avalonia%20UI-12.1.6-purple)](https://avaloniaui.net/)
@@ -47,10 +47,10 @@ Privateリポジトリのcloneには、それぞれへのアクセス権とGitHu
 
 | ページ | 確認できる操作 |
 |---|---|
-| Text Input | 必須入力の検証、複数行テキスト、範囲付きの数値入力 |
-| Selection | ComboBox、CheckBox、RadioButton、SliderのBinding |
+| Text Input | 必須入力の検証（クリアボタン付きTextBox）、複数行テキスト、範囲付きの数値入力 |
+| Selection | ComboBox（クリアボタン付き）、FlyoutColorPicker、CheckBox、RadioButton、SliderのBinding |
 | Buttons | ToggleButtonと、実行条件付きのRelayCommand |
-| Collections | ListBox、DataGridの選択・編集・ソート・フィルター・グループ化 |
+| Collections | ListBox、DataGridの選択・編集・ソート・フィルター（クリアボタン付き）・グループ化・件数ステータスバー |
 | Layout | GridSplitter、Expander、TabControl、ScrollViewer |
 | Dialogs | メッセージ、カスタム、3ボタン、ファイル・フォルダーのダイアログ |
 | Progress | インライン、Overlay、Modalの進捗とキャンセル |

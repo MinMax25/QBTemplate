@@ -48,6 +48,12 @@ public partial class CollectionsViewModel : ViewModelBase
     [ObservableProperty]
     private GroupExpandRequest groupExpandRequest;
 
+    [ObservableProperty]
+    private bool isEditing;
+
+    [ObservableProperty]
+    private bool isSorted;
+
     #endregion
 
     #region Properties
@@ -72,7 +78,6 @@ public partial class CollectionsViewModel : ViewModelBase
 
         ItemsView = new DataGridCollectionView(Items);
         ItemsView.GroupDescriptions.Add(new DataGridPathGroupDescription(nameof(SampleItem.Category)));
-        ItemsView.Filter = FilterItem;
     }
 
     #endregion
@@ -83,7 +88,18 @@ public partial class CollectionsViewModel : ViewModelBase
 
     partial void OnFilterTextChanged(string value)
     {
-        ItemsView.Refresh();
+        if (string.IsNullOrEmpty(value))
+        {
+            ItemsView.Filter = null;
+        }
+        else if (ItemsView.Filter == null)
+        {
+            ItemsView.Filter = FilterItem;
+        }
+        else
+        {
+            ItemsView.Refresh();
+        }
     }
 
     #endregion

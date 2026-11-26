@@ -1,6 +1,11 @@
 using Avalonia.Collections;
 using Avalonia.Controls;
 using Avalonia.LogicalTree;
+using Avalonia.Media;
+using Avalonia.VisualTree;
+using Avalonia.Xaml.Interactivity;
+using libQBAvalonia.Behaviors;
+using libQBAvalonia.Controls;
 using libQBAvalonia.Localization;
 using libQBAvalonia.Settings;
 using QBTemplate.Models;
@@ -28,13 +33,21 @@ public class SamplePageTests
 
             try
             {
-                var name = inputView.GetLogicalDescendants().OfType<TextBox>().First();
+                var textBoxes = inputView.GetLogicalDescendants().OfType<TextBox>().ToList();
+                var name = textBoxes[0];
+                var notes = textBoxes[1];
+                Assert.Contains("qb-clear-text", name.Classes);
+                Assert.DoesNotContain("qb-clear-text", notes.Classes);
+
                 Assert.True(input.HasErrors);
                 name.Text = "Example";
                 Assert.Equal("Example", input.Name);
                 Assert.False(input.HasErrors);
-                name.Text = "";
+                name.Clear();
+                Assert.Equal(string.Empty, input.Name);
                 Assert.True(input.HasErrors);
+                name.Text = "Recovered";
+                Assert.False(input.HasErrors);
 
                 Assert.False(buttons.CountCommand.CanExecute(null));
                 Assert.False(buttons.ClearCommand.CanExecute(null));
@@ -97,12 +110,29 @@ public class SamplePageTests
                 var combo = selectionView.GetLogicalDescendants().OfType<ComboBox>().Single();
                 var check = selectionView.GetLogicalDescendants().OfType<CheckBox>().Single();
                 var slider = selectionView.GetLogicalDescendants().OfType<Slider>().Single();
+                var colorPicker = selectionView.GetLogicalDescendants().OfType<FlyoutColorPicker>().Single();
                 combo.SelectedIndex = 1;
                 check.IsChecked = true;
                 slider.Value = 42;
-                Assert.Equal(1, selection.SelectedOption);
+                colorPicker.Color = Colors.Tomato;
+                Assert.Equal("tab2", selection.SelectedOption);
                 Assert.True(selection.IsOptionEnabled);
                 Assert.Equal(42, selection.Volume);
+                Assert.Equal(Colors.Tomato, selection.SelectedColor);
+
+                selection.SelectedColor = Colors.LimeGreen;
+                Assert.Equal(Colors.LimeGreen, colorPicker.Color);
+
+                Assert.True(ComboBoxHelper.GetIsClearEnabled(combo));
+                var clearComboButton = combo.GetVisualDescendants().OfType<Button>().First(b => b.IsVisible);
+                Assert.True(clearComboButton.Focus());
+                clearComboButton.RaiseEvent(new Avalonia.Input.KeyEventArgs
+                {
+                    RoutedEvent = Avalonia.Input.InputElement.KeyDownEvent,
+                    Key = Avalonia.Input.Key.Enter
+                });
+                Assert.Equal(-1, combo.SelectedIndex);
+                Assert.Null(selection.SelectedOption);
 
                 window.Content = collectionsView;
                 window.UpdateLayout();
@@ -124,6 +154,118 @@ public class SamplePageTests
             }
             finally
             {
+                window.Close();
+            }
+        }, CancellationToken.None);
+    }
+
+    [Fact]
+    public async Task CollectionsStatusBarAndFilterReflectAllRowStates()
+    {
+        await HeadlessTestSession.Instance.Value.Dispatch(() =>
+        {
+            var culture = QBTemplate.Resources.Culture?.Name ?? "en-US";
+            LocalizationManager.Instance.RegisterResourceManager("QBTemplate.Resources", QBTemplate.Resources.ResourceManager);
+            SettingService.ApplyLanguage("en-US");
+            using var collections = new CollectionsViewModel();
+            var view = new Collections(collections);
+            var window = new Window { Content = view, Width = 1000, Height = 600 };
+            window.Show();
+            window.UpdateLayout();
+
+            try
+            {
+                var filterBox = view.GetLogicalDescendants().OfType<TextBox>().Single();
+                var grid = view.GetLogicalDescendants().OfType<DataGrid>().Single();
+                var statusBar = view.GetLogicalDescendants().OfType<DataGridStatusBar>().Single();
+                var extendBehavior = Interaction.GetBehaviors(grid).OfType<DataGridExtendBehavior>().Single();
+                var statusTexts = statusBar.GetVisualDescendants().OfType<TextBlock>().ToList();
+
+                Assert.Contains("qb-clear-text", filterBox.Classes);
+                Assert.Null(collections.ItemsView.Filter);
+                Assert.False(extendBehavior.IsFiltered);
+                Assert.Equal(12, extendBehavior.TotalCount);
+                Assert.Equal(12, extendBehavior.VisibleCount);
+                Assert.Equal(0, extendBehavior.SelectedCount);
+                Assert.Equal("Rows: 12", statusTexts[0].Text);
+                Assert.Equal("Selected: 0", statusTexts[1].Text);
+
+                // フィルター適用
+                filterBox.Text = "Item 1";
+                window.UpdateLayout();
+                Assert.NotNull(collections.ItemsView.Filter);
+                Assert.True(extendBehavior.IsFiltered);
+                Assert.Equal(12, extendBehavior.TotalCount);
+                Assert.Equal(4, extendBehavior.VisibleCount);
+                Assert.Equal("Rows: 4 / 12", statusTexts[0].Text);
+
+                // フィルター結果0件
+                filterBox.Text = "NoSuchItem";
+                window.UpdateLayout();
+                Assert.True(extendBehavior.IsFiltered);
+                Assert.Equal(12, extendBehavior.TotalCount);
+                Assert.Equal(0, extendBehavior.VisibleCount);
+                Assert.Equal("Rows: 0 / 12", statusTexts[0].Text);
+
+                // クリア操作でフィルター解除
+                filterBox.Clear();
+                window.UpdateLayout();
+                Assert.Equal(string.Empty, collections.FilterText);
+                Assert.Null(collections.ItemsView.Filter);
+                Assert.False(extendBehavior.IsFiltered);
+                Assert.Equal(12, extendBehavior.TotalCount);
+                Assert.Equal(12, extendBehavior.VisibleCount);
+                Assert.Equal("Rows: 12", statusTexts[0].Text);
+
+                // 選択・選択解除
+                grid.SelectedItem = collections.Items[0];
+                window.UpdateLayout();
+                Assert.Equal(1, extendBehavior.SelectedCount);
+                Assert.Equal("Selected: 1", statusTexts[1].Text);
+
+                grid.SelectedItem = null;
+                window.UpdateLayout();
+                Assert.Equal(0, extendBehavior.SelectedCount);
+                Assert.Equal("Selected: 0", statusTexts[1].Text);
+
+                // 追加・削除
+                collections.AddCommand.Execute(null);
+                window.UpdateLayout();
+                Assert.Equal(13, extendBehavior.TotalCount);
+                Assert.Equal(13, extendBehavior.VisibleCount);
+
+                grid.SelectedItem = collections.Items[^1];
+                window.UpdateLayout();
+                collections.DeleteCommand.Execute(null);
+                window.UpdateLayout();
+                Assert.Equal(12, extendBehavior.TotalCount);
+                Assert.Equal(12, extendBehavior.VisibleCount);
+                Assert.Equal(1, extendBehavior.SelectedCount);
+
+                grid.SelectedItem = null;
+                window.UpdateLayout();
+                Assert.Equal(0, extendBehavior.SelectedCount);
+
+                // グループ一括折り畳み・展開で件数が変わらないこと
+                collections.ShrinkAllCommand.Execute(null);
+                window.UpdateLayout();
+                Assert.Equal(12, extendBehavior.TotalCount);
+                Assert.Equal(12, extendBehavior.VisibleCount);
+
+                collections.ExpandAllCommand.Execute(null);
+                window.UpdateLayout();
+                Assert.Equal(12, extendBehavior.TotalCount);
+                Assert.Equal(12, extendBehavior.VisibleCount);
+
+                // ソート操作後も件数が変わらないこと
+                collections.ItemsView.SortDescriptions.Add(DataGridSortDescription.FromPath(nameof(CollectionsViewModel.SampleItem.Name)));
+                window.UpdateLayout();
+                Assert.Equal(12, extendBehavior.TotalCount);
+                Assert.Equal(12, extendBehavior.VisibleCount);
+            }
+            finally
+            {
+                SettingService.ApplyLanguage(culture);
                 window.Close();
             }
         }, CancellationToken.None);

@@ -1,7 +1,7 @@
 # QBTemplate 概要
 
-更新者：Codex
-最終更新日時：2026-11-24 11:19
+更新者：Antigravity
+最終更新日時：2026-11-26 16:43
 
 ## QBTemplateとは
 
@@ -60,8 +60,8 @@ Dialogs は libQBAvalonia の IDialogService、GenericDialogOptions、ThreeButto
 
 ## デスクトップでの確認項目
 
-- サイドバーから全ページを開き、Text Input・Selection・Buttons の入力や操作結果が他ページから戻っても残ることを確認します。Dialogs は再表示時に結果欄が初期化されます。
-- Collections では行の編集・列ヘッダーのソート・フィルター・グループの開閉、Layout ではスプリッターのドラッグとスクロールを確認します。
+- サイドバーから全ページを開き、Text Input・Selection・Buttons の入力や操作結果（ClearableTextBox、ComboBoxHelper、FlyoutColorPicker を含む）が他ページから戻っても残ることを確認します。Dialogs は再表示時に結果欄が初期化されます。
+- Collections では行の編集・列ヘッダーのソート・フィルター（クリア操作を含む）・グループの開閉、および DataGridStatusBar の件数表示を確認します。Layout ではスプリッターのドラッグとスクロールを確認します。
 - Dialogs ではネイティブのファイル・フォルダー選択と各メッセージを試します。未保存の変更は3つのボタン、Enter、Esc、ウィンドウの×で結果を確認します。
 - Progress ではインライン・Overlay・Modal の完了とキャンセルを確認します。
 - Settings で起動ページを変更してアプリを終了・再起動し、選択先に遷移することを確認します。日本語と英語の切り替え後にタイトル・操作結果の表示を確認します。

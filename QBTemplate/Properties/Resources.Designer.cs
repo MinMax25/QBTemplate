@@ -835,5 +835,15 @@ namespace QBTemplate {
 
         public static string Sample_CollectionsHint => ResourceManager.GetString("Sample_CollectionsHint", resourceCulture);
 
+        public static string Sample_ClearSelection => ResourceManager.GetString("Sample_ClearSelection", resourceCulture);
+
+        public static string Sample_SelectOption => ResourceManager.GetString("Sample_SelectOption", resourceCulture);
+
+        public static string Sample_Color => ResourceManager.GetString("Sample_Color", resourceCulture);
+
+        public static string Sample_Rows => ResourceManager.GetString("Sample_Rows", resourceCulture);
+
+        public static string Sample_Selected => ResourceManager.GetString("Sample_Selected", resourceCulture);
+
     }
 }

@@ -8,6 +8,8 @@
     xmlns:mi="using:Material.Icons.Avalonia"
     xmlns:loc="using:libQBAvalonia.Localization"
     xmlns:bh="using:Avalonia.Xaml.Interactivity"
+    xmlns:b="using:libQBAvalonia.Behaviors"
+    xmlns:qb="using:libQBAvalonia.Controls"
     xmlns:bhlocal="using:QBTemplate.Behaviors"
     mc:Ignorable="d"
     d:DesignHeight="450"
@@ -81,17 +83,29 @@
                         </StackPanel>
 
                         <TextBox
+                            Classes="qb-clear-text"
                             PlaceholderText="{loc:Loc Key=QBTemplate.Resources.Sample_FilterWatermark}"
                             Text="{Binding FilterText, UpdateSourceTrigger=PropertyChanged}" />
                     </DockPanel>
 
+                    <qb:DataGridStatusBar
+                        DockPanel.Dock="Bottom"
+                        Grid="{Binding #SampleDataGrid}"
+                        RowsLabel="{loc:Loc Key=QBTemplate.Resources.Sample_Rows}"
+                        SelectedLabel="{loc:Loc Key=QBTemplate.Resources.Sample_Selected}" />
+
                     <DataGrid
+                        x:Name="SampleDataGrid"
                         CanUserSortColumns="True"
                         Classes="Standard"
                         ItemsSource="{Binding ItemsView}"
                         SelectedItem="{Binding SelectedItem}">
 
                         <bh:Interaction.Behaviors>
+                            <b:DataGridExtendBehavior
+                                IsEditing="{Binding IsEditing}"
+                                IsSorted="{Binding IsSorted}"
+                                DeleteCommand="{Binding DeleteCommand}" />
                             <bhlocal:DataGridGroupExpandBehavior
                                 Request="{Binding GroupExpandRequest}" />
                         </bh:Interaction.Behaviors>
