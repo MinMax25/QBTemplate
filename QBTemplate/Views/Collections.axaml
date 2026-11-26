@@ -38,7 +38,6 @@
 
                 <ListBox
                     Classes="Standard"
-                    Margin="4"
                     ItemsSource="{Binding Items}"
                     SelectedItem="{Binding SelectedListItem, Mode=TwoWay}">
                     <ListBox.ItemTemplate>
