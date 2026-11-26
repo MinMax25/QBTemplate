@@ -98,11 +98,13 @@
                         x:Name="SampleDataGrid"
                         CanUserSortColumns="True"
                         Classes="Standard"
-                        ItemsSource="{Binding ItemsView}"
-                        SelectedItem="{Binding SelectedItem}">
+                        SelectionMode="Extended"
+                        ItemsSource="{Binding ItemsView}">
 
                         <bh:Interaction.Behaviors>
                             <b:DataGridExtendBehavior
+                                SelectedRows="{Binding SelectedItems}"
+                                SelectedRow="{Binding SelectedItem}"
                                 IsEditing="{Binding IsEditing}"
                                 IsSorted="{Binding IsSorted}"
                                 DeleteCommand="{Binding DeleteCommand}" />

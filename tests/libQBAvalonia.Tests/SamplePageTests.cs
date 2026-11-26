@@ -1,5 +1,9 @@
+using Avalonia;
 using Avalonia.Collections;
 using Avalonia.Controls;
+using Avalonia.Headless;
+using Avalonia.Input;
+using Avalonia.Logging;
 using Avalonia.LogicalTree;
 using Avalonia.Media;
 using Avalonia.VisualTree;
@@ -186,9 +190,9 @@ public class SamplePageTests
                 Assert.False(extendBehavior.IsFiltered);
                 Assert.Equal(12, extendBehavior.TotalCount);
                 Assert.Equal(12, extendBehavior.VisibleCount);
-                Assert.Equal(0, extendBehavior.SelectedCount);
+                Assert.Equal(1, extendBehavior.SelectedCount);
                 Assert.Equal("Rows: 12", statusTexts[0].Text);
-                Assert.Equal("Selected: 0", statusTexts[1].Text);
+                Assert.Equal("Selected: 1", statusTexts[1].Text);
 
                 // フィルター適用
                 filterBox.Text = "Item 1";
@@ -269,6 +273,160 @@ public class SamplePageTests
                 window.Close();
             }
         }, CancellationToken.None);
+    }
+
+    [Fact]
+    public async Task CollectionsMultiSelectionDeleteAndFilterFollowUserInput()
+    {
+        await HeadlessTestSession.Instance.Value.Dispatch(() =>
+        {
+            var culture = QBTemplate.Resources.Culture?.Name ?? "en-US";
+            LocalizationManager.Instance.RegisterResourceManager("QBTemplate.Resources", QBTemplate.Resources.ResourceManager);
+            SettingService.ApplyLanguage("en-US");
+            using var collections = new CollectionsViewModel();
+            var view = new Collections(collections);
+            var window = new Window { Content = view, Width = 1000, Height = 700 };
+            var bindingLogs = new List<string>();
+            var originalSink = Logger.Sink;
+            Logger.Sink = new BindingLogCaptureSink(originalSink, bindingLogs);
+            window.Show();
+            window.Activate();
+
+            try
+            {
+                window.UpdateLayout();
+
+                var filterBox = view.GetLogicalDescendants().OfType<TextBox>().Single();
+                var grid = view.GetLogicalDescendants().OfType<DataGrid>().Single();
+                var statusBar = view.GetLogicalDescendants().OfType<DataGridStatusBar>().Single();
+                var extendBehavior = Interaction.GetBehaviors(grid).OfType<DataGridExtendBehavior>().Single();
+                var statusTexts = statusBar.GetVisualDescendants().OfType<TextBlock>().ToList();
+
+                Assert.Equal(DataGridSelectionMode.Extended, grid.SelectionMode);
+
+                grid.SelectedItems.Clear();
+                window.UpdateLayout();
+
+                var pointer = new Pointer(Pointer.GetNextFreeId(), PointerType.Mouse, isPrimary: true);
+                ulong timestamp = 1;
+
+                void ClickRow(CollectionsViewModel.SampleItem item, KeyModifiers modifiers = KeyModifiers.None)
+                {
+                    var row = Assert.Single(grid.GetVisualDescendants().OfType<DataGridRow>(), r => ReferenceEquals(r.DataContext, item));
+                    var idCell = row.GetVisualDescendants().OfType<DataGridCell>().First(c => c.Bounds.Width >= 50);
+                    var target = (InputElement?)idCell.GetVisualDescendants().OfType<TextBlock>().FirstOrDefault() ?? idCell;
+                    var point = target.TranslatePoint(new Point(target.Bounds.Width / 2, target.Bounds.Height / 2), window)!.Value;
+
+                    var pressedProps = new PointerPointProperties(RawInputModifiers.LeftMouseButton, PointerUpdateKind.LeftButtonPressed);
+                    target.RaiseEvent(new PointerPressedEventArgs(target, pointer, window, point, timestamp++, pressedProps, modifiers));
+                    var releasedProps = new PointerPointProperties(RawInputModifiers.None, PointerUpdateKind.LeftButtonReleased);
+                    target.RaiseEvent(new PointerReleasedEventArgs(target, pointer, window, point, timestamp++, releasedProps, modifiers, MouseButton.Left));
+                    window.UpdateLayout();
+                }
+
+                void AssertSelection(params CollectionsViewModel.SampleItem[] expected)
+                {
+                    var actualGrid = grid.SelectedItems.Cast<CollectionsViewModel.SampleItem>().OrderBy(x => x.Id).ToArray();
+                    var actualVm = collections.SelectedItems.OrderBy(x => x.Id).ToArray();
+                    var expectedSorted = expected.OrderBy(x => x.Id).ToArray();
+
+                    Assert.Equal(expectedSorted, actualGrid);
+                    Assert.Equal(expectedSorted, actualVm);
+                    Assert.Same(expected.Length == 1 ? expected[0] : null, collections.SelectedItem);
+                    Assert.Equal(expected.Length, extendBehavior.SelectedCount);
+                    Assert.Equal($"Selected: {expected.Length}", statusTexts[1].Text);
+                    Assert.Equal(expected.Length > 0, collections.DeleteCommand.CanExecute(null));
+                }
+
+                var items = collections.Items.ToArray();
+
+                // 1. 単一クリックで1件選択
+                ClickRow(items[0]);
+                AssertSelection(items[0]);
+
+                // 2. Ctrl+クリックで別行（別グループ含む）を追加選択
+                ClickRow(items[4], KeyModifiers.Control);
+                AssertSelection(items[0], items[4]);
+
+                // 3. Ctrl+クリックで1件解除して残り1件へ戻る
+                ClickRow(items[0], KeyModifiers.Control);
+                AssertSelection(items[4]);
+
+                // 4. Shift+クリックで範囲選択（Item 5..Item 7 の3件）
+                ClickRow(items[6], KeyModifiers.Shift);
+                AssertSelection(items[4], items[5], items[6]);
+
+                // 5. 複数選択時の削除で選択した全行が削除されること
+                collections.DeleteCommand.Execute(null);
+                window.UpdateLayout();
+                Assert.Equal(9, collections.Items.Count);
+                Assert.DoesNotContain(items[4], collections.Items);
+                Assert.DoesNotContain(items[5], collections.Items);
+                Assert.DoesNotContain(items[6], collections.Items);
+                Assert.Equal(9, extendBehavior.TotalCount);
+                Assert.Equal(9, extendBehavior.VisibleCount);
+                Assert.Equal("Rows: 9", statusTexts[0].Text);
+                AssertSelection(grid.SelectedItems.Cast<CollectionsViewModel.SampleItem>().ToArray());
+
+                // 6. フィルター適用・解除時の選択状態と件数表示の追従
+                ClickRow(items[0]);
+                ClickRow(items[1], KeyModifiers.Control);
+                AssertSelection(items[0], items[1]);
+
+                filterBox.Text = "Item 1";
+                window.UpdateLayout();
+                Assert.True(extendBehavior.IsFiltered);
+                Assert.Equal(9, extendBehavior.TotalCount);
+                Assert.Equal(4, extendBehavior.VisibleCount);
+                Assert.Equal("Rows: 4 / 9", statusTexts[0].Text);
+                AssertSelection(grid.SelectedItems.Cast<CollectionsViewModel.SampleItem>().ToArray());
+
+                filterBox.Clear();
+                window.UpdateLayout();
+                Assert.False(extendBehavior.IsFiltered);
+                Assert.Equal(9, extendBehavior.TotalCount);
+                Assert.Equal(9, extendBehavior.VisibleCount);
+                Assert.Equal("Rows: 9", statusTexts[0].Text);
+                AssertSelection(grid.SelectedItems.Cast<CollectionsViewModel.SampleItem>().ToArray());
+
+                Assert.Empty(bindingLogs);
+            }
+            finally
+            {
+                Logger.Sink = originalSink;
+                SettingService.ApplyLanguage(culture);
+                window.Close();
+            }
+        }, CancellationToken.None);
+    }
+
+    private sealed class BindingLogCaptureSink(ILogSink? inner, List<string> bindingLogs) : ILogSink
+    {
+        public bool IsEnabled(LogEventLevel level, string area)
+        {
+            return (area == LogArea.Binding && level >= LogEventLevel.Warning)
+                || (inner?.IsEnabled(level, area) ?? false);
+        }
+
+        public void Log(LogEventLevel level, string area, object? source, string messageTemplate)
+        {
+            if (area == LogArea.Binding && level >= LogEventLevel.Warning)
+            {
+                bindingLogs.Add(messageTemplate);
+            }
+
+            inner?.Log(level, area, source, messageTemplate);
+        }
+
+        public void Log(LogEventLevel level, string area, object? source, string messageTemplate, params object?[] propertyValues)
+        {
+            if (area == LogArea.Binding && level >= LogEventLevel.Warning)
+            {
+                bindingLogs.Add(string.Format(messageTemplate, propertyValues));
+            }
+
+            inner?.Log(level, area, source, messageTemplate, propertyValues);
+        }
     }
 
     [Fact]

@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.Collections.Specialized;
 using Avalonia.Collections;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -60,6 +61,8 @@ public partial class CollectionsViewModel : ViewModelBase
 
     public ObservableCollection<SampleItem> Items { get; } = new();
 
+    public ObservableCollection<SampleItem> SelectedItems { get; } = new();
+
     public DataGridCollectionView ItemsView { get; }
 
     #endregion
@@ -68,6 +71,8 @@ public partial class CollectionsViewModel : ViewModelBase
 
     public CollectionsViewModel()
     {
+        SelectedItems.CollectionChanged += OnSelectedItemsChanged;
+
         foreach (var category in Categories)
         {
             for (var i = 1; i <= 4; i++)
@@ -104,29 +109,44 @@ public partial class CollectionsViewModel : ViewModelBase
 
     #endregion
 
+    #region EventHandler
+
+    private void OnSelectedItemsChanged(object sender, NotifyCollectionChangedEventArgs e)
+    {
+        DeleteCommand.NotifyCanExecuteChanged();
+    }
+
+    #endregion
+
     #region Command
 
     [RelayCommand]
     private void Add()
     {
-        var category = SelectedItem?.Category ?? Categories[0];
+        var category = SelectedItem?.Category ?? SelectedItems.FirstOrDefault()?.Category ?? Categories[0];
         AddItem(category, $"Item {_nextId}");
     }
 
     [RelayCommand(CanExecute = nameof(CanDelete))]
     private void Delete()
     {
-        if (SelectedItem == null)
+        var targets = SelectedItems.Count > 0
+            ? SelectedItems.ToArray()
+            : (SelectedItem != null ? new[] { SelectedItem } : Array.Empty<SampleItem>());
+        if (targets.Length == 0)
         {
             return;
         }
 
-        Items.Remove(SelectedItem);
+        foreach (var item in targets)
+        {
+            Items.Remove(item);
+        }
     }
 
     private bool CanDelete()
     {
-        return SelectedItem != null;
+        return SelectedItems.Count > 0 || SelectedItem != null;
     }
 
     [RelayCommand]
