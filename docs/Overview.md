@@ -1,7 +1,7 @@
 # QBTemplate 概要
 
 更新者：Antigravity
-最終更新日時：2026-11-26 16:43
+最終更新日時：2026-11-26 17:19
 
 ## QBTemplateとは
 
@@ -14,11 +14,11 @@ QBTemplateは、QBシリーズの新しいC# / Avaloniaアプリケーション�
 | 項目 | 現行構成 |
 |---|---|
 | Target Framework | `net10.0` |
-| UI | Avalonia 12.1.6（Desktop / Fluentテーマ） |
+| UI | Avalonia 12.2.0（Desktop / Fluentテーマ） |
 | MVVM | CommunityToolkit.Mvvm 8.4.2 |
 | DI・ホスト | Microsoft.Extensions.Hosting 11.0.0 |
 | 共通ライブラリ | `libQBAvalonia`（ProjectReference） |
-| その他 | Avalonia.Controls.DataGrid 12.1.2、Xaml.Behaviors.Avalonia 12.1.5、Material.Icons.Avalonia 3.0.2 |
+| その他 | Avalonia.Controls.DataGrid 12.1.2、Xaml.Behaviors.Avalonia 12.2.0、Material.Icons.Avalonia 3.0.2 |
 
 上記は`QBTemplate.csproj`に記載された値であり、各移植先プロジェクトの技術選定を強制するものではありません。ビルドとリポジトリ配置は[READMEの「開発環境の準備」](../README.md#開発環境の準備)を参照してください。
 
