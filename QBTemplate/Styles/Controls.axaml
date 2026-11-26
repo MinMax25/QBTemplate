@@ -36,6 +36,14 @@
         <Setter Property="VerticalContentAlignment" Value="Center" />
     </Style>
 
+    <!-- ListBox -->
+    <Style Selector="ListBox.Standard">
+        <Setter Property="Margin" Value="4" />
+        <Setter Property="Background" Value="{DynamicResource QBPanelBackground}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderBrush" Value="{DynamicResource QBSubtleBorder}" />
+    </Style>
+
     <!-- DataGrid -->
     <Style Selector="DataGrid.Standard">
         <Setter Property="Margin" Value="4" />

@@ -1,3 +1,4 @@
+
 <UserControl
     x:Class="QBTemplate.Views.Collections"
     xmlns="https://github.com/avaloniaui"
@@ -11,6 +12,7 @@
     mc:Ignorable="d"
     d:DesignHeight="450"
     d:DesignWidth="1000">
+
     <Grid RowDefinitions="48,*">
         <StackPanel
             Grid.Row="0"
@@ -18,78 +20,114 @@
             VerticalAlignment="Center"
             Orientation="Horizontal">
             <mi:MaterialIcon Classes="PageIcon" Kind="Table" />
-            <TextBlock Classes="PageTitle" Text="{loc:Loc Key=QBTemplate.Resources.Title_Collections}" />
+            <TextBlock Classes="PageTitle"
+                       Text="{loc:Loc Key=QBTemplate.Resources.Title_Collections}" />
         </StackPanel>
-        <HeaderedContentControl
+
+        <Grid
             Grid.Row="1"
-            Classes="GroupBox"
             Margin="{StaticResource MediumLeftRightMargin}"
-            Header="{loc:Loc Key=QBTemplate.Resources.Sample_Group_List}">
-            <DockPanel>
-                <TextBlock DockPanel.Dock="Top" Margin="4" TextWrapping="Wrap"
-                           Text="{loc:Loc Key=QBTemplate.Resources.Sample_CollectionsHint}" />
-                <DockPanel DockPanel.Dock="Top" Margin="4">
-                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                        <Button
-                            Classes="Action"
-                            Margin="8,0,0,0"
-                            Width="100"
-                            Content="{loc:Loc Key=QBTemplate.Resources.Sample_Add}"
-                            Command="{Binding AddCommand}" />
-                        <Button
-                            Classes="Action"
-                            Margin="8,0,0,0"
-                            Width="100"
-                            Content="{loc:Loc Key=QBTemplate.Resources.Sample_Delete}"
-                            Command="{Binding DeleteCommand}" />
-                    </StackPanel>
-                    <TextBox
-                        PlaceholderText="{loc:Loc Key=QBTemplate.Resources.Sample_FilterWatermark}"
-                        Text="{Binding FilterText, UpdateSourceTrigger=PropertyChanged}" />
-                </DockPanel>
-                <ListBox DockPanel.Dock="Left" Width="135" Margin="4" ItemsSource="{Binding Items}"
-                         SelectedItem="{Binding SelectedListItem, Mode=TwoWay}">
+            ColumnDefinitions="2*,3*"
+            ColumnSpacing="8">
+
+            <!-- ListBox Sample -->
+            <HeaderedContentControl
+                Grid.Column="0"
+                Classes="GroupBox"
+                Header="ListBox Sample">
+
+                <ListBox
+                    Classes="Standard"
+                    Margin="4"
+                    ItemsSource="{Binding Items}"
+                    SelectedItem="{Binding SelectedListItem, Mode=TwoWay}">
                     <ListBox.ItemTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding Name}" />
                         </DataTemplate>
                     </ListBox.ItemTemplate>
                 </ListBox>
-                <DataGrid
-                    CanUserSortColumns="True"
-                    Classes="Standard"
-                    ItemsSource="{Binding ItemsView}"
-                    SelectedItem="{Binding SelectedItem}">
-                    <bh:Interaction.Behaviors>
-                        <bhlocal:DataGridGroupExpandBehavior Request="{Binding GroupExpandRequest}" />
-                    </bh:Interaction.Behaviors>
-                    <DataGrid.ContextMenu>
-                        <ContextMenu IsEnabled="{Binding IsCommandEnabled}">
-                            <MenuItem
-                                Header="{loc:Loc Key=QBTemplate.Resources.Sample_ExpandAll}"
-                                Command="{Binding ExpandAllCommand}" />
-                            <MenuItem
-                                Header="{loc:Loc Key=QBTemplate.Resources.Sample_ShrinkAll}"
-                                Command="{Binding ShrinkAllCommand}" />
-                        </ContextMenu>
-                    </DataGrid.ContextMenu>
-                    <DataGrid.Columns>
-                        <DataGridTextColumn
-                            Header="{loc:Loc Key=QBTemplate.Resources.Sample_Id}"
-                            Binding="{Binding Id}"
-                            Width="60"
-                            IsReadOnly="True" />
-                        <DataGridTextColumn
-                            Header="{loc:Loc Key=QBTemplate.Resources.Sample_Name}"
-                            Binding="{Binding Name}"
-                            Width="*" />
-                        <DataGridCheckBoxColumn
-                            Header="{loc:Loc Key=QBTemplate.Resources.Sample_IsActive}"
-                            Binding="{Binding IsActive}"
-                            Width="80" />
-                    </DataGrid.Columns>
-                </DataGrid>
-            </DockPanel>
-        </HeaderedContentControl>
+
+            </HeaderedContentControl>
+
+            <!-- DataGrid Sample -->
+            <HeaderedContentControl
+                Grid.Column="1"
+                Classes="GroupBox"
+                Header="DataGrid Sample">
+
+                <DockPanel>
+                    <TextBlock
+                        DockPanel.Dock="Top"
+                        Margin="4"
+                        TextWrapping="Wrap"
+                        Text="{loc:Loc Key=QBTemplate.Resources.Sample_CollectionsHint}" />
+
+                    <DockPanel DockPanel.Dock="Top" Margin="4">
+                        <StackPanel
+                            DockPanel.Dock="Right"
+                            Orientation="Horizontal">
+                            <Button
+                                Classes="Action"
+                                Margin="8,0,0,0"
+                                Width="100"
+                                Content="{loc:Loc Key=QBTemplate.Resources.Sample_Add}"
+                                Command="{Binding AddCommand}" />
+                            <Button
+                                Classes="Action"
+                                Margin="8,0,0,0"
+                                Width="100"
+                                Content="{loc:Loc Key=QBTemplate.Resources.Sample_Delete}"
+                                Command="{Binding DeleteCommand}" />
+                        </StackPanel>
+
+                        <TextBox
+                            PlaceholderText="{loc:Loc Key=QBTemplate.Resources.Sample_FilterWatermark}"
+                            Text="{Binding FilterText, UpdateSourceTrigger=PropertyChanged}" />
+                    </DockPanel>
+
+                    <DataGrid
+                        CanUserSortColumns="True"
+                        Classes="Standard"
+                        ItemsSource="{Binding ItemsView}"
+                        SelectedItem="{Binding SelectedItem}">
+
+                        <bh:Interaction.Behaviors>
+                            <bhlocal:DataGridGroupExpandBehavior
+                                Request="{Binding GroupExpandRequest}" />
+                        </bh:Interaction.Behaviors>
+
+                        <DataGrid.ContextMenu>
+                            <ContextMenu IsEnabled="{Binding IsCommandEnabled}">
+                                <MenuItem
+                                    Header="{loc:Loc Key=QBTemplate.Resources.Sample_ExpandAll}"
+                                    Command="{Binding ExpandAllCommand}" />
+                                <MenuItem
+                                    Header="{loc:Loc Key=QBTemplate.Resources.Sample_ShrinkAll}"
+                                    Command="{Binding ShrinkAllCommand}" />
+                            </ContextMenu>
+                        </DataGrid.ContextMenu>
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn
+                                Header="{loc:Loc Key=QBTemplate.Resources.Sample_Id}"
+                                Binding="{Binding Id}"
+                                Width="60"
+                                IsReadOnly="True" />
+                            <DataGridTextColumn
+                                Header="{loc:Loc Key=QBTemplate.Resources.Sample_Name}"
+                                Binding="{Binding Name}"
+                                Width="*" />
+                            <DataGridCheckBoxColumn
+                                Header="{loc:Loc Key=QBTemplate.Resources.Sample_IsActive}"
+                                Binding="{Binding IsActive}"
+                                Width="80" />
+                        </DataGrid.Columns>
+
+                    </DataGrid>
+                </DockPanel>
+
+            </HeaderedContentControl>
+        </Grid>
     </Grid>
 </UserControl>
