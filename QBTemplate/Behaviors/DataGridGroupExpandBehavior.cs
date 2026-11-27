@@ -1,7 +1,7 @@
 using Avalonia;
+using Avalonia.Collections;
 using Avalonia.Controls;
 using Avalonia.Xaml.Interactivity;
-using libQBAvalonia.Behaviors;
 
 namespace QBTemplate.Behaviors;
 
@@ -49,7 +49,23 @@ public class DataGridGroupExpandBehavior : Behavior<DataGrid>
             return;
         }
 
-        DataGridExtendBehavior.SetAllRowGroupsExpanded(AssociatedObject, isExpanded);
+        var groups = AssociatedObject.CollectionView?.Groups;
+        if (groups == null)
+        {
+            return;
+        }
+
+        foreach (var group in groups.OfType<DataGridCollectionViewGroup>())
+        {
+            if (isExpanded)
+            {
+                AssociatedObject.ExpandRowGroup(group, true);
+            }
+            else
+            {
+                AssociatedObject.CollapseRowGroup(group, true);
+            }
+        }
     }
 
     #endregion

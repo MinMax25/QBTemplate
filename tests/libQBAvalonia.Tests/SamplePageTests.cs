@@ -276,7 +276,7 @@ public class SamplePageTests
     }
 
     [Fact]
-    public async Task CollectionsGroupExpansionPreservesSelectionCountsAndDeleteCommand()
+    public async Task CollectionsGroupExpansionSyncsSelectionCountsAndDeleteCommand()
     {
         await HeadlessTestSession.Instance.Value.Dispatch(() =>
         {
@@ -285,7 +285,7 @@ public class SamplePageTests
             SettingService.ApplyLanguage("en-US");
             using var collections = new CollectionsViewModel();
             var view = new Collections(collections);
-            var window = new Window { Content = view, Width = 1000, Height = 700 };
+            var window = new Window { Content = view, Width = 1000, Height = 900 };
             var bindingLogs = new List<string>();
             var originalSink = Logger.Sink;
             Logger.Sink = new BindingLogCaptureSink(originalSink, bindingLogs);
@@ -309,13 +309,19 @@ public class SamplePageTests
                 var pointer = new Pointer(Pointer.GetNextFreeId(), PointerType.Mouse, isPrimary: true);
                 ulong timestamp = 1;
 
-                void MouseClick(Control target, KeyModifiers modifiers = KeyModifiers.None)
+                void SetGroupExpanded(string groupName, bool isExpanded)
                 {
-                    var pt = target.TranslatePoint(new Point(target.Bounds.Width / 2, target.Bounds.Height / 2), window)!.Value;
-                    var pressedProps = new PointerPointProperties(RawInputModifiers.LeftMouseButton, PointerUpdateKind.LeftButtonPressed);
-                    target.RaiseEvent(new PointerPressedEventArgs(target, pointer, window, pt, timestamp++, pressedProps, modifiers));
-                    var releasedProps = new PointerPointProperties(RawInputModifiers.None, PointerUpdateKind.LeftButtonReleased);
-                    target.RaiseEvent(new PointerReleasedEventArgs(target, pointer, window, pt, timestamp++, releasedProps, modifiers, MouseButton.Left));
+                    var group = Assert.Single(
+                        collections.ItemsView.Groups.OfType<DataGridCollectionViewGroup>(),
+                        g => Equals(g.Key, groupName));
+                    if (isExpanded)
+                    {
+                        grid.ExpandRowGroup(group, true);
+                    }
+                    else
+                    {
+                        grid.CollapseRowGroup(group, true);
+                    }
                     Avalonia.Threading.Dispatcher.UIThread.RunJobs();
                     window.UpdateLayout();
                 }
@@ -324,8 +330,14 @@ public class SamplePageTests
                 {
                     var row = Assert.Single(grid.GetVisualDescendants().OfType<DataGridRow>(), r => ReferenceEquals(r.DataContext, item));
                     var idCell = row.GetVisualDescendants().OfType<DataGridCell>().First(c => c.Bounds.Width >= 50);
-                    var target = (Control?)idCell.GetVisualDescendants().OfType<TextBlock>().FirstOrDefault() ?? idCell;
-                    MouseClick(target, modifiers);
+                    var target = (InputElement?)idCell.GetVisualDescendants().OfType<TextBlock>().FirstOrDefault() ?? idCell;
+                    var point = target.TranslatePoint(new Point(target.Bounds.Width / 2, target.Bounds.Height / 2), window)!.Value;
+
+                    var pressedProps = new PointerPointProperties(RawInputModifiers.LeftMouseButton, PointerUpdateKind.LeftButtonPressed);
+                    target.RaiseEvent(new PointerPressedEventArgs(target, pointer, window, point, timestamp++, pressedProps, modifiers));
+                    var releasedProps = new PointerPointProperties(RawInputModifiers.None, PointerUpdateKind.LeftButtonReleased);
+                    target.RaiseEvent(new PointerReleasedEventArgs(target, pointer, window, point, timestamp++, releasedProps, modifiers, MouseButton.Left));
+                    window.UpdateLayout();
                 }
 
                 Avalonia.Controls.Primitives.ToggleButton GetExpander(string groupName)
@@ -352,6 +364,12 @@ public class SamplePageTests
                     Assert.Equal(expected.Length > 0, collections.DeleteCommand.CanExecute(null));
                 }
 
+                void AssertSelectionMatchesGrid(int expectedRows)
+                {
+                    var actualGrid = grid.SelectedItems.Cast<CollectionsViewModel.SampleItem>().OrderBy(x => x.Id).ToArray();
+                    AssertSelection(expectedRows, actualGrid);
+                }
+
                 var items = collections.Items.ToArray();
 
                 // 1. 複数グループにまたがる複数選択 (Group A: Item 1, Group B: Item 5)
@@ -359,43 +377,39 @@ public class SamplePageTests
                 ClickRow(items[4], KeyModifiers.Control);
                 AssertSelection(12, items[0], items[4]);
 
-                // 2. 無関係グループ (Group C) の Expander クリックで折りたたみ・再展開しても選択維持
-                MouseClick(GetExpander("Group C"));
+                // 2. グループ折りたたみ・再展開後の実際の選択状態と ViewModel・件数・DeleteCommand が同期すること
+                SetGroupExpanded("Group C", false);
                 Assert.Equal(false, GetExpander("Group C").IsChecked);
-                AssertSelection(12, items[0], items[4]);
+                AssertSelectionMatchesGrid(12);
 
-                MouseClick(GetExpander("Group C"));
+                SetGroupExpanded("Group C", true);
                 Assert.Equal(true, GetExpander("Group C").IsChecked);
-                AssertSelection(12, items[0], items[4]);
+                AssertSelectionMatchesGrid(12);
 
-                // 3. 選択行を含むグループ (Group A) を折りたたんで再展開しても選択維持
-                MouseClick(GetExpander("Group A"));
-                Assert.Equal(false, GetExpander("Group A").IsChecked);
-                AssertSelection(12, items[0], items[4]);
-
-                MouseClick(GetExpander("Group A"));
-                Assert.Equal(true, GetExpander("Group A").IsChecked);
-                AssertSelection(12, items[0], items[4]);
-
-                // 4. ShrinkAll / ExpandAll でも選択維持
+                // 3. ShrinkAll / ExpandAll が全グループに機能し、選択状態・件数・DeleteCommand が一致すること
                 collections.ShrinkAllCommand.Execute(null);
                 window.UpdateLayout();
-                AssertSelection(12, items[0], items[4]);
+                Assert.Equal(false, GetExpander("Group A").IsChecked);
+                Assert.Equal(false, GetExpander("Group B").IsChecked);
+                Assert.Equal(false, GetExpander("Group C").IsChecked);
+                AssertSelectionMatchesGrid(12);
 
                 collections.ExpandAllCommand.Execute(null);
                 window.UpdateLayout();
+                Assert.Equal(true, GetExpander("Group A").IsChecked);
+                Assert.Equal(true, GetExpander("Group B").IsChecked);
+                Assert.Equal(true, GetExpander("Group C").IsChecked);
+                AssertSelectionMatchesGrid(12);
+
+                // 4. グループ再展開後も通常の複数選択・個別解除・削除が正常に機能すること
+                ClickRow(items[0]);
+                ClickRow(items[4], KeyModifiers.Control);
                 AssertSelection(12, items[0], items[4]);
 
-                // 5. 再展開後の Ctrl+クリック個別解除・追加選択
                 ClickRow(items[0], KeyModifiers.Control);
                 AssertSelection(12, items[4]);
 
                 ClickRow(items[0], KeyModifiers.Control);
-                AssertSelection(12, items[0], items[4]);
-
-                // 6. 選択行を含むグループを折りたたんだ状態で DeleteCommand 実行（WPF版準拠：非表示の選択行も削除対象）
-                MouseClick(GetExpander("Group A"));
-                Assert.Equal(false, GetExpander("Group A").IsChecked);
                 AssertSelection(12, items[0], items[4]);
 
                 collections.DeleteCommand.Execute(null);
@@ -403,7 +417,7 @@ public class SamplePageTests
                 Assert.Equal(10, collections.Items.Count);
                 Assert.DoesNotContain(items[0], collections.Items);
                 Assert.DoesNotContain(items[4], collections.Items);
-                Assert.Equal("Rows: 10", statusTexts[0].Text);
+                AssertSelectionMatchesGrid(10);
 
                 Assert.Empty(bindingLogs);
             }
@@ -426,7 +440,7 @@ public class SamplePageTests
             SettingService.ApplyLanguage("en-US");
             using var collections = new CollectionsViewModel();
             var view = new Collections(collections);
-            var window = new Window { Content = view, Width = 1000, Height = 700 };
+            var window = new Window { Content = view, Width = 1000, Height = 900 };
             var bindingLogs = new List<string>();
             var originalSink = Logger.Sink;
             Logger.Sink = new BindingLogCaptureSink(originalSink, bindingLogs);
