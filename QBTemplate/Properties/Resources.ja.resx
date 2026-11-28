@@ -419,4 +419,6 @@
   <data name="Sample_Color" xml:space="preserve"><value>色</value></data>
   <data name="Sample_Rows" xml:space="preserve"><value>行数</value></data>
   <data name="Sample_Selected" xml:space="preserve"><value>選択</value></data>
+  <data name="Error_OpenDocumentFailed" xml:space="preserve"><value>マニュアルを開けませんでした。既定のブラウザーまたはビューアーが設定されているか確認してください。</value></data>
+  <data name="Startup_Error_SingleInstanceFailed" xml:space="preserve"><value>現在のユーザーに対する単一起動排他を確立できなかったため、起動を中止しました。</value></data>
 </root>

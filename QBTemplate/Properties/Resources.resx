@@ -419,4 +419,6 @@ Reason:
   <data name="Sample_Color" xml:space="preserve"><value>Color</value></data>
   <data name="Sample_Rows" xml:space="preserve"><value>Rows</value></data>
   <data name="Sample_Selected" xml:space="preserve"><value>Selected</value></data>
+  <data name="Error_OpenDocumentFailed" xml:space="preserve"><value>Could not open the documentation. Please check that a default browser or viewer is configured.</value></data>
+  <data name="Startup_Error_SingleInstanceFailed" xml:space="preserve"><value>Could not establish the single-instance lock for the current user. Application startup has been aborted.</value></data>
 </root>

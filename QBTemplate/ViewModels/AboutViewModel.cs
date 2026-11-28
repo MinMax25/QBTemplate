@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using System.IO;
 using System.Reflection;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -30,26 +29,41 @@ public partial class AboutViewModel : ViewModelBase
 
     public AboutViewModel()
     {
-        ApplicationName = typeof(App).Assembly.GetName().Name;
+        var assembly = typeof(App).Assembly;
+        ApplicationName = assembly.GetName().Name;
+        Version = $"Version {ResolveVersion(assembly)}";
 
-        string fullName = typeof(App).Assembly.Location;
-        FileVersionInfo info = FileVersionInfo.GetVersionInfo(fullName);
-
-        Version = $"Version {info.FileVersion}";
-
-        string assemblyLocation = Assembly.GetExecutingAssembly().Location;
-        string directory = Path.GetDirectoryName(assemblyLocation);
-
-        if (directory != null)
+        string path = Path.Combine(AppContext.BaseDirectory, "Resources", "license.txt");
+        if (File.Exists(path))
         {
-            string path = Path.Combine(directory, "Resources", "license.txt");
-
-            if (File.Exists(path))
-            {
-                License = File.ReadAllText(path);
-            }
+            License = File.ReadAllText(path);
         }
     }
+
+    #endregion
+
+    #region Methods
+
+    #region General
+
+    internal static string ResolveVersion(Assembly assembly)
+    {
+        var fileVersion = assembly.GetCustomAttribute<AssemblyFileVersionAttribute>()?.Version;
+        if (!string.IsNullOrWhiteSpace(fileVersion))
+        {
+            return fileVersion;
+        }
+
+        var informationalVersion = assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion;
+        if (!string.IsNullOrWhiteSpace(informationalVersion))
+        {
+            return informationalVersion;
+        }
+
+        return assembly.GetName().Version?.ToString() ?? "0.0.0.0";
+    }
+
+    #endregion
 
     #endregion
 }

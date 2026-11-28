@@ -845,5 +845,9 @@ namespace QBTemplate {
 
         public static string Sample_Selected => ResourceManager.GetString("Sample_Selected", resourceCulture);
 
+        public static string Error_OpenDocumentFailed => ResourceManager.GetString("Error_OpenDocumentFailed", resourceCulture);
+
+        public static string Startup_Error_SingleInstanceFailed => ResourceManager.GetString("Startup_Error_SingleInstanceFailed", resourceCulture);
+
     }
 }

@@ -87,6 +87,10 @@ public partial class SettingService : ObservableObject, ISettingService
             unavailableLanguage = language;
             language = DefaultLanguage;
         }
+        else
+        {
+            language = NormalizeLanguageCode(language);
+        }
 
         BaseTheme = settings.BaseTheme;
         ThemeColor = settings.ThemeColor;
@@ -131,6 +135,31 @@ public partial class SettingService : ObservableObject, ISettingService
     {
         return libQBAvalonia.Localization.LocalizationManager.Instance.AvailableLanguages
             .Any(l => string.Equals(l.Code, languageCode, StringComparison.OrdinalIgnoreCase));
+    }
+
+    public static string NormalizeLanguageCode(string languageCode)
+    {
+        if (string.IsNullOrWhiteSpace(languageCode))
+        {
+            return DefaultLanguage;
+        }
+
+        var trimmed = languageCode.Trim();
+        var available = libQBAvalonia.Localization.LocalizationManager.Instance.AvailableLanguages
+            .FirstOrDefault(l => string.Equals(l.Code, trimmed, StringComparison.OrdinalIgnoreCase));
+        if (available != null)
+        {
+            return available.Code;
+        }
+
+        try
+        {
+            return CultureInfo.GetCultureInfo(trimmed, predefinedOnly: true).Name;
+        }
+        catch (CultureNotFoundException)
+        {
+            return trimmed;
+        }
     }
 
     public static void ApplyLanguage(string cultureCode)

@@ -131,32 +131,101 @@ public partial class ShellViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    private void ShowDocument()
+    private async Task ShowDocumentAsync()
     {
-        string baseDir = AppDomain.CurrentDomain.BaseDirectory;
-        string language = string.IsNullOrEmpty(_settingService.Language) ? "en-US" : _settingService.Language;
+        await OpenDocumentAsync(AppContext.BaseDirectory, LaunchFileAsync);
+    }
 
-        string path = language switch
+    internal async Task OpenDocumentAsync(string baseDirectory, Func<string, Task<bool>> launcher)
+    {
+        var path = ResolveDocumentPath(baseDirectory, _settingService.Language);
+        if (path == null)
         {
-            "ja-JP" => Path.Combine(baseDir, "Resources", "Document", "Manual", "ja", "index.html"),
-            "en-US" => Path.Combine(baseDir, "Resources", "Document", "Manual", "en", "index.html"),
-            _ => Path.Combine(baseDir, "Languages", language, "Manual", "index.html")
-        };
-
-        if (File.Exists(path) == false)
-        {
-            path = Path.Combine(baseDir, "Resources", "Document", "Manual", "en", "index.html");
-        }
-
-        if (File.Exists(path) == false)
-        {
+            Trace.TraceWarning($"Manual document not found under '{baseDirectory}'.");
+            await NotifyOpenDocumentFailedAsync();
             return;
         }
 
-        Process.Start(new ProcessStartInfo(path)
+        try
+        {
+            var launched = await launcher(path);
+            if (!launched)
+            {
+                Trace.TraceWarning($"Launcher returned false for document '{path}'.");
+                await NotifyOpenDocumentFailedAsync();
+            }
+        }
+        catch (Exception ex)
+        {
+            Trace.TraceError($"Failed to open document '{path}': {ex}");
+            await NotifyOpenDocumentFailedAsync();
+        }
+    }
+
+    internal static string ResolveDocumentPath(string baseDirectory, string languageCode)
+    {
+        var language = SettingService.NormalizeLanguageCode(
+            string.IsNullOrWhiteSpace(languageCode) ? SettingService.DefaultLanguage : languageCode);
+
+        string path = language switch
+        {
+            var code when string.Equals(code, "ja-JP", StringComparison.OrdinalIgnoreCase)
+                => Path.Combine(baseDirectory, "Resources", "Document", "Manual", "ja", "index.html"),
+            var code when string.Equals(code, "en-US", StringComparison.OrdinalIgnoreCase)
+                => Path.Combine(baseDirectory, "Resources", "Document", "Manual", "en", "index.html"),
+            _ => ResolveExternalManualPath(baseDirectory, language)
+        };
+
+        if (string.IsNullOrEmpty(path) || !File.Exists(path))
+        {
+            path = Path.Combine(baseDirectory, "Resources", "Document", "Manual", "en", "index.html");
+        }
+
+        return File.Exists(path) ? path : null;
+    }
+
+    private static string ResolveExternalManualPath(string baseDirectory, string language)
+    {
+        var exact = Path.Combine(baseDirectory, "Languages", language, "Manual", "index.html");
+        if (File.Exists(exact))
+        {
+            return exact;
+        }
+
+        var languagesRoot = Path.Combine(baseDirectory, "Languages");
+        if (!Directory.Exists(languagesRoot))
+        {
+            return exact;
+        }
+
+        var matchedDirectory = Directory.EnumerateDirectories(languagesRoot)
+            .FirstOrDefault(dir => string.Equals(Path.GetFileName(dir), language, StringComparison.OrdinalIgnoreCase));
+
+        return matchedDirectory != null
+            ? Path.Combine(matchedDirectory, "Manual", "index.html")
+            : exact;
+    }
+
+    private static async Task<bool> LaunchFileAsync(string path)
+    {
+        var fullPath = Path.GetFullPath(path);
+        if (Application.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime { MainWindow: Window mainWindow }
+            && TopLevel.GetTopLevel(mainWindow)?.Launcher is { } launcher)
+        {
+            return await launcher.LaunchUriAsync(new Uri(fullPath));
+        }
+
+        using var process = Process.Start(new ProcessStartInfo(fullPath)
         {
             UseShellExecute = true
         });
+        return process != null;
+    }
+
+    private async Task NotifyOpenDocumentFailedAsync()
+    {
+        var message = LocalizationManager.Instance.Require(() => QBTemplate.Resources.Error_OpenDocumentFailed);
+        await _dialog.ShowErrorAsync(message);
     }
 
     [RelayCommand]

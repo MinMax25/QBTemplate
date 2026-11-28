@@ -10,10 +10,13 @@
     <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
     <LangVersion>latest</LangVersion>
     <ApplicationIcon>Resources\QB.ico</ApplicationIcon>
-    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
     <AssemblyVersion>1.0.0.0</AssemblyVersion>
     <FileVersion>1.0.0.0</FileVersion>
   </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="libQBAvalonia.Tests" />
+  </ItemGroup>
 
   <ItemGroup>
     <!-- 言語パックのサンプルは配布物に含めない(Languages配下へ配置したものだけが実行時に読み込まれる) -->

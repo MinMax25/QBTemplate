@@ -54,7 +54,7 @@ public partial class App
     {
         Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
 
-        var appLocation = Path.GetDirectoryName(Assembly.GetEntryAssembly().Location);
+        var appLocation = AppContext.BaseDirectory;
 
         LocalizationManager.Instance.RegisterResourceManager("QBTemplate.Resources", QBTemplate.Resources.ResourceManager);
         LocalizationManager.Instance.Initialize(Path.Combine(appLocation, "Languages"));

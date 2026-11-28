@@ -3,7 +3,6 @@ using Avalonia.Collections;
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Input;
-using Avalonia.Logging;
 using Avalonia.LogicalTree;
 using Avalonia.Media;
 using Avalonia.VisualTree;
@@ -12,6 +11,7 @@ using libQBAvalonia.Behaviors;
 using libQBAvalonia.Controls;
 using libQBAvalonia.Localization;
 using libQBAvalonia.Settings;
+using libQBAvalonia.Tests.Support;
 using QBTemplate.Models;
 using QBTemplate.Services;
 using QBTemplate.ViewModels;
@@ -22,6 +22,9 @@ namespace libQBAvalonia.Tests;
 
 public class SamplePageTests
 {
+    // FIND-09 暫定対応: macOS CI 実測（G4）に基づいて最終判断する。Headless 入力モデルと macOS 実 GUI 動作を混同しない。
+    private static KeyModifiers MultiSelectModifier =>
+        OperatingSystem.IsMacOS() ? KeyModifiers.Meta : KeyModifiers.Control;
     [Fact]
     public async Task InputAndButtonBindingsUseValidationAndCommandState()
     {
@@ -286,9 +289,7 @@ public class SamplePageTests
             using var collections = new CollectionsViewModel();
             var view = new Collections(collections);
             var window = new Window { Content = view, Width = 1000, Height = 900 };
-            var bindingLogs = new List<string>();
-            var originalSink = Logger.Sink;
-            Logger.Sink = new BindingLogCaptureSink(originalSink, bindingLogs);
+            using var bindingCapture = BindingLogCaptureSink.BeginCapture();
             window.Show();
             window.Activate();
 
@@ -374,7 +375,7 @@ public class SamplePageTests
 
                 // 1. 複数グループにまたがる複数選択 (Group A: Item 1, Group B: Item 5)
                 ClickRow(items[0]);
-                ClickRow(items[4], KeyModifiers.Control);
+                ClickRow(items[4], MultiSelectModifier);
                 AssertSelection(12, items[0], items[4]);
 
                 // 2. グループ折りたたみ・再展開後の実際の選択状態と ViewModel・件数・DeleteCommand が同期すること
@@ -403,13 +404,13 @@ public class SamplePageTests
 
                 // 4. グループ再展開後も通常の複数選択・個別解除・削除が正常に機能すること
                 ClickRow(items[0]);
-                ClickRow(items[4], KeyModifiers.Control);
+                ClickRow(items[4], MultiSelectModifier);
                 AssertSelection(12, items[0], items[4]);
 
-                ClickRow(items[0], KeyModifiers.Control);
+                ClickRow(items[0], MultiSelectModifier);
                 AssertSelection(12, items[4]);
 
-                ClickRow(items[0], KeyModifiers.Control);
+                ClickRow(items[0], MultiSelectModifier);
                 AssertSelection(12, items[0], items[4]);
 
                 collections.DeleteCommand.Execute(null);
@@ -419,11 +420,10 @@ public class SamplePageTests
                 Assert.DoesNotContain(items[4], collections.Items);
                 AssertSelectionMatchesGrid(10);
 
-                Assert.Empty(bindingLogs);
+                Assert.Empty(bindingCapture.Errors);
             }
             finally
             {
-                Logger.Sink = originalSink;
                 SettingService.ApplyLanguage(culture);
                 window.Close();
             }
@@ -441,9 +441,7 @@ public class SamplePageTests
             using var collections = new CollectionsViewModel();
             var view = new Collections(collections);
             var window = new Window { Content = view, Width = 1000, Height = 900 };
-            var bindingLogs = new List<string>();
-            var originalSink = Logger.Sink;
-            Logger.Sink = new BindingLogCaptureSink(originalSink, bindingLogs);
+            using var bindingCapture = BindingLogCaptureSink.BeginCapture();
             window.Show();
             window.Activate();
 
@@ -500,11 +498,11 @@ public class SamplePageTests
                 AssertSelection(items[0]);
 
                 // 2. Ctrl+クリックで別行（別グループ含む）を追加選択
-                ClickRow(items[4], KeyModifiers.Control);
+                ClickRow(items[4], MultiSelectModifier);
                 AssertSelection(items[0], items[4]);
 
                 // 3. Ctrl+クリックで1件解除して残り1件へ戻る
-                ClickRow(items[0], KeyModifiers.Control);
+                ClickRow(items[0], MultiSelectModifier);
                 AssertSelection(items[4]);
 
                 // 4. Shift+クリックで範囲選択（Item 5..Item 7 の3件）
@@ -525,7 +523,7 @@ public class SamplePageTests
 
                 // 6. フィルター適用・解除時の選択状態と件数表示の追従
                 ClickRow(items[0]);
-                ClickRow(items[1], KeyModifiers.Control);
+                ClickRow(items[1], MultiSelectModifier);
                 AssertSelection(items[0], items[1]);
 
                 filterBox.Text = "Item 1";
@@ -544,44 +542,14 @@ public class SamplePageTests
                 Assert.Equal("Rows: 9", statusTexts[0].Text);
                 AssertSelection(grid.SelectedItems.Cast<CollectionsViewModel.SampleItem>().ToArray());
 
-                Assert.Empty(bindingLogs);
+                Assert.Empty(bindingCapture.Errors);
             }
             finally
             {
-                Logger.Sink = originalSink;
                 SettingService.ApplyLanguage(culture);
                 window.Close();
             }
         }, CancellationToken.None);
-    }
-
-    private sealed class BindingLogCaptureSink(ILogSink? inner, List<string> bindingLogs) : ILogSink
-    {
-        public bool IsEnabled(LogEventLevel level, string area)
-        {
-            return (area == LogArea.Binding && level >= LogEventLevel.Warning)
-                || (inner?.IsEnabled(level, area) ?? false);
-        }
-
-        public void Log(LogEventLevel level, string area, object? source, string messageTemplate)
-        {
-            if (area == LogArea.Binding && level >= LogEventLevel.Warning)
-            {
-                bindingLogs.Add(messageTemplate);
-            }
-
-            inner?.Log(level, area, source, messageTemplate);
-        }
-
-        public void Log(LogEventLevel level, string area, object? source, string messageTemplate, params object?[] propertyValues)
-        {
-            if (area == LogArea.Binding && level >= LogEventLevel.Warning)
-            {
-                bindingLogs.Add(string.Format(messageTemplate, propertyValues));
-            }
-
-            inner?.Log(level, area, source, messageTemplate, propertyValues);
-        }
     }
 
     [Fact]

@@ -1,7 +1,7 @@
 # QBTemplate アーキテクチャ
 
-更新者：Codex
-最終更新日時：2026-11-24 11:15
+更新者：Antigravity
+最終更新日時：2026-11-28 13:50
 
 QBTemplateの全体構成、責務分担、DI、共通ライブラリ `libQBAvalonia` との関係を説明します。概要とビルド方法は [README](../README.md) を参照してください。
 
@@ -26,7 +26,7 @@ QBTemplate/
 │   ├── Languages/         外部言語パックの配置先（実行時に読み込む）
 │   ├── LanguagePacks/     言語パックのサンプル（配布物には含めない）
 │   └── Resources/         アイコン、国旗、マニュアル、ライセンス
-├── tests/libQBAvalonia.Tests/   テスト
+├── tests/libQBAvalonia.Tests/   テスト（Core/・Demo/・Support/・Templates/）
 └── docs/                  本ドキュメント
 ```
 
@@ -62,7 +62,11 @@ DIコンテナはMicrosoft.Extensions.DependencyInjectionを使います。`App.
 
 起動方式は `Models/AppOptions.cs` の `AllowMultipleInstances` で切り替えます（既定は `false` の単一起動）。`true` にすると、以下の単一起動の制御（Mutex、パイプ、前面化補助）をすべて使わず、常に新しいプロセスを通常起動します。多重起動では複数のプロセスが同じ設定ファイルを読み書きし、各プロセスは終了時にメモリ上の設定全体を保存するため、後から終了したプロセスの内容が先のプロセスの変更を上書きします（排他制御はしません）。単一起動と多重起動のビルドが混在すると、単一起動のプロセスがあっても多重起動のビルドは起動します。
 
-以下は単一起動（既定）の動作です。単一起動の判定は、Avaloniaの初期化より前の `Program.Main` で行います（`Utilities/SingleInstanceGuard.cs`）。名前付きMutexを取得できた最初のプロセスだけが起動を続けます。既に起動中の場合は、名前付きパイプで起動済みプロセスへ「ウィンドウを表示・アクティブ化する」要求を送り、UIを作らずに終了します。要求を受けたプロセスは、最小化されていれば元の状態（通常・最大化）へ復元し、`Window.Activate()` を呼びます。Windowsでは、要求の送信前に二重起動側が `AllowSetForegroundWindow` で先行プロセスへ前面化の権限を委譲します（`Utilities/Platform/WindowsForegroundActivation.cs`。先行プロセスのPIDは接続したパイプから取得します）。Windows以外のOSではこの補助は何もしません（`Utilities/ForegroundActivation.cs`）。権限委譲は前面化を保証するものではなく、失敗してもAvaloniaによる復元と `Window.Activate()` は行われます。OSの制約により、前面化できずタスクバーの点滅にとどまる場合があります。パイプは現在のユーザーだけが接続でき、Mutexは最初のプロセスが終了すると解放されます。
+以下は単一起動（既定）の動作です。単一起動の判定は、Avaloniaの初期化より前の `Program.Main` で行います（`Utilities/SingleInstanceGuard.cs`）。「ユーザー単位の排他」と「GUIセッション単位の前面化IPC」の契約を分離して設計しています。
+
+- **ユーザー単位の排他**：.NET 10 の `NamedWaitHandleOptions`（`CurrentUserOnly = true`, `CurrentSessionOnly = false`）と短い固定長ハッシュを用いた名前付きMutexを取得できた最初のプロセスだけが起動を続けます。既存インスタンスが保持している場合（`AlreadyRunning`）は前面化要求へ進みます。一方、`UnauthorizedAccessException` 等でユーザー単位排他自体を確立できない場合（`Failed`）はセッション単位へ縮小フォールバックせず、診断ログ（`Trace.TraceError`）へ記録しエラー通知のうえ非ゼロ終了コードで安全に起動を中止します。
+- **GUIセッション単位の前面化IPC**：既に起動中の場合は、ユーザー名とGUIセッション識別子から生成した短い固定長ハッシュ名（macOSのUnixドメインソケット104バイト上限を回避する21文字）の名前付きパイプで先行プロセスへ前面化要求を送り、UIを作らずに終了します。Windowsでは `Process.SessionId`（WTSセッションID）、Linuxでは `XDG_SESSION_ID` → `WAYLAND_DISPLAY` → `DISPLAY` の優先順（未設定時はユーザー単位フォールバック）、macOSでは `macos-default`（通常の単一Aquaセッション前提。Fast User Switching等の同一ユーザー複数GUIセッション分離は未対応）を識別単位とし、POSIXの `getsid()` に依存しません。異常に長い `TMPDIR` や非ASCIIマルチバイトパスでUDS上限を超過する場合や、別GUIセッション等で接続できない場合は、クラッシュさせず診断ログを記録して要求を諦め終了します。
+- **前面化補助**：要求を受けたプロセスは、最小化されていれば元の状態（通常・最大化）へ復元し、`Window.Activate()` を呼びます。Windowsでは、要求の送信前に二重起動側が `AllowSetForegroundWindow` で先行プロセスへ前面化の権限を委譲します（`Utilities/Platform/WindowsForegroundActivation.cs`）。Windows以外のOSではこの補助は何もしません（`Utilities/ForegroundActivation.cs`）。権限委譲は前面化を保証するものではなく、OS・表示サーバ（Wayland等）の制約により前面化できず通知にとどまる場合があります。パイプは現在のユーザーだけが接続でき、Mutexは最初のプロセスが終了すると解放されます。
 
 `App.OnStartup`（`App.axaml.cs`）の処理順は次のとおりです。
 

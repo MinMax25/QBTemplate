@@ -1,7 +1,7 @@
 # QBTemplate 概要
 
 更新者：Antigravity
-最終更新日時：2026-11-26 17:19
+最終更新日時：2026-11-28 13:23
 
 ## QBTemplateとは
 
@@ -67,9 +67,23 @@ Dialogs は libQBAvalonia の IDialogService、GenericDialogOptions、ThreeButto
 - Settings で起動ページを変更してアプリを終了・再起動し、選択先に遷移することを確認します。日本語と英語の切り替え後にタイトル・操作結果の表示を確認します。
 - ヘルプの About でアプリ名・バージョンと英語のライセンス用プレースホルダーを確認します。
 
+## テスト 4 層モデルと 3 OS 対応方針
+
+`QBTemplate` は Windows x64・Linux x64・macOS ARM64 のデスクトップ 3 OS に対応可能な開発基盤として構成しています（単一 `net10.0` Desktop 構成）。検証は次の 4 層で責務を分離します。
+
+| 層 | 対象 | 保証範囲と限界 |
+|---|---|---|
+| 第 1 層（単体・統合テスト） | 設定永続化、DI 属性登録、単一起動契約、言語パック検証、ローカライズ解決、I/O 境界 | ロジックと境界契約を自動検証 |
+| 第 2 層（Headless UI テスト） | 実コントロール操作、Binding エラー 0 件監視、ページ寿命、ダイアログ連携 | UI ツリーと Binding を自動検証（実描画・OS ウィンドウ管理は対象外） |
+| 第 3 層（実機 GUI スモーク） | 起動・終了、OS 標準ダイアログ、外部起動、再起動永続化、二重起動前面化、DPI・フォント・IME | 対象 OS 実機で [RealMachineTestTemplate](RealMachineTestTemplate.md) に従って記録 |
+| 第 4 層（外部連携テスト） | 外部アプリ・実ハードウェア機器・外部サービス | 製品要件に応じて個別定義 |
+
+CI や Headless テストの合格は、第 3 層の実機 GUI 動作や未検証 OS／CPU／表示サーバ（X11／Wayland 等）の動作保証を意味しません。
+
 ## 関連文書
 
 - [Architecture](Architecture.md)：構成、DI、起動と終了
 - [Navigation](Navigation.md)：ページ遷移とVisual Treeキャッシュ
 - [Localization](Localization.md)：内蔵・外部言語と動的切り替え
 - [Settings](Settings.md)：TOML設定と異常処理
+- [RealMachineTestTemplate](RealMachineTestTemplate.md)：実機 GUI スモークおよび外部連携テスト記録テンプレート

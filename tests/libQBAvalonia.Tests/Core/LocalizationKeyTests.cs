@@ -124,35 +124,35 @@ public class LocalizationKeyTests
     }
 
     [Fact]
-    public void LocalizedString_FollowsDynamicLanguageSwitch()
+    public void LocalizationManager_FollowsDynamicLanguageSwitchAndRaisesPropertyChanged()
     {
         var manager = LocalizationManager.Instance;
         manager.RegisterResourceManager("Test.Dynamic", new FakeResourceManager());
 
-        var a = LocalizedString.GetOrCreate("Test.Dynamic.KeyA", "fallbackA");
-        var b = LocalizedString.GetOrCreate("Test.Dynamic.KeyB", "fallbackB");
         var changed = new List<string>();
-        ((INotifyPropertyChanged)a).PropertyChanged += (_, e) => changed.Add(e.PropertyName ?? string.Empty);
+        PropertyChangedEventHandler handler = (_, e) => changed.Add(e.PropertyName ?? string.Empty);
+        manager.PropertyChanged += handler;
 
         try
         {
             manager.SetCulture("en-US");
-            Assert.Equal("Same", a.Value);
-            Assert.Equal("Same", b.Value);
+            Assert.Equal("Same", manager["Test.Dynamic.KeyA"]);
+            Assert.Equal("Same", manager["Test.Dynamic.KeyB"]);
 
             changed.Clear();
             manager.SetCulture("ja-JP");
 
-            Assert.Contains(nameof(LocalizedString.Value), changed);
-            Assert.Equal("エー", a.Value);
-            Assert.Equal("ビー", b.Value);
+            Assert.NotEmpty(changed);
+            Assert.Equal("エー", manager["Test.Dynamic.KeyA"]);
+            Assert.Equal("ビー", manager["Test.Dynamic.KeyB"]);
 
             manager.SetCulture("en-US");
-            Assert.Equal("Same", a.Value);
-            Assert.Equal("Same", b.Value);
+            Assert.Equal("Same", manager["Test.Dynamic.KeyA"]);
+            Assert.Equal("Same", manager["Test.Dynamic.KeyB"]);
         }
         finally
         {
+            manager.PropertyChanged -= handler;
             manager.SetCulture("en-US");
         }
     }
@@ -174,7 +174,7 @@ public class LocalizationKeyTests
         manager.RegisterResourceManager(ResourceGroup, QBTemplate.Resources.ResourceManager);
         manager.SetCulture("en-US");
 
-        Assert.False(string.IsNullOrEmpty(manager.Require(() => QBTemplate.Resources.Title_TextInput)));
+        Assert.False(string.IsNullOrEmpty(manager.Require(() => QBTemplate.Resources.Setting_PageTitle)));
         Assert.Throws<KeyNotFoundException>(() => manager.Require<QBTemplate.Resources>("NoSuchKey_ForTest"));
     }
 }

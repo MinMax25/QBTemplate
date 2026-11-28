@@ -149,9 +149,30 @@ public sealed class SettingServiceTests : IDisposable
         service.Load();
         service.ThemeColor = "Blue";
 
-        using (new FileStream(SettingPath, FileMode.Open, FileAccess.Read, FileShare.Read))
+        if (OperatingSystem.IsWindows())
         {
-            Assert.Throws<SettingSaveException>(() => service.Save());
+            // Windowsでは、開いているファイルは置き換えられないため保存が失敗する
+            using (new FileStream(SettingPath, FileMode.Open, FileAccess.Read, FileShare.Read))
+            {
+                Assert.Throws<SettingSaveException>(() => service.Save());
+            }
+        }
+        else
+        {
+            // Unix系では開いているファイルも置き換えられるため、保存先フォルダの書込み権限を外して失敗させる
+            // 注意: root (uid=0) 実行環境では chmod による書込み拒否がバイパスされる制約がある
+            var originalMode = File.GetUnixFileMode(_directory);
+            try
+            {
+                File.SetUnixFileMode(
+                    _directory,
+                    originalMode & ~(UnixFileMode.UserWrite | UnixFileMode.GroupWrite | UnixFileMode.OtherWrite));
+                Assert.Throws<SettingSaveException>(() => service.Save());
+            }
+            finally
+            {
+                File.SetUnixFileMode(_directory, originalMode);
+            }
         }
 
         Assert.Equal("ThemeColor = \"Red\"\n", File.ReadAllText(SettingPath));
@@ -238,5 +259,22 @@ public sealed class SettingServiceTests : IDisposable
     public void IsValidLanguageCode_ChecksTheCodeItself(string? code, bool expected)
     {
         Assert.Equal(expected, SettingService.IsValidLanguageCode(code!));
+    }
+
+    [Theory]
+    [InlineData("ja-jp", "ja-JP")]
+    [InlineData("JA-JP", "ja-JP")]
+    [InlineData("en-us", "en-US")]
+    [InlineData("EN-US", "en-US")]
+    public void Load_NormalizesLanguageCodeCasing(string storedCode, string expectedCanonical)
+    {
+        File.WriteAllText(SettingPath, $"Language = \"{storedCode}\"\n");
+        var service = CreateService();
+
+        var report = service.Load();
+
+        Assert.False(report.IsLanguageInvalid);
+        Assert.False(report.IsLanguageUnavailable);
+        Assert.Equal(expectedCanonical, service.Language);
     }
 }

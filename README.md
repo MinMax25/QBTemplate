@@ -1,7 +1,7 @@
 # QBTemplate
 
 更新者：Antigravity
-最終更新日時：2026-11-26 17:19
+最終更新日時：2026-11-28 13:23
 
 [![.NET](https://img.shields.io/badge/.NET-10.0-blueviolet)](https://dotnet.microsoft.com/)
 [![Avalonia UI](https://img.shields.io/badge/Avalonia%20UI-12.2.0-purple)](https://avaloniaui.net/)
@@ -60,13 +60,38 @@ Privateリポジトリのcloneには、それぞれへのアクセス権とGitHu
 
 | 文書 | 内容 |
 |---|---|
-| [docs/Overview.md](docs/Overview.md) | プロジェクト全体の機能、動作環境、共通ライブラリとの責務分担 |
-| [docs/Architecture.md](docs/Architecture.md) | 全体構成、責務分担、DI、起動と終了の流れ、共通ライブラリとの関係 |
+| [docs/Overview.md](docs/Overview.md) | プロジェクト全体の機能、動作環境、テスト 4 層モデル、共通ライブラリとの責務分担 |
+| [docs/Architecture.md](docs/Architecture.md) | 全体構成、責務分担、DI、起動と終了の流れ、単一起動設計、共通ライブラリとの関係 |
 | [docs/Navigation.md](docs/Navigation.md) | ページ遷移、DI属性、PageCacheMode、2リージョン構成(Visual Treeキャッシュ)、ページの寿命 |
 | [docs/Localization.md](docs/Localization.md) | 内蔵言語、外部言語パック、動的言語切り替え、起動時の言語の扱い |
 | [docs/Settings.md](docs/Settings.md) | 設定の保存先とTOML、読み込み時の異常処理、バックアップ、保存 |
+| [docs/RealMachineTestTemplate.md](docs/RealMachineTestTemplate.md) | 3 OS 実機 GUI スモークおよび第 4 層外部連携テストの検証記録テンプレート |
 
-共通ライブラリ側の仕様は [libQBAvalonia](https://github.com/MinMax25/libQBAvalonia) の `docs/` にあります。外部言語パックの配置方法は [QBTemplate/Languages/README.md](QBTemplate/Languages/README.md) も参照してください。
+共通ライブラリ側の仕様は [libQBAvalonia](https://github.com/MinMax25/libQBAvalonia) の `docs/`（特に `TestingGuide.md`）も参照してください。外部言語パックの配置方法は [QBTemplate/Languages/README.md](QBTemplate/Languages/README.md) にあります。
+
+## テスト構成と責務分離
+
+`tests/libQBAvalonia.Tests/` は、テンプレート保守用と新アプリ引継ぎ用を分離した 3 区分構成です。
+
+| 区分 | 配置 | 新アプリ複写時の扱い |
+|---|---|---|
+| ① テンプレート／デモ保守専用 | `Demo/`（`SamplePageTests.cs`、`CollectionsRevisitTests.cs`、`DialogResultTests.cs`、`ProgressStateTests.cs`） | **除外**（新アプリへ複写しない） |
+| ② 新アプリ共通基盤テスト | ルートの `AssemblyInfo.cs`・`HeadlessTestSession.cs` および `Core/` 配下 | **引継ぎ**（名前空間・参照・既定ページを新アプリに合わせて更新） |
+| ③ 共通 Support＋製品固有雛形 | `Support/`（`BindingLogCaptureSink.cs`、`FakeDialogService.cs`、`IsolatedTestDirectory.cs`）および `Templates/`（`AppInitializationSmokeTests.cs`、`PageHeadlessTestTemplate.cs`、`IoBoundaryTestTemplate.cs`） | **引継ぎ**（`AppInitializationSmokeTests` で `license.txt` 未置換を検出。製品機能追加時は雛形に沿って実アサーションを実装し、空 PASS テストを作らない） |
+
+## 発行手順（3 OS CLI 正本）
+
+GUI 実機検証や配布物の生成は `dotnet publish` CLI を正本とします（対象主力 RID：`win-x64`、`linux-x64`、`osx-arm64`）。GUI スモークではディレクトリ形式（`PublishSingleFile=false`）を推奨します。
+
+```sh
+dotnet publish QBTemplate/QBTemplate.csproj -c Release -r win-x64 --self-contained true
+dotnet publish QBTemplate/QBTemplate.csproj -c Release -r linux-x64 --self-contained true
+dotnet publish QBTemplate/QBTemplate.csproj -c Release -r osx-arm64 --self-contained true
+```
+
+- **クロス発行と実機確認の区別**：Windows ホストからの `linux-x64`／`osx-arm64` 発行成功はバイナリ生成実績であり、対象 OS での実起動・GUI 動作の保証ではありません。実機 GUI 確認は [docs/RealMachineTestTemplate.md](docs/RealMachineTestTemplate.md) に従って記録してください。
+- **Linux 側の実行前提**：Windows で zip 等に圧縮すると実行権限が落ちるため、展開後に `chmod +x ./QBTemplate` が必要です。
+- **macOS の制約と仕組みの区別**：現行構成（Avalonia 12.2.0／.NET 10）では `<IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>` が CoreCLR 起動失敗を起こすため使用しません。また、コード署名（`codesign`）、Gatekeeper、Quarantine 属性解除（`xattr -dr com.apple.quarantine`）、Apple 公証（`notarytool`）はそれぞれ別個の仕組みであり、一方を他方の恒久代替として扱いません。
 
 ## AI Agentへの依頼例
 
@@ -85,12 +110,14 @@ QBTemplate（C# / Avalonia）を雛形として、新しいアプリのProject�
 - QBTemplate本体は変更せず、指定したProjectPathに独立した新Projectを作成する。
 - ProjectPathの末尾をProject名として使い、ソリューション・Project・名前空間・関連する識別子を適切に変更する。
 - 共通ライブラリlibQBAvaloniaへの参照を、新しい配置先から解決できるようにする。勝手に別実装へ置き換えない。
-- QBTemplateの開発用tests/や.git・bin・obj等の不要な資産はコピーしない。新Project用テストは必要な場合に別途設計する。
+- .git・.vs・bin・obj・テストの Demo/（テンプレート／デモ保守専用テスト）はコピーしない。
+- 共通基盤テスト（Core/・Support/・Templates/・AssemblyInfo.cs・HeadlessTestSession.cs）は新Projectのテストプロジェクトへ引き継ぎ、名前空間・参照・既定ページを合わせる。xUnit v3 / Microsoft.Testing.Platform を使う場合は global.json も複写する。
+- Resources/license.txt のプレースホルダーを新アプリ用のライセンス文言へ置換する（未置換のままでは AppInitializationSmokeTests が失敗する）。
 - 7つのデモページはデモ用。新アプリの画面が明確な場合は、不要なView・ViewModel・DI/ナビゲーション登録・関連リソースを削除する。画面が未確定なら一時的な保持を明示し、完成した機能として扱わない。
 - 新アプリ固有の機能は、指定された要件の範囲で実装する。未指定の機能や仕様は推測して追加しない。
 - 新ProjectのREADMEを、そのアプリの目的と実際の構成に合わせて作成する。テンプレートのREADMEをそのまま残さない。
-- restore/buildを実行し、可能な範囲で起動・画面切り替え・設定・言語切り替え等を確認する。
-- コピー対象・名称変更・サンプル削除・依存関係・検証結果を最後に報告する。
+- restore/build/testを実行し、可能な範囲で起動・画面切り替え・設定・言語切り替え等を確認する。
+- コピー対象・除外対象・名称変更・サンプル削除・依存関係・検証結果を最後に報告する。
 - Gitの初期化はREADMEのルールに従う。コミット・pushは明示的な依頼なしに行わない。
 
 作業は複写 → 名称変更 → 不要なサンプル整理 → 検証の順に進めてください。
@@ -106,15 +133,18 @@ QBTemplate（C# / Avalonia）を雛形として、新しいアプリのProject�
 
 - QBTemplate自体は変更しません。
 - 指定されたProjectPathの末尾を新Project名として使用します。
-- ソース資産と `.gitignore` を複写します。QBTemplateのテストランナー専用の `global.json` は複写しません。
-- `.git`、`.vs`、`.claude`、`graphify-out`、`bin`、`obj` およびその他の環境固有情報・生成物は複写しません。
-- `tests/` 以下のQBTemplate開発・保守用テストプロジェクトは複写しません。新Projectのテストは、必要に応じて新Projectの仕様に合わせて別途作成します。
+- アプリ本体ソース資産と `.gitignore` を複写します。
+- `global.json` は、新Projectで xUnit v3（`Microsoft.Testing.Platform`）テストランナーを引き継ぐ場合、または SDK 選択を固定する必要がある場合に複写します（テストプロジェクトを持たない最小構成では不要です）。
+- `.git`、`.vs`、`.claude`、`graphify-out`、`bin`、`obj`、`TestResults` およびその他の環境固有情報・生成物は複写しません。
+- `tests/` は **区分別に選別複写** します。`Demo/`（テンプレート／デモ保守専用テスト）は複写しません。共通基盤テスト（`AssemblyInfo.cs`、`HeadlessTestSession.cs`、`Core/`、`Support/`、`Templates/`）を引き継ぎ、テストプロジェクト名・名前空間・`ProjectReference`・既定ページを新Projectに合わせて調整します。
+- `Resources/license.txt` のプレースホルダー文言は新Project用のライセンス情報へ置換します。
 - コピー、名称変更、内容置換、検証を段階的に行い、前段階の結果を確認してから次へ進みます。
 - 本READMEは雛形の使用手順です。複写先へそのまま残さず、新Projectの目的と現在の構成を記述したProject READMEを作成します。
 
 ## 名称変更
 
 - フォルダ名、ソリューション名、Project名、ルート名前空間、リソースファイル名、コード・設定・文書内のProject識別子を `QBTemplate` から新Project名へ変更します。
+- `InternalsVisibleTo` やテストプロジェクトの参照先・名前空間も新Project名に合わせて更新します。
 - ファイル名・フォルダ名の変更と、ファイル内容の置換を区別して確認します。
 - 変更後、複写先のソース資産に意図しない `QBTemplate` の名称や識別子が残っていないことを確認します。
 - 雛形であることを説明するProject README等の記述では、由来を示す名称として `QBTemplate` を使用できます。
@@ -134,9 +164,10 @@ QBTemplate（C# / Avalonia）を雛形として、新しいアプリのProject�
 
 ## 検証
 
-- 新Projectのソリューションを復元・ビルドし、結果と警告数・エラー数を確認します。
-- アプリを起動し、各ページの表示、ダイアログ、言語・テーマ切替が動作することを確認します。
+- テンプレート元ディレクトリへ依存しない状態で、新Projectのソリューションを `restore`・`build`（Debug／Release 警告 0）・`test` し、全件 PASS を確認します。
+- 引き継いだ `AppInitializationSmokeTests` により、`Resources/license.txt` のプレースホルダーおよび `QBTemplate` 残存がないことを確認します。
+- アプリを起動し、各ページの表示、ダイアログ、言語・テーマ切替が動作することを確認します（実機検証記録は [docs/RealMachineTestTemplate.md](docs/RealMachineTestTemplate.md) を参照）。
 - Project参照と依存関係が複写先から解決できることを確認します。
-- 意図しない `QBTemplate` の残存、`tests/` を含む除外対象フォルダの混入、古いGit履歴の混入がないことを確認します。
+- 意図しない `QBTemplate` の残存、`Demo/` テストや `.git`・`bin`・`obj` 等の除外対象フォルダの混入、古いGit履歴の混入がないことを確認します。
 - 不要となった7つのデモページのサンプル画面・ViewModel・登録・参照が、新Projectに残っていないことを確認します。
 - Project README、WorkのStatus、必要なhistoryを現行runtime Standardに従って作成・更新します。

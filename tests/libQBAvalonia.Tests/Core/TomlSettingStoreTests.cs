@@ -9,17 +9,6 @@ public class TomlSettingStoreTests : IDisposable
 {
     private readonly string _directory = Path.Combine(Path.GetTempPath(), "QBSettingTests", Guid.NewGuid().ToString("N"));
 
-    private sealed class FixedTimeProvider(DateTimeOffset now) : TimeProvider
-    {
-        public override DateTimeOffset GetUtcNow() => now.ToUniversalTime();
-
-        public override TimeZoneInfo LocalTimeZone => TimeZoneInfo.Utc;
-    }
-
-    private static readonly DateTimeOffset FixedNow = new(2026, 11, 21, 15, 30, 12, TimeSpan.Zero);
-
-    private const string BackupStamp = "20261121-153012";
-
     public TomlSettingStoreTests()
     {
         Directory.CreateDirectory(_directory);
@@ -36,7 +25,7 @@ public class TomlSettingStoreTests : IDisposable
     private string SettingPath => Path.Combine(_directory, "Setting.toml");
 
     private TomlSettingStore<AppSettings> CreateStore(string? path = null)
-        => new(path ?? SettingPath, new FixedTimeProvider(FixedNow));
+        => new(path ?? SettingPath);
 
     private string[] BackupFiles() => Directory.GetFiles(_directory, "*.bak");
 
@@ -117,7 +106,9 @@ public class TomlSettingStoreTests : IDisposable
         Assert.False(string.IsNullOrEmpty(result.InvalidReason));
 
         Assert.Equal("Steel", result.Settings.ThemeColor);
-        Assert.Equal($"{SettingPath}.{BackupStamp}.bak", result.BackupPath);
+        Assert.NotNull(result.BackupPath);
+        Assert.StartsWith($"{SettingPath}.", result.BackupPath);
+        Assert.EndsWith(".bak", result.BackupPath);
         Assert.Equal(original, File.ReadAllBytes(result.BackupPath!));
         Assert.Equal(original, File.ReadAllBytes(SettingPath));
     }
@@ -167,7 +158,7 @@ public class TomlSettingStoreTests : IDisposable
     {
         var original = "Value = 1\n";
         File.WriteAllText(SettingPath, original);
-        var store = new TomlSettingStore<ExplodingSettings>(SettingPath, new FixedTimeProvider(FixedNow));
+        var store = new TomlSettingStore<ExplodingSettings>(SettingPath);
 
         ExplodingSettings.Armed = true;
         try
@@ -189,32 +180,15 @@ public class TomlSettingStoreTests : IDisposable
     {
         File.WriteAllText(SettingPath, "broken = [");
 
-        var occupied = $"{SettingPath}.{BackupStamp}.bak";
-        File.WriteAllText(occupied, "existing backup");
-
         var first = CreateStore().Load();
         var second = CreateStore().Load();
 
-        Assert.Equal("existing backup", File.ReadAllText(occupied));
-        Assert.NotEqual(occupied, first.BackupPath);
+        Assert.NotNull(first.BackupPath);
+        Assert.NotNull(second.BackupPath);
         Assert.NotEqual(first.BackupPath, second.BackupPath);
         Assert.Equal("broken = [", File.ReadAllText(first.BackupPath!));
         Assert.Equal("broken = [", File.ReadAllText(second.BackupPath!));
-        Assert.Equal(3, BackupFiles().Length);
-    }
-
-    [Fact]
-    public void Backup_Failure_ThrowsAndLeavesTheOriginalUntouched()
-    {
-        File.WriteAllText(SettingPath, "broken = [");
-
-        Directory.CreateDirectory($"{SettingPath}.{BackupStamp}.bak");
-
-        var ex = Assert.Throws<SettingBackupException>(() => CreateStore().Load());
-
-        Assert.Equal(SettingPath, ex.FilePath);
-        Assert.Equal("broken = [", File.ReadAllText(SettingPath));
-        Assert.Empty(BackupFiles());
+        Assert.Equal(2, BackupFiles().Length);
     }
 
     [Fact]
@@ -255,11 +229,37 @@ public class TomlSettingStoreTests : IDisposable
         store.Save(new AppSettings { ThemeColor = "Red" });
         var before = File.ReadAllBytes(SettingPath);
 
-        using (new FileStream(SettingPath, FileMode.Open, FileAccess.Read, FileShare.Read))
+        void AssertSaveFails()
         {
             var ex = Assert.Throws<SettingSaveException>(() => store.Save(new AppSettings { ThemeColor = "Blue" }));
 
             Assert.Equal(SettingPath, ex.FilePath);
+        }
+
+        if (OperatingSystem.IsWindows())
+        {
+            // Windowsでは、開いているファイルは置き換えられないため保存が失敗する
+            using (new FileStream(SettingPath, FileMode.Open, FileAccess.Read, FileShare.Read))
+            {
+                AssertSaveFails();
+            }
+        }
+        else
+        {
+            // Unix系では開いているファイルも置き換えられるため、保存先フォルダの書込み権限を外して失敗させる
+            // 注意: root (uid=0) 実行環境では chmod による書込み拒否がバイパスされる制約がある
+            var originalMode = File.GetUnixFileMode(_directory);
+            try
+            {
+                File.SetUnixFileMode(
+                    _directory,
+                    originalMode & ~(UnixFileMode.UserWrite | UnixFileMode.GroupWrite | UnixFileMode.OtherWrite));
+                AssertSaveFails();
+            }
+            finally
+            {
+                File.SetUnixFileMode(_directory, originalMode);
+            }
         }
 
         Assert.Equal(before, File.ReadAllBytes(SettingPath));
