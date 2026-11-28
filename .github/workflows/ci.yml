@@ -1,0 +1,316 @@
+name: CI
+
+# 3 OS（Windows x64・Linux x64・macOS ARM64）でのビルド・テスト・OS別発行を検証する。
+# 依存ライブラリ libQBAvalonia は正式公開前の暫定運用として、Repository secret（LIBQBAVALONIA_READ_TOKEN）により固定SHAでチェックアウトする。
+# libQBAvalonia 正式公開後は PAT および Secret を撤廃する予定。
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+  DOTNET_NOLOGO: '1'
+  DOTNET_CLI_UI_LANGUAGE: 'en'
+  DOTNET_SDK_VERSION: '10.0.404'
+  LIBQBAVALONIA_REPO: 'MinMax25/libQBAvalonia'
+  LIBQBAVALONIA_SHA: '2633ca7058efed5646aa959d95fbfeed282b2e5c'
+
+jobs:
+  build-test-publish:
+    name: ${{ matrix.os }} (${{ matrix.rid }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2025
+            rid: win-x64
+          - os: ubuntu-24.04
+            rid: linux-x64
+          - os: macos-15
+            rid: osx-arm64
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: QBTemplate
+    steps:
+      - name: Checkout QBTemplate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: QBTemplate
+          persist-credentials: false
+
+      # 暫定運用：libQBAvalonia 正式公開前は Fine-grained PAT（LIBQBAVALONIA_READ_TOKEN）で固定SHAをチェックアウトし、
+      # QBTemplate/ と lib/libQBAvalonia/ の相対配置を再現する。
+      - name: Checkout libQBAvalonia (pinned SHA)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ env.LIBQBAVALONIA_REPO }}
+          ref: ${{ env.LIBQBAVALONIA_SHA }}
+          token: ${{ secrets.LIBQBAVALONIA_READ_TOKEN }}
+          path: lib/libQBAvalonia
+          persist-credentials: false
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        env:
+          DOTNET_INSTALL_DIR: ${{ runner.temp }}/dotnet-sdk
+        with:
+          dotnet-version: ${{ env.DOTNET_SDK_VERSION }}
+          skip-lts-prepass: true
+
+      # 後続が失敗しても検証対象を追えるよう、SDK検証より先に環境と双方のSHAを記録する
+      - name: Record environment
+        run: |
+          $head = (git rev-parse HEAD).Trim()
+          $libHead = (git -C ../lib/libQBAvalonia rev-parse HEAD).Trim()
+          $arch = [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString()
+          $sdkVersion = (dotnet --version).Trim()
+          $globalJson = Get-Content -LiteralPath 'global.json' -Raw | ConvertFrom-Json
+          $testRunner = $globalJson.test.runner
+          $lines = @(
+            "## ${{ matrix.os }} (${{ matrix.rid }})"
+            ''
+            "- Event: $($env:GITHUB_EVENT_NAME)"
+            "- QBTemplate Commit (GITHUB_SHA): $($env:GITHUB_SHA)"
+            "- QBTemplate Commit (checked out): $head"
+            "- libQBAvalonia Commit (expected): $($env:LIBQBAVALONIA_SHA)"
+            "- libQBAvalonia Commit (checked out): $libHead"
+            "- OS: $([System.Runtime.InteropServices.RuntimeInformation]::OSDescription)"
+            "- CPU: $arch"
+            "- Target RID: ${{ matrix.rid }}"
+            "- .NET SDK: $sdkVersion"
+            "- Test Runner (global.json): $testRunner"
+            ''
+          )
+          New-Item -ItemType Directory -Path TestResults -Force | Out-Null
+          $lines | Set-Content -Path TestResults/environment.md
+          $lines | Add-Content -Path $env:GITHUB_STEP_SUMMARY
+          $lines | Write-Host
+          if ($head -ne $env:GITHUB_SHA) { throw "Checked out QBTemplate commit $head does not match GITHUB_SHA $($env:GITHUB_SHA)" }
+          if ($libHead -ne $env:LIBQBAVALONIA_SHA) { throw "Checked out libQBAvalonia commit $libHead does not match expected $($env:LIBQBAVALONIA_SHA)" }
+          if ($env:RUNNER_OS -eq 'macOS' -and $arch -ne 'Arm64') { throw "Expected Arm64 on macOS, observed $arch" }
+
+      - name: Verify SDK and test runner
+        env:
+          SDK_INSTALL_DIR: ${{ runner.temp }}/dotnet-sdk
+        run: |
+          $actual = (dotnet --version).Trim()
+          $path = [System.IO.Path]::GetFullPath((Get-Command dotnet).Source)
+          $sdks = @(dotnet --list-sdks)
+          $globalJson = Get-Content -LiteralPath 'global.json' -Raw | ConvertFrom-Json
+          $testRunner = $globalJson.test.runner
+          Write-Host "dotnet: $path"
+          Write-Host "sdk: $actual"
+          Write-Host "test runner: $testRunner"
+          if ($actual -ne $env:DOTNET_SDK_VERSION) { throw "Expected SDK $($env:DOTNET_SDK_VERSION), observed $actual" }
+          if ($sdks.Count -ne 1) { throw "Expected exactly one SDK in the dedicated install directory, observed $($sdks.Count)" }
+          $root = [System.IO.Path]::GetFullPath($env:SDK_INSTALL_DIR)
+          if (-not $path.StartsWith($root, [System.StringComparison]::OrdinalIgnoreCase)) { throw 'dotnet is not resolved from the dedicated install directory' }
+          if ($testRunner -ne 'Microsoft.Testing.Platform') { throw "Expected test runner Microsoft.Testing.Platform, observed $testRunner" }
+
+      - name: Restore (with vulnerability audit)
+        id: restore
+        run: dotnet restore QBTemplate.sln -p:NuGetAudit=true -p:NuGetAuditMode=all '-p:WarningsAsErrors=NU1901%3BNU1902%3BNU1903%3BNU1904'
+
+      - name: Build (Debug)
+        id: build_debug
+        if: ${{ !cancelled() && steps.restore.outcome == 'success' }}
+        run: |
+          New-Item -ItemType Directory -Path TestResults -Force | Out-Null
+          dotnet build QBTemplate.sln -c Debug --no-restore --consoleloggerparameters:Summary 2>&1 | Tee-Object -FilePath TestResults/build-Debug.txt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      # Debugビルドが失敗してもRelease検証を継続する。失敗ステップが残るためジョブは失敗のままになる
+      - name: Build (Release)
+        id: build_release
+        if: ${{ !cancelled() && steps.restore.outcome == 'success' }}
+        run: |
+          New-Item -ItemType Directory -Path TestResults -Force | Out-Null
+          dotnet build QBTemplate.sln -c Release --no-restore --consoleloggerparameters:Summary 2>&1 | Tee-Object -FilePath TestResults/build-Release.txt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Test (Debug)
+        id: test_debug
+        if: ${{ !cancelled() && steps.build_debug.outcome == 'success' }}
+        run: |
+          dotnet test --solution QBTemplate.sln -c Debug --no-build --results-directory TestResults/Debug --report-xunit-trx 2>&1 | Tee-Object -FilePath TestResults/test-Debug.txt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      # Debugテストが失敗してもReleaseテストを継続する。失敗ステップが残るためジョブは失敗のままになる
+      - name: Test (Release)
+        id: test_release
+        if: ${{ !cancelled() && steps.build_release.outcome == 'success' }}
+        run: |
+          dotnet test --solution QBTemplate.sln -c Release --no-build --results-directory TestResults/Release --report-xunit-trx 2>&1 | Tee-Object -FilePath TestResults/test-Release.txt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Publish (Release, ${{ matrix.rid }})
+        id: publish_release
+        if: ${{ !cancelled() && steps.build_release.outcome == 'success' }}
+        run: |
+          $outDir = "publish/${{ matrix.rid }}"
+          dotnet publish QBTemplate/QBTemplate.csproj -c Release -r ${{ matrix.rid }} --self-contained true -p:PublishSingleFile=false --consoleloggerparameters:Summary -o $outDir 2>&1 | Tee-Object -FilePath "TestResults/publish-${{ matrix.rid }}.txt"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      # actions/upload-artifact はZIP化時にUnix実行権限（+x）を保持しない仕様のため、
+      # Linux／macOS発行物はtar.gz化してPOSIX実行権限を保持し、Windowsはzip化する。
+      # いずれもアーカイブのSHA-256チェックサムファイルを併せて生成する。
+      - name: Package published output (${{ matrix.rid }})
+        id: package_publish
+        if: ${{ !cancelled() && steps.publish_release.outcome == 'success' }}
+        env:
+          TARGET_RID: ${{ matrix.rid }}
+        run: |
+          $pubDir = "publish/$($env:TARGET_RID)"
+          $archiveDir = 'publish-archive'
+          New-Item -ItemType Directory -Path $archiveDir -Force | Out-Null
+          if ($env:TARGET_RID -like 'win-*') {
+            $archiveName = "QBTemplate-$($env:TARGET_RID).zip"
+            $archivePath = Join-Path $archiveDir $archiveName
+            Compress-Archive -Path "$pubDir/*" -DestinationPath $archivePath -Force
+          } else {
+            $exePath = Join-Path $pubDir 'QBTemplate'
+            if (-not (Test-Path -LiteralPath $exePath)) { throw "Published executable not found: $exePath" }
+            chmod +x $exePath
+            if ($LASTEXITCODE -ne 0) { throw "chmod +x failed with exit code $LASTEXITCODE" }
+            $archiveName = "QBTemplate-$($env:TARGET_RID).tar.gz"
+            $archivePath = Join-Path $archiveDir $archiveName
+            tar -czf $archivePath -C $pubDir .
+            if ($LASTEXITCODE -ne 0) { throw "tar -czf failed with exit code $LASTEXITCODE" }
+          }
+          $archiveHash = (Get-FileHash -LiteralPath $archivePath -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$archiveHash  $archiveName" | Set-Content -LiteralPath "$archivePath.sha256" -Encoding utf8NoBOM
+          Write-Host "Archive: $archiveName"
+          Write-Host "SHA-256: $archiveHash"
+
+      # 警告数・テスト件数はビルドログおよびTRXから読み取れた値だけを出力し、読み取れない場合は推測せず「未取得」とする
+      - name: Summarize build, test, and publish results
+        if: always()
+        env:
+          BUILD_OUTCOME_Debug: ${{ steps.build_debug.outcome }}
+          BUILD_OUTCOME_Release: ${{ steps.build_release.outcome }}
+          TEST_OUTCOME_Debug: ${{ steps.test_debug.outcome }}
+          TEST_OUTCOME_Release: ${{ steps.test_release.outcome }}
+          PUBLISH_OUTCOME: ${{ steps.publish_release.outcome }}
+          PACKAGE_OUTCOME: ${{ steps.package_publish.outcome }}
+          TARGET_RID: ${{ matrix.rid }}
+        run: |
+          $unknown = '未取得'
+          $lines = @(
+            '| Configuration | Build | Warnings | Test | Total | Passed | Failed | Skipped |'
+            '| --- | --- | ---: | --- | ---: | ---: | ---: | ---: |'
+          )
+          foreach ($configuration in 'Debug', 'Release') {
+            $buildOutcome = [Environment]::GetEnvironmentVariable("BUILD_OUTCOME_$configuration")
+            if (-not $buildOutcome) { $buildOutcome = $unknown }
+            $testOutcome = [Environment]::GetEnvironmentVariable("TEST_OUTCOME_$configuration")
+            if (-not $testOutcome) { $testOutcome = $unknown }
+
+            $warnings = $unknown
+            try {
+              $buildLogPath = "TestResults/build-$configuration.txt"
+              if (Test-Path -LiteralPath $buildLogPath) {
+                $buildLog = Get-Content -LiteralPath $buildLogPath -Raw
+                $matches = [regex]::Matches($buildLog, '(?m)^\s*(\d+)\s+Warning\(s\)\s*$')
+                if ($matches.Count -gt 0) {
+                  $warnings = $matches[$matches.Count - 1].Groups[1].Value
+                } else {
+                  throw "Warning summary line not found in $buildLogPath"
+                }
+              }
+            } catch {
+              Write-Host "::warning::Build warning count for $configuration is not available: $($_.Exception.Message)"
+            }
+
+            $values = @($unknown, $unknown, $unknown, $unknown)
+            try {
+              $files = @(Get-ChildItem -Path "TestResults/$configuration" -Filter *.trx -File -ErrorAction Stop)
+              if ($files.Count -ne 1) { throw "Expected exactly one TRX file, observed $($files.Count)" }
+              [xml]$trx = Get-Content -LiteralPath $files[0].FullName -Raw
+              $counters = $trx.TestRun.ResultSummary.Counters
+              $read = @(foreach ($name in 'total', 'passed', 'failed', 'notExecuted') {
+                $value = $counters.GetAttribute($name)
+                if ($value -notmatch '^[0-9]+$') { throw "Counter '$name' is missing or invalid" }
+                $value
+              })
+              $values = $read
+            } catch {
+              Write-Host "::warning::Test counts for $configuration are not available: $($_.Exception.Message)"
+            }
+            $lines += "| $configuration | $buildOutcome | $warnings | $testOutcome | $($values -join ' | ') |"
+          }
+
+          $publishOutcome = if ($env:PUBLISH_OUTCOME) { $env:PUBLISH_OUTCOME } else { $unknown }
+          $packageOutcome = if ($env:PACKAGE_OUTCOME) { $env:PACKAGE_OUTCOME } else { $unknown }
+          $publishWarnings = $unknown
+          $publishFileCount = $unknown
+          $exeName = if ($env:TARGET_RID -like 'win-*') { 'QBTemplate.exe' } else { 'QBTemplate' }
+          $exeHash = $unknown
+          $archiveName = if ($env:TARGET_RID -like 'win-*') { "QBTemplate-$($env:TARGET_RID).zip" } else { "QBTemplate-$($env:TARGET_RID).tar.gz" }
+          $archiveHash = $unknown
+          try {
+            $pubLogPath = "TestResults/publish-$($env:TARGET_RID).txt"
+            if (Test-Path -LiteralPath $pubLogPath) {
+              $pubLog = Get-Content -LiteralPath $pubLogPath -Raw
+              $pubMatches = [regex]::Matches($pubLog, '(?m)^\s*(\d+)\s+Warning\(s\)\s*$')
+              if ($pubMatches.Count -gt 0) {
+                $publishWarnings = $pubMatches[$pubMatches.Count - 1].Groups[1].Value
+              }
+            }
+            $pubDir = "publish/$($env:TARGET_RID)"
+            if (Test-Path -LiteralPath $pubDir) {
+              $publishFileCount = (Get-ChildItem -LiteralPath $pubDir -Recurse -File).Count.ToString()
+              $exePath = Join-Path $pubDir $exeName
+              if (Test-Path -LiteralPath $exePath) {
+                $exeHash = (Get-FileHash -LiteralPath $exePath -Algorithm SHA256).Hash.ToLowerInvariant()
+              }
+            }
+            $archivePath = Join-Path 'publish-archive' $archiveName
+            if (Test-Path -LiteralPath $archivePath) {
+              $archiveHash = (Get-FileHash -LiteralPath $archivePath -Algorithm SHA256).Hash.ToLowerInvariant()
+            }
+          } catch {
+            Write-Host "::warning::Publish summary for $($env:TARGET_RID) is not available: $($_.Exception.Message)"
+          }
+
+          $lines += @(
+            ''
+            '### Publish Summary'
+            ''
+            '| RID | Publish | Package | Warnings | Files | Executable | Executable SHA-256 | Archive | Archive SHA-256 |'
+            '| --- | --- | --- | ---: | ---: | --- | --- | --- | --- |'
+            "| $($env:TARGET_RID) | $publishOutcome | $packageOutcome | $publishWarnings | $publishFileCount | $exeName | ``$exeHash`` | $archiveName | ``$archiveHash`` |"
+          )
+
+          New-Item -ItemType Directory -Path TestResults -Force | Out-Null
+          $lines | Set-Content -Path TestResults/summary.md
+          $lines | Add-Content -Path $env:GITHUB_STEP_SUMMARY
+          $lines | Write-Host
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-results-${{ matrix.os }}
+          path: QBTemplate/TestResults/
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Upload published output
+        if: ${{ !cancelled() && steps.package_publish.outcome == 'success' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: publish-${{ matrix.rid }}
+          path: QBTemplate/publish-archive/
+          retention-days: 7
+          if-no-files-found: error

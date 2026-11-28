@@ -245,13 +245,16 @@ public sealed class SingleInstanceGuardTests
     [Fact]
     public void ResolveGuiSessionId_UsesExpectedStrategyPerOs()
     {
+        static int ThrowIfCalledOnNonWindows() =>
+            throw new InvalidOperationException("Process.SessionId must not be evaluated on non-Windows platforms.");
+
         // Windows は WTS SessionId を使用
         Assert.Equal("win-2", SingleInstanceGuard.ResolveGuiSessionId(
-            isWindows: true, isLinux: false, isMacOS: false, processSessionId: 2, _ => "ignored"));
+            isWindows: true, isLinux: false, isMacOS: false, getProcessSessionId: () => 2, _ => "ignored"));
 
-        // Linux は POSIX processSessionId に依存せず XDG_SESSION_ID > WAYLAND_DISPLAY > DISPLAY > fallback の順で解決
+        // Linux は POSIX Process.SessionId を評価せず XDG_SESSION_ID > WAYLAND_DISPLAY > DISPLAY > fallback の順で解決
         Assert.Equal("xdg-42", SingleInstanceGuard.ResolveGuiSessionId(
-            isWindows: false, isLinux: true, isMacOS: false, processSessionId: 9999,
+            isWindows: false, isLinux: true, isMacOS: false, getProcessSessionId: ThrowIfCalledOnNonWindows,
             name => name switch
             {
                 "XDG_SESSION_ID" => "42",
@@ -261,7 +264,7 @@ public sealed class SingleInstanceGuardTests
             }));
 
         Assert.Equal("wayland-wayland-0", SingleInstanceGuard.ResolveGuiSessionId(
-            isWindows: false, isLinux: true, isMacOS: false, processSessionId: 1234,
+            isWindows: false, isLinux: true, isMacOS: false, getProcessSessionId: ThrowIfCalledOnNonWindows,
             name => name switch
             {
                 "WAYLAND_DISPLAY" => "wayland-0",
@@ -270,17 +273,17 @@ public sealed class SingleInstanceGuardTests
             }));
 
         Assert.Equal("x11-:0", SingleInstanceGuard.ResolveGuiSessionId(
-            isWindows: false, isLinux: true, isMacOS: false, processSessionId: 5678,
+            isWindows: false, isLinux: true, isMacOS: false, getProcessSessionId: ThrowIfCalledOnNonWindows,
             name => name == "DISPLAY" ? ":0" : null));
 
         Assert.Equal("linux-default", SingleInstanceGuard.ResolveGuiSessionId(
-            isWindows: false, isLinux: true, isMacOS: false, processSessionId: 5678, _ => null));
+            isWindows: false, isLinux: true, isMacOS: false, getProcessSessionId: ThrowIfCalledOnNonWindows, _ => null));
 
-        // macOS は POSIX processSessionId に依存せず同一ユーザー内で共通識別子を返す
+        // macOS は POSIX Process.SessionId を評価せず同一ユーザー内で共通識別子を返す
         var macTerminal1 = SingleInstanceGuard.ResolveGuiSessionId(
-            isWindows: false, isLinux: false, isMacOS: true, processSessionId: 1001, _ => null);
+            isWindows: false, isLinux: false, isMacOS: true, getProcessSessionId: ThrowIfCalledOnNonWindows, _ => null);
         var macLauncher = SingleInstanceGuard.ResolveGuiSessionId(
-            isWindows: false, isLinux: false, isMacOS: true, processSessionId: 2002, _ => null);
+            isWindows: false, isLinux: false, isMacOS: true, getProcessSessionId: ThrowIfCalledOnNonWindows, _ => null);
         Assert.Equal("macos-default", macTerminal1);
         Assert.Equal(macTerminal1, macLauncher);
     }

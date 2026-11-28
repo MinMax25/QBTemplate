@@ -309,19 +309,31 @@ public sealed class SingleInstanceGuard : IDisposable
             OperatingSystem.IsWindows(),
             OperatingSystem.IsLinux(),
             OperatingSystem.IsMacOS(),
-            Environment.ProcessId > 0 ? Process.GetCurrentProcess().SessionId : 0,
+            GetWindowsProcessSessionId,
             Environment.GetEnvironmentVariable);
+    }
+
+    private static int GetWindowsProcessSessionId()
+    {
+        if (Environment.ProcessId <= 0)
+        {
+            return 0;
+        }
+
+        using var currentProcess = Process.GetCurrentProcess();
+        return currentProcess.SessionId;
     }
 
     internal static string ResolveGuiSessionId(
         bool isWindows,
         bool isLinux,
         bool isMacOS,
-        int processSessionId,
+        Func<int> getProcessSessionId,
         Func<string, string> getEnvironmentVariable)
     {
         if (isWindows)
         {
+            var processSessionId = getProcessSessionId();
             return $"win-{processSessionId.ToString(CultureInfo.InvariantCulture)}";
         }
 
