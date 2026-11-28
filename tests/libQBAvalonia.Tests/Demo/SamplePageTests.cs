@@ -22,9 +22,12 @@ namespace libQBAvalonia.Tests;
 
 public class SamplePageTests
 {
-    // FIND-09 暫定対応: macOS CI 実測（G4）に基づいて最終判断する。Headless 入力モデルと macOS 実 GUI 動作を混同しない。
-    private static KeyModifiers MultiSelectModifier =>
-        OperatingSystem.IsMacOS() ? KeyModifiers.Meta : KeyModifiers.Control;
+    // FIND-09 対応: Avalonia.Controls.DataGrid は OS 判定ではなく PlatformSettings.HotkeyConfiguration.CommandModifiers を参照する。
+    // Avalonia.Headless の既定は macOS を含め KeyModifiers.Control であるため、実行中の PlatformSettings から取得して整合させる。
+    // 実機 macOS GUI（Avalonia.Native）での Cmd（Meta）操作は G5 実機 GUI スモークで別途確認する。
+    private static KeyModifiers GetMultiSelectModifier() =>
+        Application.Current?.PlatformSettings?.HotkeyConfiguration.CommandModifiers
+        ?? KeyModifiers.Control;
     [Fact]
     public async Task InputAndButtonBindingsUseValidationAndCommandState()
     {
@@ -372,10 +375,11 @@ public class SamplePageTests
                 }
 
                 var items = collections.Items.ToArray();
+                var multiSelectModifier = GetMultiSelectModifier();
 
                 // 1. 複数グループにまたがる複数選択 (Group A: Item 1, Group B: Item 5)
                 ClickRow(items[0]);
-                ClickRow(items[4], MultiSelectModifier);
+                ClickRow(items[4], multiSelectModifier);
                 AssertSelection(12, items[0], items[4]);
 
                 // 2. グループ折りたたみ・再展開後の実際の選択状態と ViewModel・件数・DeleteCommand が同期すること
@@ -404,13 +408,13 @@ public class SamplePageTests
 
                 // 4. グループ再展開後も通常の複数選択・個別解除・削除が正常に機能すること
                 ClickRow(items[0]);
-                ClickRow(items[4], MultiSelectModifier);
+                ClickRow(items[4], multiSelectModifier);
                 AssertSelection(12, items[0], items[4]);
 
-                ClickRow(items[0], MultiSelectModifier);
+                ClickRow(items[0], multiSelectModifier);
                 AssertSelection(12, items[4]);
 
-                ClickRow(items[0], MultiSelectModifier);
+                ClickRow(items[0], multiSelectModifier);
                 AssertSelection(12, items[0], items[4]);
 
                 collections.DeleteCommand.Execute(null);
@@ -492,17 +496,18 @@ public class SamplePageTests
                 }
 
                 var items = collections.Items.ToArray();
+                var multiSelectModifier = GetMultiSelectModifier();
 
                 // 1. 単一クリックで1件選択
                 ClickRow(items[0]);
                 AssertSelection(items[0]);
 
-                // 2. Ctrl+クリックで別行（別グループ含む）を追加選択
-                ClickRow(items[4], MultiSelectModifier);
+                // 2. コマンド修飾キー+クリックで別行（別グループ含む）を追加選択
+                ClickRow(items[4], multiSelectModifier);
                 AssertSelection(items[0], items[4]);
 
-                // 3. Ctrl+クリックで1件解除して残り1件へ戻る
-                ClickRow(items[0], MultiSelectModifier);
+                // 3. コマンド修飾キー+クリックで1件解除して残り1件へ戻る
+                ClickRow(items[0], multiSelectModifier);
                 AssertSelection(items[4]);
 
                 // 4. Shift+クリックで範囲選択（Item 5..Item 7 の3件）
@@ -523,7 +528,7 @@ public class SamplePageTests
 
                 // 6. フィルター適用・解除時の選択状態と件数表示の追従
                 ClickRow(items[0]);
-                ClickRow(items[1], MultiSelectModifier);
+                ClickRow(items[1], multiSelectModifier);
                 AssertSelection(items[0], items[1]);
 
                 filterBox.Text = "Item 1";

@@ -114,12 +114,12 @@ public class StartupNoticeTests
     public async Task Dialog_ShowsWithoutOwnerAndClosesWhenConfirmed()
     {
         var session = HeadlessTestSession.Instance.Value;
-        var closed = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
-        var dialog = await session.Dispatch(
-            () =>
+        await session.Dispatch(
+            async () =>
             {
                 var window = StartupNotice.CreateDialog("QBTemplate", "message body", DialogType.Error);
                 var vm = (GenericDialogViewModel)window.DataContext!;
+                var closed = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
                 window.Closed += (_, _) => closed.SetResult();
 
                 window.Show();
@@ -128,12 +128,12 @@ public class StartupNoticeTests
                 Assert.False(vm.ShowCancel);
 
                 vm.OkCommand.Execute(null);
-                return window;
+                // CompletionSource の継続が ThreadPool から Dispatcher.UIThread.Post(dialog.Close) を積むため、
+                // Headless Dispatcher が処理され続ける Dispatch(Func<Task>) 内でクローズ完了を待機する。
+                await closed.Task.WaitAsync(TimeSpan.FromSeconds(5), TestContext.Current.CancellationToken);
+                Assert.False(window.IsVisible);
             },
             CancellationToken.None);
-
-        await closed.Task.WaitAsync(TimeSpan.FromSeconds(5), TestContext.Current.CancellationToken);
-        await session.Dispatch(() => Assert.False(dialog.IsVisible), CancellationToken.None);
     }
 
     [Fact]
