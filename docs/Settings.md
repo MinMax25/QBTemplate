@@ -1,7 +1,7 @@
 # 設定
 
 更新者：ClaudeC
-最終更新日時：2026-12-01 12:02
+最終更新日時：2026-12-01 12:14
 
 設定の保存先、保存形式（TOML）、異常時の処理、バックアップについて、QBTemplate（アプリ側）での扱いと確定した仕様（M-3）を説明します。ストアそのものの仕様は [libQBAvalonia の Settings](https://github.com/MinMax25/libQBAvalonia/blob/main/docs/Settings.md) を参照してください。全体構成は [Architecture](Architecture.md) を参照してください。
 
@@ -9,7 +9,7 @@
 
 保存先は `%APPDATA%\QBTemplate\Setting.toml`（`App.SettingFilePath`。フォルダ名はアセンブリ名）。実行ディレクトリではなく、ユーザーが通常書き込める場所にしています。ファイルは存在しなくてもよく、保存時にフォルダごと作成されます。
 
-`AppSettings` が保存内容そのもので、現在の項目は次の4つです。
+`AppSettings` が保存内容そのもので、項目は `Models/SettingDefinitions.toml` で定義します。現在の項目は次の4つです。
 
 | 項目 | 型 | 既定値 |
 |---|---|---|
@@ -24,9 +24,33 @@ enumはTOML上で名前の文字列として保存する（例：`BaseTheme = "D
 
 起動ページは Settings の「起動ページ」で選びます。終了時に StartUpPage の識別子を保存し、次回起動時に対応するViewModelへ遷移します。選択肢は7つのデモページと Settings です。今回の画面再編では旧ページ識別子の移行を扱いません。
 
+## 設定項目の定義と生成
+
+項目の名前、型、初期値、TOMLの変換器、順序は `Models/SettingDefinitions.toml` に定義し、`tools/settings/generate_settings.py` でC#コードを生成します。記述順が、転記と保存ファイルの項目順になります。
+
+| 生成ファイル | 内容 |
+|---|---|
+| `Models/SettingDefaults.g.cs` | 初期値の定数（`SettingDefaults`） |
+| `Contracts/Services/IAppSettingValues.g.cs` | 項目のインターフェースと、定義順に転記する `CopyTo` |
+| `Models/AppSettings.g.cs` | 保存するプロパティと属性 |
+| `Services/SettingService.g.cs` | 変更を通知するプロパティの元になる `[ObservableProperty]` フィールド |
+
+項目を追加・変更する手順は次のとおりです。
+
+1. `SettingDefinitions.toml` を編集します。`default` はC#の定数式にします（`const` にできない型は使えません）。型の名前空間は `usings` に追加します。
+2. リポジトリのルートで `python tools/settings/generate_settings.py` を実行します（Python 3.11以上、標準ライブラリだけを使います）。
+3. 定義と生成された `*.g.cs` を一緒にコミットします。生成ファイルは手で編集しません。
+4. 値の検証や反映が必要な場合は、手書きの `SettingService.cs`（`Load`、`On<項目名>Changed`）に実装します。画面は必要に応じて追加します。
+
+通常のビルドと実行にPythonは必要ありません。生成ファイルはリポジトリで管理します。
+
+- `--check` は書き込まず、生成結果とファイルがバイト単位で一致するかを確認します。終了コードは、一致0、不一致またはファイルなし1、定義や出力先の誤り2です。CIはLinuxのジョブで実行します。
+- 未知のキー、必須キーの欠落、項目名の重複や使えない名前、自動生成ヘッダーのない同名の出力ファイルがある場合は、どのファイルも書き換えずに中止します。型・初期値・変換器の正しさはC#のコンパイラーが確認します。
+- 出力はUTF-8（BOMなし）、CRLFで、日時や環境の情報を含みません。定義と生成ツールはLFです。`.gitattributes` で作業ツリーの改行を固定します。
+
 ## 責務
 
-- `AppSettings`：保存される値だけを持ちます。
+- `AppSettings`：保存される値だけを持ちます。項目は生成し、TOMLの変換器は手書きの `AppSettings.cs` に置きます。
 - `SettingService`：現在の設定値の保持、テーマ・言語の適用、読み込み結果の `SettingLoadReport` への変換を担当します。
 - `TomlSettingStore<AppSettings>`：ファイルの読み書き（共通ライブラリ）。DIには `App.ConfigureServices` で手動登録します。
 - `ShutdownErrorStore`：終了時の保存失敗の記録の保存・読み込み・削除を担当します。

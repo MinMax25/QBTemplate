@@ -1,19 +1,10 @@
-using libQBAvalonia.Enums;
 using Tomlyn.Serialization;
 
 namespace QBTemplate.Models;
 
-public sealed class AppSettings
+// 保存する項目は Models/SettingDefinitions.toml で定義し、AppSettings.g.cs へ生成する
+public sealed partial class AppSettings
 {
-    [TomlConverter(typeof(EnumTomlConverter<BaseTheme>))]
-    public BaseTheme BaseTheme { get; set; } = BaseTheme.Dark;
-
-    public string ThemeColor { get; set; } = "Steel";
-
-    public string Language { get; set; } = "en-US";
-
-    [TomlConverter(typeof(EnumTomlConverter<Pages>))]
-    public Pages StartUpPage { get; set; } = Pages.TextInput;
 }
 
 internal sealed class EnumTomlConverter<TEnum> : TomlConverter<TEnum>

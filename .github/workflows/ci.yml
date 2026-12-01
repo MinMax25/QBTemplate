@@ -118,6 +118,18 @@ jobs:
           if (-not $path.StartsWith($root, [System.StringComparison]::OrdinalIgnoreCase)) { throw 'dotnet is not resolved from the dedicated install directory' }
           if ($testRunner -ne 'Microsoft.Testing.Platform') { throw "Expected test runner Microsoft.Testing.Platform, observed $testRunner" }
 
+      # 生成コードと定義の一致は1つのOSで確認する。通常のビルドと実行にPythonは使わない
+      - name: Check generated settings code
+        id: check_settings
+        if: ${{ !cancelled() && runner.os == 'Linux' }}
+        run: |
+          $version = (python3 -c "import sys; print('%d.%d' % sys.version_info[:2])").Trim()
+          if ($LASTEXITCODE -ne 0) { throw 'python3 is not available' }
+          Write-Host "python3: $version"
+          if ([version]$version -lt [version]'3.11') { throw "Python 3.11 or later is required, observed $version" }
+          python3 tools/settings/generate_settings.py --check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
       - name: Restore (with vulnerability audit)
         id: restore
         run: dotnet restore QBTemplate.sln -p:NuGetAudit=true -p:NuGetAuditMode=all '-p:WarningsAsErrors=NU1901%3BNU1902%3BNU1903%3BNU1904'

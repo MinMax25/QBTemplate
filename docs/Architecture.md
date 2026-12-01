@@ -1,7 +1,7 @@
 # QBTemplate アーキテクチャ
 
 更新者：ClaudeC
-最終更新日時：2026-12-01 11:32
+最終更新日時：2026-12-01 12:14
 
 QBTemplateの全体構成、責務分担、DI、共通ライブラリ `libQBAvalonia` との関係を説明します。概要とビルド方法は [README](../README.md) を参照してください。
 
@@ -27,6 +27,7 @@ QBTemplate/
 │   ├── LanguagePacks/     言語パックのサンプル（配布物には含めない）
 │   └── Resources/         アイコン、国旗、マニュアル、ライセンス
 ├── tests/libQBAvalonia.Tests/   テスト（Core/・Demo/・Support/・Templates/）
+├── tools/settings/        設定コードの生成ツール（Python）
 └── docs/                  本ドキュメント
 ```
 
@@ -36,7 +37,7 @@ QBTemplate/
 |---|---|---|
 | DI属性 | 属性を走査してサービスを登録する（`App.ConfigureServices`） | 属性の定義（`Attributes/DIAttributes.cs`） |
 | ナビゲーション | `NavigationService`、`PageService`、`PageRegistration` | `DIPage` 属性と `PageCacheMode` |
-| 設定 | `AppSettings`、`SettingService`、保存失敗の記録（`ShutdownErrorStore`）、通知文言（`StartupNotice`） | `ISettingStore<T>`、`TomlSettingStore<T>`、読み込み結果・例外 |
+| 設定 | 項目の定義と生成コード（[Settings](Settings.md)）、`AppSettings`、`SettingService`、保存失敗の記録（`ShutdownErrorStore`）、通知文言（`StartupNotice`） | `ISettingStore<T>`、`TomlSettingStore<T>`、読み込み結果・例外 |
 | ローカライズ | リソース（`Resources.resx`）、言語切り替えUI、通知文言 | `LocalizationManager`、`LocExtension`、言語パックの検証 |
 | ダイアログ・ウィンドウ | 文言の差し替え（`RegisterDialogTexts`） | `DialogService`、`WindowService`、`GenericDialog`、Progress表示 |
 

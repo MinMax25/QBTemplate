@@ -1,7 +1,7 @@
 # QBTemplate
 
-更新者：Antigravity
-最終更新日時：2026-11-28 13:23
+更新者：ClaudeC
+最終更新日時：2026-12-01 12:14
 
 [![.NET](https://img.shields.io/badge/.NET-10.0-blueviolet)](https://dotnet.microsoft.com/)
 [![Avalonia UI](https://img.shields.io/badge/Avalonia%20UI-12.2.0-purple)](https://avaloniaui.net/)
@@ -35,6 +35,13 @@ dotnet test -c Release
 Privateリポジトリのcloneには、それぞれへのアクセス権とGitHub認証が必要です。ProjectReferenceはパッケージの配布・復元方法が確定するまで維持しています。ローカルで作成される `Setting.toml` や認証情報はコミットしないでください。
 
 テストは xUnit.net v3 を使用します。リポジトリルートの global.json が dotnet test のランナーを Microsoft.Testing.Platform に設定するため、上記のように QBTemplate ディレクトリ内で実行してください。Visual Studio では QBTemplate.sln を開いてテスト エクスプローラーから実行できます。
+
+設定項目を変更する場合だけ、生成ツールのためにPython 3.11以上が必要です（ビルド・テスト・実行には不要）。項目は `QBTemplate/Models/SettingDefinitions.toml` に定義し、リポジトリのルートで次を実行して `*.g.cs` を生成します。詳細は [docs/Settings.md](docs/Settings.md) を参照してください。
+
+```sh
+python tools/settings/generate_settings.py
+python tools/settings/generate_settings.py --check
+```
 
 ## 主な特徴
 
@@ -133,7 +140,7 @@ QBTemplate（C# / Avalonia）を雛形として、新しいアプリのProject�
 
 - QBTemplate自体は変更しません。
 - 指定されたProjectPathの末尾を新Project名として使用します。
-- アプリ本体ソース資産と `.gitignore` を複写します。
+- アプリ本体ソース資産と `.gitignore`、`.gitattributes`、`tools/settings/` を複写します。
 - `global.json` は、新Projectで xUnit v3（`Microsoft.Testing.Platform`）テストランナーを引き継ぐ場合、または SDK 選択を固定する必要がある場合に複写します（テストプロジェクトを持たない最小構成では不要です）。
 - `.git`、`.vs`、`.claude`、`graphify-out`、`bin`、`obj`、`TestResults` およびその他の環境固有情報・生成物は複写しません。
 - `tests/` は **区分別に選別複写** します。`Demo/`（テンプレート／デモ保守専用テスト）は複写しません。共通基盤テスト（`AssemblyInfo.cs`、`HeadlessTestSession.cs`、`Core/`、`Support/`、`Templates/`）を引き継ぎ、テストプロジェクト名・名前空間・`ProjectReference`・既定ページを新Projectに合わせて調整します。
@@ -146,6 +153,7 @@ QBTemplate（C# / Avalonia）を雛形として、新しいアプリのProject�
 - フォルダ名、ソリューション名、Project名、ルート名前空間、リソースファイル名、コード・設定・文書内のProject識別子を `QBTemplate` から新Project名へ変更します。
 - `InternalsVisibleTo` やテストプロジェクトの参照先・名前空間も新Project名に合わせて更新します。
 - ファイル名・フォルダ名の変更と、ファイル内容の置換を区別して確認します。
+- `Models/SettingDefinitions.toml` の `namespace` を新Project名に変更して `python tools/settings/generate_settings.py` を実行し、`--check` が成功することを確認します。
 - 変更後、複写先のソース資産に意図しない `QBTemplate` の名称や識別子が残っていないことを確認します。
 - 雛形であることを説明するProject README等の記述では、由来を示す名称として `QBTemplate` を使用できます。
 
@@ -159,7 +167,7 @@ QBTemplate（C# / Avalonia）を雛形として、新しいアプリのProject�
 
 - QBTemplateが持つAvalonia（Fluentテーマ）、CommunityToolkit.Mvvm、DI、Navigation（2つの表示領域によるページ切替）、言語・リソース等の既存構成を、新Projectの初期基盤として引き継ぎます。
 - 新Project固有の機能や、未確定の画面・保存形式・外部連携等は、立ち上げ作業へ推測で実装しません。
-- 7つのデモページの雛形画面・ViewModel・関連する登録やリソースは、動作説明用のサンプルです。新Project固有の画面に置き換える際は不要なサンプルを削除し、ShellViewModelのメニュー、Models/Pages.cs、ApplicationHostServiceの起動ページ対応表を更新し、AppSettingsとSettingServiceの既定値を残すページに揃えます。関連リソースとマニュアルも更新します。
+- 7つのデモページの雛形画面・ViewModel・関連する登録やリソースは、動作説明用のサンプルです。新Project固有の画面に置き換える際は不要なサンプルを削除し、ShellViewModelのメニュー、Models/Pages.cs、ApplicationHostServiceの起動ページ対応表を更新し、`Models/SettingDefinitions.toml` の起動ページの初期値を残すページに揃えて生成し直します。関連リソースとマニュアルも更新します。
 - 初期段階で必要な画面が未確定の場合に限り、サンプル画面を一時的に残せます。ただし、QBTemplateのテストやサンプルへの依存を理由に、不要な画面を恒久的に残しません。
 
 ## 検証

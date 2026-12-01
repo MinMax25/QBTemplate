@@ -18,21 +18,9 @@ public partial class SettingService : ObservableObject, ISettingService
 
     private readonly IThemeSelectorService ThemeSelector;
 
-    public const string DefaultLanguage = "en-US";
+    public const string DefaultLanguage = SettingDefaults.Language;
 
     private bool isLoaded;
-
-    [ObservableProperty]
-    private BaseTheme baseTheme = BaseTheme.Dark;
-
-    [ObservableProperty]
-    private string themeColor = "Steel";
-
-    [ObservableProperty]
-    private string language = DefaultLanguage;
-
-    [ObservableProperty]
-    private Pages startUpPage = Pages.TextInput;
 
     #endregion
 
@@ -92,10 +80,8 @@ public partial class SettingService : ObservableObject, ISettingService
             language = NormalizeLanguageCode(language);
         }
 
-        BaseTheme = settings.BaseTheme;
-        ThemeColor = settings.ThemeColor;
-        Language = language;
-        StartUpPage = settings.StartUpPage;
+        settings.Language = language;
+        settings.CopyTo(this);
 
         ApplyLanguage(Language);
 
@@ -181,13 +167,8 @@ public partial class SettingService : ObservableObject, ISettingService
             return;
         }
 
-        var settings = new AppSettings
-        {
-            BaseTheme = BaseTheme,
-            ThemeColor = ThemeColor,
-            Language = Language,
-            StartUpPage = StartUpPage
-        };
+        var settings = new AppSettings();
+        this.CopyTo(settings);
 
         SettingStore.Save(settings);
     }

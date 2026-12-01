@@ -1,0 +1,31 @@
+# 設定項目の定義。変更後は tools/settings/generate_settings.py を実行して *.g.cs を作り直す。
+# setting の記述順が、転記と保存ファイルの項目順になる。
+#   name      : プロパティ名(大文字で始める)
+#   type      : C#の型
+#   default   : 初期値のC#の定数式
+#   converter : TOMLの変換器(省略可)
+schema = 1
+namespace = "QBTemplate"
+usings = ["libQBAvalonia.Enums"]
+
+[[setting]]
+name = "BaseTheme"
+type = "BaseTheme"
+default = "BaseTheme.Dark"
+converter = "EnumTomlConverter<BaseTheme>"
+
+[[setting]]
+name = "ThemeColor"
+type = "string"
+default = '"Steel"'
+
+[[setting]]
+name = "Language"
+type = "string"
+default = '"en-US"'
+
+[[setting]]
+name = "StartUpPage"
+type = "Pages"
+default = "Pages.TextInput"
+converter = "EnumTomlConverter<Pages>"

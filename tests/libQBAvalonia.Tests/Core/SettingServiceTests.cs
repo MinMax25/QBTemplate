@@ -198,6 +198,58 @@ public sealed class SettingServiceTests : IDisposable
         Assert.Equal(Pages.Layout, reloaded.StartUpPage);
     }
 
+    // 設定コード生成を導入する前の版が保存した内容。キー、値、順序の互換を確認する固定データ
+    private const string SavedDefaults =
+        "BaseTheme = \"Dark\"\nThemeColor = \"Steel\"\nLanguage = \"en-US\"\nStartUpPage = \"TextInput\"\n";
+
+    private const string SavedChanges =
+        "BaseTheme = \"Light\"\nThemeColor = \"Orange \\\"quoted\\\"\"\nLanguage = \"ja-JP\"\nStartUpPage = \"Layout\"\n";
+
+    [Fact]
+    public void Save_WithoutAFile_WritesTheSameDefaultsAsBefore()
+    {
+        var service = CreateService();
+        service.Load();
+
+        service.Save();
+
+        Assert.Equal(SavedDefaults, File.ReadAllText(SettingPath));
+    }
+
+    [Fact]
+    public void LoadAndSave_OfAnExistingFile_KeepsKeysValuesAndOrder()
+    {
+        File.WriteAllText(SettingPath, SavedChanges);
+        var service = CreateService();
+        service.Load();
+
+        Assert.Equal(BaseTheme.Light, service.BaseTheme);
+        Assert.Equal("Orange \"quoted\"", service.ThemeColor);
+        Assert.Equal("ja-JP", service.Language);
+        Assert.Equal(Pages.Layout, service.StartUpPage);
+
+        service.Save();
+
+        Assert.Equal(SavedChanges, File.ReadAllText(SettingPath));
+    }
+
+    [Fact]
+    public void ChangingEachSetting_RaisesPropertyChangedForThatSetting()
+    {
+        var service = CreateService();
+        var changed = new List<string?>();
+        service.PropertyChanged += (_, e) => changed.Add(e.PropertyName);
+
+        service.BaseTheme = BaseTheme.Light;
+        service.ThemeColor = "Orange";
+        service.Language = "ja-JP";
+        service.StartUpPage = Pages.Layout;
+
+        Assert.Equal(
+            [nameof(service.BaseTheme), nameof(service.ThemeColor), nameof(service.Language), nameof(service.StartUpPage)],
+            changed);
+    }
+
     [Fact]
     public void InitialLanguage_DoesNotDependOnTheOsUiCulture_BeforeSettingsAreLoaded()
     {

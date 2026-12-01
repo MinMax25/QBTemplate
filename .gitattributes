@@ -1,0 +1,4 @@
+# 設定コード生成の入力と出力は、OSやcore.autocrlfの設定によらず作業ツリーの改行を固定する
+**/Models/SettingDefinitions.toml text eol=lf
+tools/settings/*.py text eol=lf
+*.g.cs text eol=crlf
