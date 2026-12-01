@@ -1,20 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-  <data name="Title_Page1" xml:space="preserve">
-    <value>仪表盘</value>
-  </data>
-  <data name="Title_Page2" xml:space="preserve">
-    <value>编辑器</value>
-  </data>
-  <data name="Title_Page3" xml:space="preserve">
-    <value>库</value>
-  </data>
-  <data name="Title_Page4" xml:space="preserve">
-    <value>预览</value>
-  </data>
-  <data name="Title_Page5" xml:space="preserve">
-    <value>关于</value>
-  </data>
   <data name="MenuHelpAboutCaption" xml:space="preserve">
     <value>关于 {0}</value>
   </data>
@@ -89,5 +74,341 @@
   </data>
   <data name="LanguagePacks" xml:space="preserve">
     <value>语言包</value>
+  </data>
+  <data name="Title_TextInput" xml:space="preserve">
+    <value>文本输入</value>
+  </data>
+  <data name="Title_Collections" xml:space="preserve">
+    <value>集合</value>
+  </data>
+  <data name="Title_Dialogs" xml:space="preserve">
+    <value>对话框</value>
+  </data>
+  <data name="Title_Progress" xml:space="preserve">
+    <value>进度</value>
+  </data>
+  <data name="Title_Layout" xml:space="preserve">
+    <value>布局</value>
+  </data>
+  <data name="Setting_Notice_LanguageInvalid" xml:space="preserve">
+    <value>保存的语言设置“{0}”无效，因此使用英语 (en-US)。其他设置未更改。</value>
+  </data>
+  <data name="Language_Notice_LanguageUnavailable" xml:space="preserve">
+    <value>保存的语言“{0}”不可用，因此使用英语 (en-US)。其他设置未更改。</value>
+  </data>
+  <data name="Language_Notice_LanguagePackDisabled" xml:space="preserve">
+    <value>保存的语言“{0}”来自无法加载的语言包，因此使用英语 (en-US)。其他设置未更改。</value>
+  </data>
+  <data name="Language_Notice_PackErrors" xml:space="preserve">
+    <value>部分语言包无效，未加载。应用程序已正常启动。文件未被修改，请检查并修正。</value>
+  </data>
+  <data name="Alert_AlreadyRunning" xml:space="preserve">
+    <value>应用程序已在运行。</value>
+  </data>
+  <data name="Sample_Group_TextInput" xml:space="preserve">
+    <value>文本输入</value>
+  </data>
+  <data name="Sample_Group_Selection" xml:space="preserve">
+    <value>选择</value>
+  </data>
+  <data name="Sample_Group_Buttons" xml:space="preserve">
+    <value>按钮</value>
+  </data>
+  <data name="Sample_Name" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="Sample_NameWatermark" xml:space="preserve">
+    <value>请输入名称</value>
+  </data>
+  <data name="Sample_FilePath" xml:space="preserve">
+    <value>文件</value>
+  </data>
+  <data name="Sample_Page" xml:space="preserve">
+    <value>页面</value>
+  </data>
+  <data name="Sample_EnableOption" xml:space="preserve">
+    <value>启用选项</value>
+  </data>
+  <data name="Sample_OptionDetail" xml:space="preserve">
+    <value>选项详情</value>
+  </data>
+  <data name="Sample_SortAscending" xml:space="preserve">
+    <value>升序</value>
+  </data>
+  <data name="Sample_SortDescending" xml:space="preserve">
+    <value>降序</value>
+  </data>
+  <data name="Sample_Volume" xml:space="preserve">
+    <value>音量</value>
+  </data>
+  <data name="Sample_Group_List" xml:space="preserve">
+    <value>列表</value>
+  </data>
+  <data name="Sample_FilterWatermark" xml:space="preserve">
+    <value>按名称筛选</value>
+  </data>
+  <data name="Sample_Id" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="Sample_IsActive" xml:space="preserve">
+    <value>启用</value>
+  </data>
+  <data name="Sample_ExpandAll" xml:space="preserve">
+    <value>全部展开</value>
+  </data>
+  <data name="Sample_ShrinkAll" xml:space="preserve">
+    <value>全部折叠</value>
+  </data>
+  <data name="Sample_Add" xml:space="preserve">
+    <value>添加</value>
+  </data>
+  <data name="Sample_Delete" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="Sample_Group_MessageDialog" xml:space="preserve">
+    <value>消息对话框</value>
+  </data>
+  <data name="Sample_Group_FileDialog" xml:space="preserve">
+    <value>文件对话框</value>
+  </data>
+  <data name="Sample_Result" xml:space="preserve">
+    <value>结果</value>
+  </data>
+  <data name="Sample_MessageText" xml:space="preserve">
+    <value>这是一条示例消息。</value>
+  </data>
+  <data name="Sample_Alert" xml:space="preserve">
+    <value>提醒</value>
+  </data>
+  <data name="Sample_SelectFolder" xml:space="preserve">
+    <value>选择文件夹</value>
+  </data>
+  <data name="Sample_Group_Async" xml:space="preserve">
+    <value>异步处理</value>
+  </data>
+  <data name="Sample_StepCount" xml:space="preserve">
+    <value>步骤数</value>
+  </data>
+  <data name="Sample_Run" xml:space="preserve">
+    <value>运行</value>
+  </data>
+  <data name="Sample_Status_Idle" xml:space="preserve">
+    <value>就绪</value>
+  </data>
+  <data name="Sample_Status_Running" xml:space="preserve">
+    <value>运行中...</value>
+  </data>
+  <data name="Sample_Status_Completed" xml:space="preserve">
+    <value>已完成</value>
+  </data>
+  <data name="Sample_Status_Canceled" xml:space="preserve">
+    <value>已取消</value>
+  </data>
+  <data name="Sample_Group_Expander" xml:space="preserve">
+    <value>折叠面板</value>
+  </data>
+  <data name="Sample_Group_Tile" xml:space="preserve">
+    <value>磁贴</value>
+  </data>
+  <data name="Sample_Group_Tab" xml:space="preserve">
+    <value>选项卡</value>
+  </data>
+  <data name="Sample_Details" xml:space="preserve">
+    <value>详细信息</value>
+  </data>
+  <data name="Sample_ContentText" xml:space="preserve">
+    <value>示例内容。</value>
+  </data>
+  <data name="Sample_Tile" xml:space="preserve">
+    <value>磁贴</value>
+  </data>
+  <data name="Sample_Tab1" xml:space="preserve">
+    <value>选项卡 1</value>
+  </data>
+  <data name="Sample_Tab2" xml:space="preserve">
+    <value>选项卡 2</value>
+  </data>
+  <data name="Sample_OverlayProgress" xml:space="preserve">
+    <value>遮罩层进度</value>
+  </data>
+  <data name="Sample_ModalProgress" xml:space="preserve">
+    <value>模态进度</value>
+  </data>
+  <data name="Sample_Indeterminate" xml:space="preserve">
+    <value>不确定</value>
+  </data>
+  <data name="Sample_Determinate" xml:space="preserve">
+    <value>确定进度</value>
+  </data>
+  <data name="Sample_ProgressMessage" xml:space="preserve">
+    <value>正在处理…</value>
+  </data>
+  <data name="Sample_ProgressSubMessage" xml:space="preserve">
+    <value>工作中…</value>
+  </data>
+  <data name="Sample_Cancelling" xml:space="preserve">
+    <value>正在取消…</value>
+  </data>
+  <data name="Title_Selection" xml:space="preserve">
+    <value>选择</value>
+  </data>
+  <data name="Title_Buttons" xml:space="preserve">
+    <value>按钮</value>
+  </data>
+  <data name="Sample_Notes" xml:space="preserve">
+    <value>备注</value>
+  </data>
+  <data name="Sample_Quantity" xml:space="preserve">
+    <value>数量</value>
+  </data>
+  <data name="Sample_RequiredName" xml:space="preserve">
+    <value>请输入名称。</value>
+  </data>
+  <data name="Sample_Count" xml:space="preserve">
+    <value>递增</value>
+  </data>
+  <data name="Sample_CommandHint" xml:space="preserve">
+    <value>启用切换按钮即可递增计数。计数大于零时可以使用清除。</value>
+  </data>
+  <data name="Sample_UnsavedTitle" xml:space="preserve">
+    <value>未保存的更改</value>
+  </data>
+  <data name="Sample_UnsavedMessage" xml:space="preserve">
+    <value>关闭前是否保存更改？</value>
+  </data>
+  <data name="Sample_SaveChanges" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="Sample_DiscardChanges" xml:space="preserve">
+    <value>不保存</value>
+  </data>
+  <data name="Sample_CustomDialog" xml:space="preserve">
+    <value>自定义对话框</value>
+  </data>
+  <data name="Setting_StartUpPage" xml:space="preserve">
+    <value>起始页</value>
+  </data>
+  <data name="Sample_Group_Splitter" xml:space="preserve">
+    <value>可调整大小的窗格</value>
+  </data>
+  <data name="Sample_CollectionsHint" xml:space="preserve">
+    <value>选择一个项目或在表格中编辑。单击列标题可在每个组内排序。</value>
+  </data>
+  <data name="Sample_ClearSelection" xml:space="preserve">
+    <value>清除选择</value>
+  </data>
+  <data name="Sample_SelectOption" xml:space="preserve">
+    <value>请选择一个选项</value>
+  </data>
+  <data name="Sample_Color" xml:space="preserve">
+    <value>颜色</value>
+  </data>
+  <data name="Sample_Rows" xml:space="preserve">
+    <value>行</value>
+  </data>
+  <data name="Sample_Selected" xml:space="preserve">
+    <value>已选择</value>
+  </data>
+  <data name="Error_OpenDocumentFailed" xml:space="preserve">
+    <value>无法打开文档。请确认已配置默认浏览器或查看器。</value>
+  </data>
+  <data name="Setting_Notice_FileInvalidStarted" xml:space="preserve">
+    <value>设置文件无效，应用程序已使用默认设置启动。原文件已备份。</value>
+  </data>
+  <data name="Setting_Error_ReadDenied" xml:space="preserve">
+    <value>访问设置文件被拒绝，应用程序无法启动。文件未被修改。
+请检查文件及其文件夹的权限，然后重新启动应用程序。</value>
+  </data>
+  <data name="Setting_Error_BackupDenied" xml:space="preserve">
+    <value>设置文件无效，且备份时访问被拒绝，应用程序无法启动。文件未被修改。
+请检查设置文件夹的权限，然后重新启动应用程序。</value>
+  </data>
+  <data name="Setting_Notice_LastSaveFailed" xml:space="preserve">
+    <value>上次关闭应用程序时无法保存设置。之前的设置文件未被修改。
+
+日期和时间:
+{0}
+
+原因:
+{1}</value>
+  </data>
+  <data name="Setting_Notice_SaveRecordUnreadable" xml:space="preserve">
+    <value>无法读取设置保存失败的记录。</value>
+  </data>
+  <data name="Language_Notice_PackErrorDetail" xml:space="preserve">
+    <value>语言: {0}
+原因: {1}</value>
+  </data>
+  <data name="Notice_Path_SettingFile" xml:space="preserve">
+    <value>设置文件</value>
+  </data>
+  <data name="Notice_Path_SettingBackup" xml:space="preserve">
+    <value>原文件备份</value>
+  </data>
+  <data name="Notice_Path_SaveRecord" xml:space="preserve">
+    <value>保存失败记录文件</value>
+  </data>
+  <data name="Notice_Path_SaveRecordBackup" xml:space="preserve">
+    <value>原记录备份</value>
+  </data>
+  <data name="Notice_Path_LanguagePack" xml:space="preserve">
+    <value>语言包 ({0})</value>
+  </data>
+  <data name="About_License" xml:space="preserve">
+    <value>许可证</value>
+  </data>
+  <data name="About_Version" xml:space="preserve">
+    <value>版本 {0}</value>
+  </data>
+  <data name="Setting_Theme" xml:space="preserve">
+    <value>主题</value>
+  </data>
+  <data name="Setting_ThemeLight" xml:space="preserve">
+    <value>浅色</value>
+  </data>
+  <data name="Setting_ThemeDark" xml:space="preserve">
+    <value>深色</value>
+  </data>
+  <data name="Setting_Color_Steel" xml:space="preserve">
+    <value>钢色</value>
+  </data>
+  <data name="Setting_Color_Blue" xml:space="preserve">
+    <value>蓝色</value>
+  </data>
+  <data name="Setting_Color_Cyan" xml:space="preserve">
+    <value>青色</value>
+  </data>
+  <data name="Setting_Color_Teal" xml:space="preserve">
+    <value>蓝绿色</value>
+  </data>
+  <data name="Setting_Color_Green" xml:space="preserve">
+    <value>绿色</value>
+  </data>
+  <data name="Setting_Color_Lime" xml:space="preserve">
+    <value>黄绿色</value>
+  </data>
+  <data name="Setting_Color_Yellow" xml:space="preserve">
+    <value>黄色</value>
+  </data>
+  <data name="Setting_Color_Orange" xml:space="preserve">
+    <value>橙色</value>
+  </data>
+  <data name="Setting_Color_Red" xml:space="preserve">
+    <value>红色</value>
+  </data>
+  <data name="Setting_Color_Pink" xml:space="preserve">
+    <value>粉色</value>
+  </data>
+  <data name="Setting_Color_Purple" xml:space="preserve">
+    <value>紫色</value>
+  </data>
+  <data name="Setting_Color_Indigo" xml:space="preserve">
+    <value>靛蓝色</value>
+  </data>
+  <data name="Sample_ListBoxHeader" xml:space="preserve">
+    <value>ListBox 示例</value>
+  </data>
+  <data name="Sample_DataGridHeader" xml:space="preserve">
+    <value>DataGrid 示例</value>
   </data>
 </root>

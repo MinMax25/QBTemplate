@@ -1,5 +1,11 @@
 # QBTemplate language packs
 
+Only English (`en-US`) and Japanese (`ja-JP`) are officially supported. The other
+language packs in the `LanguagePacks` folder of the source repository (`de-DE`,
+`es-ES`, `fr-FR`, `ko-KR`, `pt-BR`, `zh-CN`, `zh-TW`) are samples produced with AI
+translation. Their translation quality and completeness are not guaranteed. Any
+missing string is shown in English.
+
 Create one directory per culture code under this directory, for example:
 
 ```text

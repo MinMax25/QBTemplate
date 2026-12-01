@@ -1,20 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-  <data name="Title_Page1" xml:space="preserve">
-    <value>Tableau de bord</value>
-  </data>
-  <data name="Title_Page2" xml:space="preserve">
-    <value>Éditeur</value>
-  </data>
-  <data name="Title_Page3" xml:space="preserve">
-    <value>Bibliothèque</value>
-  </data>
-  <data name="Title_Page4" xml:space="preserve">
-    <value>Aperçu</value>
-  </data>
-  <data name="Title_Page5" xml:space="preserve">
-    <value>À propos</value>
-  </data>
   <data name="MenuHelpAboutCaption" xml:space="preserve">
     <value>À propos de {0}</value>
   </data>
@@ -89,5 +74,341 @@
   </data>
   <data name="LanguagePacks" xml:space="preserve">
     <value>Packs de Langue</value>
+  </data>
+  <data name="Title_TextInput" xml:space="preserve">
+    <value>Saisie de texte</value>
+  </data>
+  <data name="Title_Collections" xml:space="preserve">
+    <value>Collections</value>
+  </data>
+  <data name="Title_Dialogs" xml:space="preserve">
+    <value>Boîtes de dialogue</value>
+  </data>
+  <data name="Title_Progress" xml:space="preserve">
+    <value>Progression</value>
+  </data>
+  <data name="Title_Layout" xml:space="preserve">
+    <value>Disposition</value>
+  </data>
+  <data name="Setting_Notice_LanguageInvalid" xml:space="preserve">
+    <value>Le paramètre de langue enregistré « {0} » n'est pas valide ; l'anglais (en-US) est utilisé. Les autres paramètres n'ont pas été modifiés.</value>
+  </data>
+  <data name="Language_Notice_LanguageUnavailable" xml:space="preserve">
+    <value>La langue enregistrée « {0} » n'est pas disponible ; l'anglais (en-US) est utilisé. Les autres paramètres n'ont pas été modifiés.</value>
+  </data>
+  <data name="Language_Notice_LanguagePackDisabled" xml:space="preserve">
+    <value>La langue enregistrée « {0} » provient d'un pack de langue qui n'a pas pu être chargé ; l'anglais (en-US) est utilisé. Les autres paramètres n'ont pas été modifiés.</value>
+  </data>
+  <data name="Language_Notice_PackErrors" xml:space="preserve">
+    <value>Certains packs de langue n'étaient pas valides et n'ont pas été chargés. L'application a démarré normalement. Les fichiers n'ont pas été modifiés ; veuillez les vérifier et les corriger.</value>
+  </data>
+  <data name="Alert_AlreadyRunning" xml:space="preserve">
+    <value>L'application est déjà en cours d'exécution.</value>
+  </data>
+  <data name="Sample_Group_TextInput" xml:space="preserve">
+    <value>Saisie de texte</value>
+  </data>
+  <data name="Sample_Group_Selection" xml:space="preserve">
+    <value>Sélection</value>
+  </data>
+  <data name="Sample_Group_Buttons" xml:space="preserve">
+    <value>Boutons</value>
+  </data>
+  <data name="Sample_Name" xml:space="preserve">
+    <value>Nom</value>
+  </data>
+  <data name="Sample_NameWatermark" xml:space="preserve">
+    <value>Saisissez un nom</value>
+  </data>
+  <data name="Sample_FilePath" xml:space="preserve">
+    <value>Fichier</value>
+  </data>
+  <data name="Sample_Page" xml:space="preserve">
+    <value>Page</value>
+  </data>
+  <data name="Sample_EnableOption" xml:space="preserve">
+    <value>Activer l'option</value>
+  </data>
+  <data name="Sample_OptionDetail" xml:space="preserve">
+    <value>Détail de l'option</value>
+  </data>
+  <data name="Sample_SortAscending" xml:space="preserve">
+    <value>Croissant</value>
+  </data>
+  <data name="Sample_SortDescending" xml:space="preserve">
+    <value>Décroissant</value>
+  </data>
+  <data name="Sample_Volume" xml:space="preserve">
+    <value>Volume</value>
+  </data>
+  <data name="Sample_Group_List" xml:space="preserve">
+    <value>Liste</value>
+  </data>
+  <data name="Sample_FilterWatermark" xml:space="preserve">
+    <value>Filtrer par nom</value>
+  </data>
+  <data name="Sample_Id" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="Sample_IsActive" xml:space="preserve">
+    <value>Actif</value>
+  </data>
+  <data name="Sample_ExpandAll" xml:space="preserve">
+    <value>Tout développer</value>
+  </data>
+  <data name="Sample_ShrinkAll" xml:space="preserve">
+    <value>Tout réduire</value>
+  </data>
+  <data name="Sample_Add" xml:space="preserve">
+    <value>Ajouter</value>
+  </data>
+  <data name="Sample_Delete" xml:space="preserve">
+    <value>Supprimer</value>
+  </data>
+  <data name="Sample_Group_MessageDialog" xml:space="preserve">
+    <value>Boîtes de message</value>
+  </data>
+  <data name="Sample_Group_FileDialog" xml:space="preserve">
+    <value>Boîtes de dialogue de fichiers</value>
+  </data>
+  <data name="Sample_Result" xml:space="preserve">
+    <value>Résultat</value>
+  </data>
+  <data name="Sample_MessageText" xml:space="preserve">
+    <value>Ceci est un exemple de message.</value>
+  </data>
+  <data name="Sample_Alert" xml:space="preserve">
+    <value>Alerte</value>
+  </data>
+  <data name="Sample_SelectFolder" xml:space="preserve">
+    <value>Sélectionner un dossier</value>
+  </data>
+  <data name="Sample_Group_Async" xml:space="preserve">
+    <value>Traitement asynchrone</value>
+  </data>
+  <data name="Sample_StepCount" xml:space="preserve">
+    <value>Étapes</value>
+  </data>
+  <data name="Sample_Run" xml:space="preserve">
+    <value>Exécuter</value>
+  </data>
+  <data name="Sample_Status_Idle" xml:space="preserve">
+    <value>Prêt</value>
+  </data>
+  <data name="Sample_Status_Running" xml:space="preserve">
+    <value>Exécution en cours...</value>
+  </data>
+  <data name="Sample_Status_Completed" xml:space="preserve">
+    <value>Terminé</value>
+  </data>
+  <data name="Sample_Status_Canceled" xml:space="preserve">
+    <value>Annulé</value>
+  </data>
+  <data name="Sample_Group_Expander" xml:space="preserve">
+    <value>Panneau extensible</value>
+  </data>
+  <data name="Sample_Group_Tile" xml:space="preserve">
+    <value>Vignette</value>
+  </data>
+  <data name="Sample_Group_Tab" xml:space="preserve">
+    <value>Onglet</value>
+  </data>
+  <data name="Sample_Details" xml:space="preserve">
+    <value>Détails</value>
+  </data>
+  <data name="Sample_ContentText" xml:space="preserve">
+    <value>Contenu d'exemple.</value>
+  </data>
+  <data name="Sample_Tile" xml:space="preserve">
+    <value>Vignette</value>
+  </data>
+  <data name="Sample_Tab1" xml:space="preserve">
+    <value>Onglet 1</value>
+  </data>
+  <data name="Sample_Tab2" xml:space="preserve">
+    <value>Onglet 2</value>
+  </data>
+  <data name="Sample_OverlayProgress" xml:space="preserve">
+    <value>Progression en superposition</value>
+  </data>
+  <data name="Sample_ModalProgress" xml:space="preserve">
+    <value>Progression modale</value>
+  </data>
+  <data name="Sample_Indeterminate" xml:space="preserve">
+    <value>Indéterminé</value>
+  </data>
+  <data name="Sample_Determinate" xml:space="preserve">
+    <value>Déterminé</value>
+  </data>
+  <data name="Sample_ProgressMessage" xml:space="preserve">
+    <value>Traitement en cours…</value>
+  </data>
+  <data name="Sample_ProgressSubMessage" xml:space="preserve">
+    <value>En cours…</value>
+  </data>
+  <data name="Sample_Cancelling" xml:space="preserve">
+    <value>Annulation…</value>
+  </data>
+  <data name="Title_Selection" xml:space="preserve">
+    <value>Sélection</value>
+  </data>
+  <data name="Title_Buttons" xml:space="preserve">
+    <value>Boutons</value>
+  </data>
+  <data name="Sample_Notes" xml:space="preserve">
+    <value>Notes</value>
+  </data>
+  <data name="Sample_Quantity" xml:space="preserve">
+    <value>Quantité</value>
+  </data>
+  <data name="Sample_RequiredName" xml:space="preserve">
+    <value>Saisissez un nom.</value>
+  </data>
+  <data name="Sample_Count" xml:space="preserve">
+    <value>Incrémenter</value>
+  </data>
+  <data name="Sample_CommandHint" xml:space="preserve">
+    <value>Activez le bouton bascule pour incrémenter le compteur. « Effacer » est disponible lorsque le compteur est supérieur à zéro.</value>
+  </data>
+  <data name="Sample_UnsavedTitle" xml:space="preserve">
+    <value>Modifications non enregistrées</value>
+  </data>
+  <data name="Sample_UnsavedMessage" xml:space="preserve">
+    <value>Voulez-vous enregistrer les modifications avant de fermer ?</value>
+  </data>
+  <data name="Sample_SaveChanges" xml:space="preserve">
+    <value>Enregistrer</value>
+  </data>
+  <data name="Sample_DiscardChanges" xml:space="preserve">
+    <value>Ne pas enregistrer</value>
+  </data>
+  <data name="Sample_CustomDialog" xml:space="preserve">
+    <value>Boîte de dialogue personnalisée</value>
+  </data>
+  <data name="Setting_StartUpPage" xml:space="preserve">
+    <value>Page de démarrage</value>
+  </data>
+  <data name="Sample_Group_Splitter" xml:space="preserve">
+    <value>Volets redimensionnables</value>
+  </data>
+  <data name="Sample_CollectionsHint" xml:space="preserve">
+    <value>Sélectionnez un élément ou modifiez-le dans la grille. Cliquez sur un en-tête de colonne pour trier au sein de chaque groupe.</value>
+  </data>
+  <data name="Sample_ClearSelection" xml:space="preserve">
+    <value>Effacer la sélection</value>
+  </data>
+  <data name="Sample_SelectOption" xml:space="preserve">
+    <value>Sélectionnez une option</value>
+  </data>
+  <data name="Sample_Color" xml:space="preserve">
+    <value>Couleur</value>
+  </data>
+  <data name="Sample_Rows" xml:space="preserve">
+    <value>Lignes</value>
+  </data>
+  <data name="Sample_Selected" xml:space="preserve">
+    <value>Sélection</value>
+  </data>
+  <data name="Error_OpenDocumentFailed" xml:space="preserve">
+    <value>Impossible d'ouvrir la documentation. Vérifiez qu'un navigateur ou une visionneuse par défaut est configuré.</value>
+  </data>
+  <data name="Setting_Notice_FileInvalidStarted" xml:space="preserve">
+    <value>Le fichier de paramètres n'était pas valide ; l'application a démarré avec les paramètres par défaut. Le fichier d'origine a été sauvegardé.</value>
+  </data>
+  <data name="Setting_Error_ReadDenied" xml:space="preserve">
+    <value>L'accès au fichier de paramètres a été refusé ; l'application ne peut pas démarrer. Le fichier n'a pas été modifié.
+Vérifiez les autorisations du fichier et de son dossier, puis redémarrez l'application.</value>
+  </data>
+  <data name="Setting_Error_BackupDenied" xml:space="preserve">
+    <value>Le fichier de paramètres n'est pas valide et l'accès a été refusé lors de sa sauvegarde ; l'application ne peut pas démarrer. Le fichier n'a pas été modifié.
+Vérifiez les autorisations du dossier des paramètres, puis redémarrez l'application.</value>
+  </data>
+  <data name="Setting_Notice_LastSaveFailed" xml:space="preserve">
+    <value>Les paramètres n'ont pas pu être enregistrés lors de la dernière fermeture de l'application. Le fichier de paramètres précédent n'a pas été modifié.
+
+Date et heure :
+{0}
+
+Motif :
+{1}</value>
+  </data>
+  <data name="Setting_Notice_SaveRecordUnreadable" xml:space="preserve">
+    <value>Impossible de lire l'enregistrement d'un échec de sauvegarde des paramètres.</value>
+  </data>
+  <data name="Language_Notice_PackErrorDetail" xml:space="preserve">
+    <value>Langue : {0}
+Cause : {1}</value>
+  </data>
+  <data name="Notice_Path_SettingFile" xml:space="preserve">
+    <value>Fichier de paramètres</value>
+  </data>
+  <data name="Notice_Path_SettingBackup" xml:space="preserve">
+    <value>Sauvegarde du fichier d'origine</value>
+  </data>
+  <data name="Notice_Path_SaveRecord" xml:space="preserve">
+    <value>Fichier d'enregistrement de l'échec</value>
+  </data>
+  <data name="Notice_Path_SaveRecordBackup" xml:space="preserve">
+    <value>Sauvegarde de l'enregistrement d'origine</value>
+  </data>
+  <data name="Notice_Path_LanguagePack" xml:space="preserve">
+    <value>Pack de langue ({0})</value>
+  </data>
+  <data name="About_License" xml:space="preserve">
+    <value>Licence</value>
+  </data>
+  <data name="About_Version" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="Setting_Theme" xml:space="preserve">
+    <value>Thème</value>
+  </data>
+  <data name="Setting_ThemeLight" xml:space="preserve">
+    <value>Clair</value>
+  </data>
+  <data name="Setting_ThemeDark" xml:space="preserve">
+    <value>Sombre</value>
+  </data>
+  <data name="Setting_Color_Steel" xml:space="preserve">
+    <value>Acier</value>
+  </data>
+  <data name="Setting_Color_Blue" xml:space="preserve">
+    <value>Bleu</value>
+  </data>
+  <data name="Setting_Color_Cyan" xml:space="preserve">
+    <value>Cyan</value>
+  </data>
+  <data name="Setting_Color_Teal" xml:space="preserve">
+    <value>Sarcelle</value>
+  </data>
+  <data name="Setting_Color_Green" xml:space="preserve">
+    <value>Vert</value>
+  </data>
+  <data name="Setting_Color_Lime" xml:space="preserve">
+    <value>Citron vert</value>
+  </data>
+  <data name="Setting_Color_Yellow" xml:space="preserve">
+    <value>Jaune</value>
+  </data>
+  <data name="Setting_Color_Orange" xml:space="preserve">
+    <value>Orange</value>
+  </data>
+  <data name="Setting_Color_Red" xml:space="preserve">
+    <value>Rouge</value>
+  </data>
+  <data name="Setting_Color_Pink" xml:space="preserve">
+    <value>Rose</value>
+  </data>
+  <data name="Setting_Color_Purple" xml:space="preserve">
+    <value>Violet</value>
+  </data>
+  <data name="Setting_Color_Indigo" xml:space="preserve">
+    <value>Indigo</value>
+  </data>
+  <data name="Sample_ListBoxHeader" xml:space="preserve">
+    <value>Exemple de ListBox</value>
+  </data>
+  <data name="Sample_DataGridHeader" xml:space="preserve">
+    <value>Exemple de DataGrid</value>
   </data>
 </root>

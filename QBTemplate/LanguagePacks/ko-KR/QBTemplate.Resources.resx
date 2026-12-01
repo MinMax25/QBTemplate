@@ -1,20 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-  <data name="Title_Page1" xml:space="preserve">
-    <value>대시보드</value>
-  </data>
-  <data name="Title_Page2" xml:space="preserve">
-    <value>편집기</value>
-  </data>
-  <data name="Title_Page3" xml:space="preserve">
-    <value>라이브러리</value>
-  </data>
-  <data name="Title_Page4" xml:space="preserve">
-    <value>미리보기</value>
-  </data>
-  <data name="Title_Page5" xml:space="preserve">
-    <value>정보</value>
-  </data>
   <data name="MenuHelpAboutCaption" xml:space="preserve">
     <value>{0} 정보</value>
   </data>
@@ -89,5 +74,341 @@
   </data>
   <data name="LanguagePacks" xml:space="preserve">
     <value>언어 팩</value>
+  </data>
+  <data name="Title_TextInput" xml:space="preserve">
+    <value>텍스트 입력</value>
+  </data>
+  <data name="Title_Collections" xml:space="preserve">
+    <value>컬렉션</value>
+  </data>
+  <data name="Title_Dialogs" xml:space="preserve">
+    <value>대화 상자</value>
+  </data>
+  <data name="Title_Progress" xml:space="preserve">
+    <value>진행률</value>
+  </data>
+  <data name="Title_Layout" xml:space="preserve">
+    <value>레이아웃</value>
+  </data>
+  <data name="Setting_Notice_LanguageInvalid" xml:space="preserve">
+    <value>저장된 언어 설정 "{0}"이(가) 올바르지 않아 영어(en-US)를 사용합니다. 다른 설정은 변경되지 않았습니다.</value>
+  </data>
+  <data name="Language_Notice_LanguageUnavailable" xml:space="preserve">
+    <value>저장된 언어 "{0}"을(를) 사용할 수 없어 영어(en-US)를 사용합니다. 다른 설정은 변경되지 않았습니다.</value>
+  </data>
+  <data name="Language_Notice_LanguagePackDisabled" xml:space="preserve">
+    <value>저장된 언어 "{0}"의 언어 팩을 불러올 수 없어 영어(en-US)를 사용합니다. 다른 설정은 변경되지 않았습니다.</value>
+  </data>
+  <data name="Language_Notice_PackErrors" xml:space="preserve">
+    <value>일부 언어 팩이 올바르지 않아 불러오지 않았습니다. 애플리케이션은 정상적으로 시작되었습니다. 파일은 변경되지 않았으니 확인하여 수정해 주세요.</value>
+  </data>
+  <data name="Alert_AlreadyRunning" xml:space="preserve">
+    <value>애플리케이션이 이미 실행 중입니다.</value>
+  </data>
+  <data name="Sample_Group_TextInput" xml:space="preserve">
+    <value>텍스트 입력</value>
+  </data>
+  <data name="Sample_Group_Selection" xml:space="preserve">
+    <value>선택</value>
+  </data>
+  <data name="Sample_Group_Buttons" xml:space="preserve">
+    <value>버튼</value>
+  </data>
+  <data name="Sample_Name" xml:space="preserve">
+    <value>이름</value>
+  </data>
+  <data name="Sample_NameWatermark" xml:space="preserve">
+    <value>이름을 입력하세요</value>
+  </data>
+  <data name="Sample_FilePath" xml:space="preserve">
+    <value>파일</value>
+  </data>
+  <data name="Sample_Page" xml:space="preserve">
+    <value>페이지</value>
+  </data>
+  <data name="Sample_EnableOption" xml:space="preserve">
+    <value>옵션 사용</value>
+  </data>
+  <data name="Sample_OptionDetail" xml:space="preserve">
+    <value>옵션 상세</value>
+  </data>
+  <data name="Sample_SortAscending" xml:space="preserve">
+    <value>오름차순</value>
+  </data>
+  <data name="Sample_SortDescending" xml:space="preserve">
+    <value>내림차순</value>
+  </data>
+  <data name="Sample_Volume" xml:space="preserve">
+    <value>음량</value>
+  </data>
+  <data name="Sample_Group_List" xml:space="preserve">
+    <value>목록</value>
+  </data>
+  <data name="Sample_FilterWatermark" xml:space="preserve">
+    <value>이름으로 필터</value>
+  </data>
+  <data name="Sample_Id" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="Sample_IsActive" xml:space="preserve">
+    <value>활성</value>
+  </data>
+  <data name="Sample_ExpandAll" xml:space="preserve">
+    <value>모두 펼치기</value>
+  </data>
+  <data name="Sample_ShrinkAll" xml:space="preserve">
+    <value>모두 접기</value>
+  </data>
+  <data name="Sample_Add" xml:space="preserve">
+    <value>추가</value>
+  </data>
+  <data name="Sample_Delete" xml:space="preserve">
+    <value>삭제</value>
+  </data>
+  <data name="Sample_Group_MessageDialog" xml:space="preserve">
+    <value>메시지 대화 상자</value>
+  </data>
+  <data name="Sample_Group_FileDialog" xml:space="preserve">
+    <value>파일 대화 상자</value>
+  </data>
+  <data name="Sample_Result" xml:space="preserve">
+    <value>결과</value>
+  </data>
+  <data name="Sample_MessageText" xml:space="preserve">
+    <value>샘플 메시지입니다.</value>
+  </data>
+  <data name="Sample_Alert" xml:space="preserve">
+    <value>알림</value>
+  </data>
+  <data name="Sample_SelectFolder" xml:space="preserve">
+    <value>폴더 선택</value>
+  </data>
+  <data name="Sample_Group_Async" xml:space="preserve">
+    <value>비동기 처리</value>
+  </data>
+  <data name="Sample_StepCount" xml:space="preserve">
+    <value>단계 수</value>
+  </data>
+  <data name="Sample_Run" xml:space="preserve">
+    <value>실행</value>
+  </data>
+  <data name="Sample_Status_Idle" xml:space="preserve">
+    <value>준비됨</value>
+  </data>
+  <data name="Sample_Status_Running" xml:space="preserve">
+    <value>실행 중...</value>
+  </data>
+  <data name="Sample_Status_Completed" xml:space="preserve">
+    <value>완료</value>
+  </data>
+  <data name="Sample_Status_Canceled" xml:space="preserve">
+    <value>취소됨</value>
+  </data>
+  <data name="Sample_Group_Expander" xml:space="preserve">
+    <value>확장기</value>
+  </data>
+  <data name="Sample_Group_Tile" xml:space="preserve">
+    <value>타일</value>
+  </data>
+  <data name="Sample_Group_Tab" xml:space="preserve">
+    <value>탭</value>
+  </data>
+  <data name="Sample_Details" xml:space="preserve">
+    <value>상세 정보</value>
+  </data>
+  <data name="Sample_ContentText" xml:space="preserve">
+    <value>샘플 내용입니다.</value>
+  </data>
+  <data name="Sample_Tile" xml:space="preserve">
+    <value>타일</value>
+  </data>
+  <data name="Sample_Tab1" xml:space="preserve">
+    <value>탭 1</value>
+  </data>
+  <data name="Sample_Tab2" xml:space="preserve">
+    <value>탭 2</value>
+  </data>
+  <data name="Sample_OverlayProgress" xml:space="preserve">
+    <value>오버레이 진행률</value>
+  </data>
+  <data name="Sample_ModalProgress" xml:space="preserve">
+    <value>모달 진행률</value>
+  </data>
+  <data name="Sample_Indeterminate" xml:space="preserve">
+    <value>불확정</value>
+  </data>
+  <data name="Sample_Determinate" xml:space="preserve">
+    <value>확정</value>
+  </data>
+  <data name="Sample_ProgressMessage" xml:space="preserve">
+    <value>처리 중…</value>
+  </data>
+  <data name="Sample_ProgressSubMessage" xml:space="preserve">
+    <value>작업 중…</value>
+  </data>
+  <data name="Sample_Cancelling" xml:space="preserve">
+    <value>취소하는 중…</value>
+  </data>
+  <data name="Title_Selection" xml:space="preserve">
+    <value>선택</value>
+  </data>
+  <data name="Title_Buttons" xml:space="preserve">
+    <value>버튼</value>
+  </data>
+  <data name="Sample_Notes" xml:space="preserve">
+    <value>메모</value>
+  </data>
+  <data name="Sample_Quantity" xml:space="preserve">
+    <value>수량</value>
+  </data>
+  <data name="Sample_RequiredName" xml:space="preserve">
+    <value>이름을 입력하세요.</value>
+  </data>
+  <data name="Sample_Count" xml:space="preserve">
+    <value>증가</value>
+  </data>
+  <data name="Sample_CommandHint" xml:space="preserve">
+    <value>토글을 켜면 카운트를 늘릴 수 있습니다. 카운트가 0보다 크면 지우기를 사용할 수 있습니다.</value>
+  </data>
+  <data name="Sample_UnsavedTitle" xml:space="preserve">
+    <value>저장하지 않은 변경 내용</value>
+  </data>
+  <data name="Sample_UnsavedMessage" xml:space="preserve">
+    <value>닫기 전에 변경 내용을 저장하시겠습니까?</value>
+  </data>
+  <data name="Sample_SaveChanges" xml:space="preserve">
+    <value>저장</value>
+  </data>
+  <data name="Sample_DiscardChanges" xml:space="preserve">
+    <value>저장 안 함</value>
+  </data>
+  <data name="Sample_CustomDialog" xml:space="preserve">
+    <value>사용자 지정 대화 상자</value>
+  </data>
+  <data name="Setting_StartUpPage" xml:space="preserve">
+    <value>시작 페이지</value>
+  </data>
+  <data name="Sample_Group_Splitter" xml:space="preserve">
+    <value>크기 조절 가능한 창</value>
+  </data>
+  <data name="Sample_CollectionsHint" xml:space="preserve">
+    <value>항목을 선택하거나 표에서 편집하세요. 열 머리글을 클릭하면 각 그룹 안에서 정렬합니다.</value>
+  </data>
+  <data name="Sample_ClearSelection" xml:space="preserve">
+    <value>선택 해제</value>
+  </data>
+  <data name="Sample_SelectOption" xml:space="preserve">
+    <value>옵션을 선택하세요</value>
+  </data>
+  <data name="Sample_Color" xml:space="preserve">
+    <value>색상</value>
+  </data>
+  <data name="Sample_Rows" xml:space="preserve">
+    <value>행</value>
+  </data>
+  <data name="Sample_Selected" xml:space="preserve">
+    <value>선택됨</value>
+  </data>
+  <data name="Error_OpenDocumentFailed" xml:space="preserve">
+    <value>문서를 열 수 없습니다. 기본 브라우저나 뷰어가 설정되어 있는지 확인하세요.</value>
+  </data>
+  <data name="Setting_Notice_FileInvalidStarted" xml:space="preserve">
+    <value>설정 파일이 올바르지 않아 기본 설정으로 시작했습니다. 원본 파일은 백업으로 저장했습니다.</value>
+  </data>
+  <data name="Setting_Error_ReadDenied" xml:space="preserve">
+    <value>설정 파일에 대한 접근이 거부되어 애플리케이션을 시작할 수 없습니다. 파일은 변경되지 않았습니다.
+파일과 폴더의 권한을 확인한 후 애플리케이션을 다시 시작하세요.</value>
+  </data>
+  <data name="Setting_Error_BackupDenied" xml:space="preserve">
+    <value>설정 파일이 올바르지 않으며 백업하는 중에 접근이 거부되어 애플리케이션을 시작할 수 없습니다. 파일은 변경되지 않았습니다.
+설정 폴더의 권한을 확인한 후 애플리케이션을 다시 시작하세요.</value>
+  </data>
+  <data name="Setting_Notice_LastSaveFailed" xml:space="preserve">
+    <value>마지막으로 애플리케이션을 종료할 때 설정을 저장하지 못했습니다. 이전 설정 파일은 변경되지 않았습니다.
+
+날짜 및 시간:
+{0}
+
+원인:
+{1}</value>
+  </data>
+  <data name="Setting_Notice_SaveRecordUnreadable" xml:space="preserve">
+    <value>설정 저장 실패 기록을 읽을 수 없습니다.</value>
+  </data>
+  <data name="Language_Notice_PackErrorDetail" xml:space="preserve">
+    <value>언어: {0}
+원인: {1}</value>
+  </data>
+  <data name="Notice_Path_SettingFile" xml:space="preserve">
+    <value>설정 파일</value>
+  </data>
+  <data name="Notice_Path_SettingBackup" xml:space="preserve">
+    <value>원본 파일 백업</value>
+  </data>
+  <data name="Notice_Path_SaveRecord" xml:space="preserve">
+    <value>저장 실패 기록 파일</value>
+  </data>
+  <data name="Notice_Path_SaveRecordBackup" xml:space="preserve">
+    <value>원본 기록 백업</value>
+  </data>
+  <data name="Notice_Path_LanguagePack" xml:space="preserve">
+    <value>언어 팩 ({0})</value>
+  </data>
+  <data name="About_License" xml:space="preserve">
+    <value>라이선스</value>
+  </data>
+  <data name="About_Version" xml:space="preserve">
+    <value>버전 {0}</value>
+  </data>
+  <data name="Setting_Theme" xml:space="preserve">
+    <value>테마</value>
+  </data>
+  <data name="Setting_ThemeLight" xml:space="preserve">
+    <value>밝게</value>
+  </data>
+  <data name="Setting_ThemeDark" xml:space="preserve">
+    <value>어둡게</value>
+  </data>
+  <data name="Setting_Color_Steel" xml:space="preserve">
+    <value>스틸</value>
+  </data>
+  <data name="Setting_Color_Blue" xml:space="preserve">
+    <value>파랑</value>
+  </data>
+  <data name="Setting_Color_Cyan" xml:space="preserve">
+    <value>시안</value>
+  </data>
+  <data name="Setting_Color_Teal" xml:space="preserve">
+    <value>청록</value>
+  </data>
+  <data name="Setting_Color_Green" xml:space="preserve">
+    <value>초록</value>
+  </data>
+  <data name="Setting_Color_Lime" xml:space="preserve">
+    <value>라임</value>
+  </data>
+  <data name="Setting_Color_Yellow" xml:space="preserve">
+    <value>노랑</value>
+  </data>
+  <data name="Setting_Color_Orange" xml:space="preserve">
+    <value>주황</value>
+  </data>
+  <data name="Setting_Color_Red" xml:space="preserve">
+    <value>빨강</value>
+  </data>
+  <data name="Setting_Color_Pink" xml:space="preserve">
+    <value>분홍</value>
+  </data>
+  <data name="Setting_Color_Purple" xml:space="preserve">
+    <value>보라</value>
+  </data>
+  <data name="Setting_Color_Indigo" xml:space="preserve">
+    <value>남색</value>
+  </data>
+  <data name="Sample_ListBoxHeader" xml:space="preserve">
+    <value>ListBox 샘플</value>
+  </data>
+  <data name="Sample_DataGridHeader" xml:space="preserve">
+    <value>DataGrid 샘플</value>
   </data>
 </root>

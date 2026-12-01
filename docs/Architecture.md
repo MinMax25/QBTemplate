@@ -1,7 +1,7 @@
 # QBTemplate アーキテクチャ
 
 更新者：ClaudeC
-最終更新日時：2026-12-01 12:14
+最終更新日時：2026-12-01 12:46
 
 QBTemplateの全体構成、責務分担、DI、共通ライブラリ `libQBAvalonia` との関係を説明します。概要とビルド方法は [README](../README.md) を参照してください。
 
@@ -28,6 +28,7 @@ QBTemplate/
 │   └── Resources/         アイコン、国旗、マニュアル、ライセンス
 ├── tests/libQBAvalonia.Tests/   テスト（Core/・Demo/・Support/・Templates/）
 ├── tools/settings/        設定コードの生成ツール（Python）
+├── tools/localization/    翻訳の検査と作業支援ツール（Python）
 └── docs/                  本ドキュメント
 ```
 

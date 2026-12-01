@@ -1,7 +1,7 @@
 # ローカライズ
 
 更新者：ClaudeC
-最終更新日時：2026-12-01 12:28
+最終更新日時：2026-12-01 12:55
 
 内蔵言語、外部言語パック、動的な言語切り替えについて、QBTemplate（アプリ側）での使い方と確定した仕様を説明します。言語パックの検証規則やAPIなど、共通ライブラリ側の仕様は [libQBAvalonia の Localization](https://github.com/MinMax25/libQBAvalonia/blob/main/docs/Localization.md) を参照してください。全体構成は [Architecture](Architecture.md) を参照してください。
 
@@ -43,7 +43,7 @@ Languages/
 - 翻訳が足りないキーは、内蔵リソースの訳で補われます。
 - 無効にしたパックがあっても、ほかのパックと内蔵言語は使え、起動は継続します。ファイルへの書き込みは行いません。
 
-言語パックのサンプル（de-DE、es-ES、fr-FR、ko-KR、pt-BR、zh-CN、zh-TW）は `QBTemplate/LanguagePacks/` にあり、配布物には含まれません。使うときは `Languages` へ配置します。`Languages` 配下の `.resx`・`.html`・`.png` はコンパイルせず、出力先へそのままコピーします。
+言語パックのサンプル（de-DE、es-ES、fr-FR、ko-KR、pt-BR、zh-CN、zh-TW）は `QBTemplate/LanguagePacks/` にあり、配布物には含まれません。正式にサポートする言語は内蔵の英語と日本語だけです。サンプルはAIで翻訳したもので、翻訳の品質と完全性は保証しません。不足している文言は英語で表示します。zh-TWにはマニュアルのサンプルもあります（画面の画像は現在の画面と一致しない場合があります）。使うときは `Languages` へ配置します。`Languages` 配下の `.resx`・`.html`・`.png` はコンパイルせず、出力先へそのままコピーします。
 
 ### 国旗画像とマニュアル
 
@@ -89,6 +89,28 @@ Languages/
 パスは本文へ埋め込まず、`libQBAvalonia` の `PathItems` に見出し付きで渡します。長いパスは途中を省略して表示し、ツールチップで全体を確認できます。見出しは `Notice_Path_*` のリソースです。
 
 引数の内容を変えたメッセージはキー名も変えます。古いキーを持つ言語パックは、そのキーが使われず、内蔵の英語が表示されます（書式の例外になりません）。
+
+## 翻訳の検査と作業支援
+
+`tools/localization/localization.py`（Python 3、標準ライブラリのみ）を使います。アプリのビルドと実行にPythonは必要ありません。リポジトリのルートで実行します。
+
+```sh
+python tools/localization/localization.py check
+python tools/localization/localization.py check --packs
+python tools/localization/localization.py candidates
+python tools/localization/localization.py add-missing de-DE --dry-run
+```
+
+| コマンド | 内容 | 終了コード |
+|---|---|---|
+| `check` | 英語と日本語のキー、プレースホルダー、重複、空の値、波括弧の誤りを確認する（英語の値も対象）。CIはLinuxのジョブで実行する | 一致0、不一致1、入力の誤り2 |
+| `check --packs` | 言語パックも確認する。英語にないキーやプレースホルダーの違いは不一致、不足キーは報告だけ（`--require-complete` で不一致） | 同上 |
+| `candidates` | AXAMLとC#に直接書かれた文字列の候補を報告する。サンプルデータや部品名も含み、網羅は保証しない | 0 |
+| `add-missing <カルチャ>` | 不足キーを英語の文言で追加する。既存の訳は変更せず、英語にないキーは報告だけで削除しない。`--dry-run` は書き込まない | 0、入力の誤り2 |
+
+検査の限界：すべての値を書式文字列とみなします。確認するのは書式項目の番号の集合と波括弧の対応だけで、桁揃えや書式指定の内容は確認しません。波括弧そのものを表示する値は `{{`、`}}` と書きます。書式化せずに表示する値で波括弧を使うと二重のまま表示されるため、必要になった場合はツールの扱いを見直してください（現在、そのような値はありません）。
+
+キーを追加・変更したときは、英語と日本語を更新して `check` を実行します。引数の内容を変える場合はキー名も変えます。
 
 ## テスト
 

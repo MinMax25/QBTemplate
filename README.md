@@ -1,7 +1,7 @@
 # QBTemplate
 
 更新者：ClaudeC
-最終更新日時：2026-12-01 12:42
+最終更新日時：2026-12-01 12:46
 
 [![.NET](https://img.shields.io/badge/.NET-10.0-blueviolet)](https://dotnet.microsoft.com/)
 [![Avalonia UI](https://img.shields.io/badge/Avalonia%20UI-12.2.0-purple)](https://avaloniaui.net/)
@@ -47,7 +47,7 @@ python tools/settings/generate_settings.py --check
 
 - Avalonia(Fluentテーマ)とCommunityToolkit.Mvvmによる、MVVM構成のデスクトップアプリの雛形です。
 - サイドバーによるページ切り替えと、ページごとの表示状態の保持に対応しています。
-- 内蔵2言語(`en-US`・`ja-JP`)と、再ビルド不要の外部言語パックに対応しています。再起動なしで言語を切り替えられます。
+- 内蔵2言語(`en-US`・`ja-JP`)と、再ビルド不要の外部言語パックに対応しています。再起動なしで言語を切り替えられます。正式サポートは内蔵2言語で、同梱の7言語は翻訳品質と完全性を保証しないサンプルです（不足は英語表示）。翻訳の検査は `python tools/localization/localization.py check` です。
 - TOMLによる設定の保存と、設定ファイルの異常時の保護（バックアップ・起動継続/中止の判断・通知）に対応しています。
 
 ## UIサンプル
@@ -140,7 +140,7 @@ QBTemplate（C# / Avalonia）を雛形として、新しいアプリのProject�
 
 - QBTemplate自体は変更しません。
 - 指定されたProjectPathの末尾を新Project名として使用します。
-- アプリ本体ソース資産と `.gitignore`、`.gitattributes`、`tools/settings/` を複写します。
+- アプリ本体ソース資産と `.gitignore`、`.gitattributes`、`tools/settings/`、`tools/localization/` を複写します。
 - `global.json` は、新Projectで xUnit v3（`Microsoft.Testing.Platform`）テストランナーを引き継ぐ場合、または SDK 選択を固定する必要がある場合に複写します（テストプロジェクトを持たない最小構成では不要です）。
 - `.git`、`.vs`、`.claude`、`graphify-out`、`bin`、`obj`、`TestResults` およびその他の環境固有情報・生成物は複写しません。
 - `tests/` は **区分別に選別複写** します。`Demo/`（テンプレート／デモ保守専用テスト）は複写しません。共通基盤テスト（`AssemblyInfo.cs`、`HeadlessTestSession.cs`、`Core/`、`Support/`、`Templates/`）を引き継ぎ、テストプロジェクト名・名前空間・`ProjectReference`・既定ページを新Projectに合わせて調整します。

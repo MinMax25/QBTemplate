@@ -130,6 +130,14 @@ jobs:
           python3 tools/settings/generate_settings.py --check
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
+      # 内蔵の英語と日本語のキーとプレースホルダーの一致を確認する。言語パックのサンプルは対象外
+      - name: Check built-in translations
+        id: check_localization
+        if: ${{ !cancelled() && runner.os == 'Linux' }}
+        run: |
+          python3 tools/localization/localization.py check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
       - name: Restore (with vulnerability audit)
         id: restore
         run: dotnet restore QBTemplate.sln -p:NuGetAudit=true -p:NuGetAuditMode=all '-p:WarningsAsErrors=NU1901%3BNU1902%3BNU1903%3BNU1904'
