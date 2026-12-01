@@ -185,28 +185,18 @@ The original file was saved as:
 File: {1}
 Cause: {2}</value>
   </data>
-  <data name="Setting_Error_ReadFailed" xml:space="preserve">
-    <value>The settings file could not be read, so the application cannot start. The file was not changed.
+  <data name="Setting_Error_ReadAccessDenied" xml:space="preserve">
+    <value>Access to the settings file was denied, so the application cannot start. The file was not changed.
+Check the permissions of the file and its folder, then start the application again.
 
 Settings file:
-{0}
-
-Reason:
-{1}</value>
+{0}</value>
   </data>
-  <data name="Setting_Error_BackupFailed" xml:space="preserve">
-    <value>The settings file is invalid and could not be backed up, so the application cannot start. The file was not changed.
+  <data name="Setting_Error_BackupAccessDenied" xml:space="preserve">
+    <value>The settings file is invalid, and access was denied while backing it up, so the application cannot start. The file was not changed.
+Check the permissions of the settings folder, then start the application again.
 
 Settings file:
-{0}
-
-Reason:
-{1}</value>
-  </data>
-  <data name="Startup_Error_Failed" xml:space="preserve">
-    <value>The application could not start because an unexpected error occurred.
-
-Reason:
 {0}</value>
   </data>
   <data name="Setting_Error_SaveFailed" xml:space="preserve">
@@ -420,5 +410,4 @@ Reason:
   <data name="Sample_Rows" xml:space="preserve"><value>Rows</value></data>
   <data name="Sample_Selected" xml:space="preserve"><value>Selected</value></data>
   <data name="Error_OpenDocumentFailed" xml:space="preserve"><value>Could not open the documentation. Please check that a default browser or viewer is configured.</value></data>
-  <data name="Startup_Error_SingleInstanceFailed" xml:space="preserve"><value>Could not establish the single-instance lock for the current user. Application startup has been aborted.</value></data>
 </root>

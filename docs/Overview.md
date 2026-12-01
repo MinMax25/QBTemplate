@@ -1,7 +1,7 @@
 # QBTemplate 概要
 
-更新者：Antigravity
-最終更新日時：2026-11-28 13:23
+更新者：ClaudeC
+最終更新日時：2026-12-01 11:19
 
 ## QBTemplateとは
 
@@ -30,7 +30,7 @@ QBTemplateは、QBシリーズの新しいC# / Avaloniaアプリケーション�
 | DIとページ | 属性によるView/ViewModelの登録、ページ単位のDIスコープ | [Architecture](Architecture.md)、[Navigation](Navigation.md) |
 | 画面遷移 | サイドバーによる切り替え、キャッシュするページと再生成するページ | [Navigation](Navigation.md) |
 | 設定UI | 起動ページ・テーマ・アクセントカラー・言語の設定 | [Settings](Settings.md)、[Localization](Localization.md) |
-| 設定保存 | TOML、破損ファイルのバックアップ、読み取り不能時の起動中止、保存失敗の通知 | [Settings](Settings.md) |
+| 設定保存 | TOML、破損ファイルのバックアップ、アクセス拒否時の起動中止、保存失敗時の終了コード | [Settings](Settings.md) |
 | ローカライズ | 内蔵`en-US` / `ja-JP`、外部RESXパック、動的な言語切り替え | [Localization](Localization.md) |
 | ダイアログ | libQBAvaloniaの共通ダイアログを利用し、アプリ側で通知文言を用意 | [Architecture](Architecture.md)、[libQBAvalonia概要](https://github.com/MinMax25/libQBAvalonia/blob/main/docs/Overview.md) |
 | サンプルView | 用途別の7つのデモページ、設定画面、About画面 | [Navigation](Navigation.md) |

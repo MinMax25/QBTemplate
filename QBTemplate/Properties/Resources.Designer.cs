@@ -654,32 +654,23 @@ namespace QBTemplate {
         }
 
         /// <summary>
-        ///   The settings file could not be read, so the application cannot start. The file was not changed. に類似しているローカライズされた文字列を検索します。
+        ///   Access to the settings file was denied, so the application cannot start. The file was not changed. に類似しているローカライズされた文字列を検索します。
         /// </summary>
-        public static string Setting_Error_ReadFailed {
+        public static string Setting_Error_ReadAccessDenied {
             get {
-                return ResourceManager.GetString("Setting_Error_ReadFailed", resourceCulture);
+                return ResourceManager.GetString("Setting_Error_ReadAccessDenied", resourceCulture);
             }
         }
-        
+
         /// <summary>
-        ///   The settings file is invalid and could not be backed up, so the application cannot start. The file was not changed. に類似しているローカライズされた文字列を検索します。
+        ///   The settings file is invalid, and access was denied while backing it up, so the application cannot start. に類似しているローカライズされた文字列を検索します。
         /// </summary>
-        public static string Setting_Error_BackupFailed {
+        public static string Setting_Error_BackupAccessDenied {
             get {
-                return ResourceManager.GetString("Setting_Error_BackupFailed", resourceCulture);
+                return ResourceManager.GetString("Setting_Error_BackupAccessDenied", resourceCulture);
             }
         }
-        
-        /// <summary>
-        ///   The application could not start because an unexpected error occurred. に類似しているローカライズされた文字列を検索します。
-        /// </summary>
-        public static string Startup_Error_Failed {
-            get {
-                return ResourceManager.GetString("Startup_Error_Failed", resourceCulture);
-            }
-        }
-        
+
         /// <summary>
         ///   The settings could not be saved. The previous settings file was not changed. に類似しているローカライズされた文字列を検索します。
         /// </summary>
@@ -847,7 +838,6 @@ namespace QBTemplate {
 
         public static string Error_OpenDocumentFailed => ResourceManager.GetString("Error_OpenDocumentFailed", resourceCulture);
 
-        public static string Startup_Error_SingleInstanceFailed => ResourceManager.GetString("Startup_Error_SingleInstanceFailed", resourceCulture);
 
     }
 }

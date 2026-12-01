@@ -18,7 +18,7 @@ using QBTemplate.Views;
 namespace QBTemplate.ViewModels;
 
 [DIWindow<IShellWindow, ShellWindow>]
-public partial class ShellViewModel : ViewModelBase
+public partial class ShellViewModel : ViewModelBase, IWindowClosingAware
 {
     #region Fields
 
@@ -101,6 +101,17 @@ public partial class ShellViewModel : ViewModelBase
     #endregion
 
     #region Methods
+
+    #region Window Closing
+
+    // メインウィンドウを閉じる前に、設定の保存より先に呼ばれる。false を返すと終了を取り消す。
+    // 派生アプリは、終了の確認、非同期の後処理、進捗表示をここに実装する
+    public Task<bool> OnWindowClosingAsync()
+    {
+        return Task.FromResult(true);
+    }
+
+    #endregion
 
     #region Property Change Handler
 

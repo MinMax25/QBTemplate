@@ -1,3 +1,6 @@
+using Avalonia.Controls;
+using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Threading;
 using libQBAvalonia.Settings;
 using QBTemplate.Services;
 using Xunit;
@@ -8,32 +11,27 @@ public sealed class ShutdownCoordinatorTests
 {
     private const string SettingFile = @"C:\Users\test\AppData\Roaming\QBTemplate\Setting.toml";
 
-    // 呼び出し順と回数を記録する。StopAsync の完了は呼び出し側が制御する
+    // 呼び出し順を記録する。確認と停止の完了は呼び出し側が制御できる
     private sealed class ShutdownSpy
     {
         public List<string> Calls { get; } = new();
 
-        public List<string> Logs { get; } = new();
+        public Func<Task<bool>> Confirm { get; set; } = () => Task.FromResult(true);
 
-        public List<Exception> ReportedSaveFailures { get; } = new();
-
-        public TaskCompletionSource StopStarted { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
-
-        public TaskCompletionSource StopCompletion { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        public Func<Task> Stop { get; set; } = () => Task.CompletedTask;
 
         public Exception? SaveException { get; set; }
 
-        public Exception? StopException { get; set; }
-
         public Exception? DisposeException { get; set; }
-
-        public Exception? RequestException { get; set; }
-
-        public bool RequestResult { get; set; } = true;
 
         public ShutdownCoordinator Create()
         {
             return new ShutdownCoordinator(
+                confirmAsync: () =>
+                {
+                    Calls.Add("confirm");
+                    return Confirm();
+                },
                 saveSettings: () =>
                 {
                     Calls.Add("save");
@@ -42,15 +40,10 @@ public sealed class ShutdownCoordinatorTests
                         throw SaveException;
                     }
                 },
-                stopHostAsync: async () =>
+                stopHostAsync: () =>
                 {
                     Calls.Add("stop");
-                    StopStarted.TrySetResult();
-                    await StopCompletion.Task;
-                    if (StopException != null)
-                    {
-                        throw StopException;
-                    }
+                    return Stop();
                 },
                 disposeHost: () =>
                 {
@@ -59,223 +52,171 @@ public sealed class ShutdownCoordinatorTests
                     {
                         throw DisposeException;
                     }
-                },
-                reportSaveFailure: exception => ReportedSaveFailures.Add(exception),
-                requestShutdown: () =>
-                {
-                    Calls.Add("request");
-                    if (RequestException != null)
-                    {
-                        throw RequestException;
-                    }
-
-                    return RequestResult;
-                },
-                logError: (message, _) => Logs.Add(message));
+                });
         }
     }
 
-    private static Exception SaveFailure() => new SettingSaveException(SettingFile, new IOException("disk full"));
-
     [Fact]
-    public async Task NormalShutdown_SavesStopsDisposesThenRequestsOnce()
+    public async Task NormalShutdown_ConfirmsSavesStopsDisposesAndReturnsZero()
     {
-        var spy = new ShutdownSpy();
+        var stop = new TaskCompletionSource();
+        var spy = new ShutdownSpy { Stop = () => stop.Task };
         var coordinator = spy.Create();
 
-        Assert.True(coordinator.TryBeginShutdown());
+        var running = coordinator.RunAsync();
+
+        // StopAsync の完了前は Dispose しない
+        Assert.Equal(new[] { "confirm", "save", "stop" }, spy.Calls);
         Assert.Equal(ShutdownCoordinator.ShutdownState.Stopping, coordinator.State);
 
-        // StopAsync の完了前は Dispose も終了要求も行われない
-        await spy.StopStarted.Task.WaitAsync(TimeSpan.FromSeconds(5), TestContext.Current.CancellationToken);
-        Assert.Equal(new[] { "save", "stop" }, spy.Calls);
+        stop.SetResult();
 
-        spy.StopCompletion.SetResult();
-        await coordinator.ShutdownTask;
-
-        Assert.Equal(new[] { "save", "stop", "dispose", "request" }, spy.Calls);
-        Assert.Equal(ShutdownCoordinator.ShutdownState.Stopped, coordinator.State);
-        Assert.Empty(spy.ReportedSaveFailures);
-    }
-
-    [Fact]
-    public async Task ReentrantShutdownRequests_RunTheSequenceOnlyOnce()
-    {
-        var spy = new ShutdownSpy();
-        var coordinator = spy.Create();
-
-        Assert.True(coordinator.TryBeginShutdown());
-        var firstTask = coordinator.ShutdownTask;
-
-        Assert.False(coordinator.TryBeginShutdown());
-        Assert.False(coordinator.TryBeginShutdown());
-
-        spy.StopCompletion.SetResult();
-        await firstTask;
-
-        Assert.False(coordinator.TryBeginShutdown());
-        Assert.Equal(new[] { "save", "stop", "dispose", "request" }, spy.Calls);
-    }
-
-    [Fact]
-    public async Task ConcurrentShutdownRequests_StartOnlyOnce()
-    {
-        var spy = new ShutdownSpy();
-        var coordinator = spy.Create();
-
-        var results = await Task.WhenAll(Enumerable.Range(0, 32).Select(_ => Task.Run(coordinator.TryBeginShutdown)));
-
-        Assert.Equal(1, results.Count(started => started));
-        spy.StopCompletion.SetResult();
-        await coordinator.ShutdownTask;
-        Assert.Equal(1, spy.Calls.Count(call => call == "dispose"));
-        Assert.Equal(1, spy.Calls.Count(call => call == "request"));
-    }
-
-    [Fact]
-    public async Task SaveFailure_StillStopsDisposesReportsAndRequestsShutdown()
-    {
-        var spy = new ShutdownSpy { SaveException = SaveFailure() };
-        var coordinator = spy.Create();
-
-        coordinator.TryBeginShutdown();
-        spy.StopCompletion.SetResult();
-        await coordinator.ShutdownTask;
-
-        Assert.Equal(new[] { "save", "stop", "dispose", "request" }, spy.Calls);
-        Assert.Single(spy.ReportedSaveFailures);
-        Assert.IsType<SettingSaveException>(spy.ReportedSaveFailures[0]);
-    }
-
-    [Fact]
-    public async Task StopFailure_StillDisposesAfterStopCompletesAndRequestsShutdown()
-    {
-        var spy = new ShutdownSpy { StopException = new InvalidOperationException("stop failed") };
-        var coordinator = spy.Create();
-
-        coordinator.TryBeginShutdown();
-        await spy.StopStarted.Task.WaitAsync(TimeSpan.FromSeconds(5), TestContext.Current.CancellationToken);
-        Assert.Equal(new[] { "save", "stop" }, spy.Calls);
-
-        spy.StopCompletion.SetResult();
-        await coordinator.ShutdownTask;
-
-        Assert.Equal(new[] { "save", "stop", "dispose", "request" }, spy.Calls);
-        Assert.Contains(spy.Logs, message => message.Contains("ホストの停止に失敗"));
+        Assert.Equal(0, await running);
+        Assert.Equal(new[] { "confirm", "save", "stop", "dispose" }, spy.Calls);
         Assert.Equal(ShutdownCoordinator.ShutdownState.Stopped, coordinator.State);
     }
 
     [Fact]
-    public async Task DisposeFailure_StillRequestsShutdown()
+    public void SynchronouslyCompletingSteps_CompleteWithoutYielding()
     {
-        var spy = new ShutdownSpy { DisposeException = new InvalidOperationException("dispose failed") };
-        var coordinator = spy.Create();
+        var coordinator = new ShutdownSpy().Create();
 
-        coordinator.TryBeginShutdown();
-        spy.StopCompletion.SetResult();
-        await coordinator.ShutdownTask;
+        var running = coordinator.RunAsync();
 
-        Assert.Equal(new[] { "save", "stop", "dispose", "request" }, spy.Calls);
-        Assert.Contains(spy.Logs, message => message.Contains("ホストの破棄に失敗"));
-    }
-
-    [Fact]
-    public async Task RequestFailure_IsLoggedAndTaskCompletesWithoutFault()
-    {
-        var spy = new ShutdownSpy { RequestException = new InvalidOperationException("request failed") };
-        var coordinator = spy.Create();
-
-        coordinator.TryBeginShutdown();
-        spy.StopCompletion.SetResult();
-
-        await coordinator.ShutdownTask;
-
-        Assert.True(coordinator.ShutdownTask.IsCompletedSuccessfully);
-        Assert.Contains(spy.Logs, message => message.Contains("終了要求に失敗"));
-    }
-
-    [Fact]
-    public async Task AllStepsFailing_ShutdownTaskNeverFaults()
-    {
-        var spy = new ShutdownSpy
-        {
-            SaveException = SaveFailure(),
-            StopException = new InvalidOperationException("stop failed"),
-            DisposeException = new InvalidOperationException("dispose failed"),
-            RequestResult = false,
-        };
-        var coordinator = spy.Create();
-
-        coordinator.TryBeginShutdown();
-        spy.StopCompletion.SetResult();
-
-        await coordinator.ShutdownTask;
-
-        Assert.True(coordinator.ShutdownTask.IsCompletedSuccessfully);
+        Assert.True(running.IsCompletedSuccessfully);
         Assert.Equal(ShutdownCoordinator.ShutdownState.Stopped, coordinator.State);
     }
 
     [Fact]
-    public async Task ExitDuringStopping_DoesNotDisposeWhileStopIsRunning()
+    public async Task CancelledConfirmation_ReturnsToRunningAndCanBeRequestedAgain()
     {
-        var spy = new ShutdownSpy();
+        var spy = new ShutdownSpy { Confirm = () => Task.FromResult(false) };
         var coordinator = spy.Create();
 
-        coordinator.TryBeginShutdown();
-        await spy.StopStarted.Task.WaitAsync(TimeSpan.FromSeconds(5), TestContext.Current.CancellationToken);
-        coordinator.RunSynchronousShutdown("Exit");
+        Assert.Null(await coordinator.RunAsync());
+        Assert.Equal(new[] { "confirm" }, spy.Calls);
+        Assert.Equal(ShutdownCoordinator.ShutdownState.Running, coordinator.State);
 
-        Assert.Equal(new[] { "save", "stop" }, spy.Calls);
-        Assert.Equal(ShutdownCoordinator.ShutdownState.Stopping, coordinator.State);
-        Assert.Contains(spy.Logs, message => message.Contains("終了処理の実行中"));
+        spy.Confirm = () => Task.FromResult(true);
 
-        spy.StopCompletion.SetResult();
-        await coordinator.ShutdownTask;
-
-        Assert.Equal(new[] { "save", "stop", "dispose", "request" }, spy.Calls);
+        Assert.Equal(0, await coordinator.RunAsync());
+        Assert.Equal(new[] { "confirm", "confirm", "save", "stop", "dispose" }, spy.Calls);
     }
 
     [Fact]
-    public void SynchronousShutdownWhileRunning_SavesAndDisposesOnce_WithoutStopOrRequest()
+    public async Task RequestsDuringAndAfterShutdown_ReturnNullWithoutRunningAgain()
     {
-        var spy = new ShutdownSpy();
+        var confirm = new TaskCompletionSource<bool>();
+        var spy = new ShutdownSpy { Confirm = () => confirm.Task };
         var coordinator = spy.Create();
 
-        coordinator.RunSynchronousShutdown("Exit");
-        coordinator.RunSynchronousShutdown("Exit");
+        var first = coordinator.RunAsync();
+        Assert.Null(await coordinator.RunAsync());
 
-        Assert.Equal(new[] { "save", "dispose" }, spy.Calls);
-        Assert.Equal(ShutdownCoordinator.ShutdownState.Stopped, coordinator.State);
-        Assert.False(coordinator.TryBeginShutdown());
+        confirm.SetResult(true);
+        Assert.Equal(0, await first);
+        Assert.Null(await coordinator.RunAsync());
+        Assert.Equal(new[] { "confirm", "save", "stop", "dispose" }, spy.Calls);
     }
 
     [Fact]
-    public void SynchronousShutdown_SavesAndDisposesWithoutWaitingForStop()
+    public async Task SaveFailure_StillStopsAndDisposesAndReturnsOne()
     {
-        var spy = new ShutdownSpy();
+        var spy = new ShutdownSpy { SaveException = new SettingSaveException(SettingFile, new IOException("disk full")) };
         var coordinator = spy.Create();
 
-        coordinator.RunSynchronousShutdown("OSShutdown");
-
-        Assert.DoesNotContain("stop", spy.Calls);
-        Assert.Equal(new[] { "save", "dispose" }, spy.Calls);
+        Assert.Equal(1, await coordinator.RunAsync());
+        Assert.Equal(new[] { "confirm", "save", "stop", "dispose" }, spy.Calls);
         Assert.Equal(ShutdownCoordinator.ShutdownState.Stopped, coordinator.State);
     }
 
     [Fact]
-    public void SynchronousShutdown_SaveAndDisposeFailures_AreLoggedAndDisposeStillRuns()
+    public async Task UnexpectedSaveFailure_DisposesAndPropagates()
     {
-        var spy = new ShutdownSpy
-        {
-            SaveException = SaveFailure(),
-            DisposeException = new InvalidOperationException("dispose failed"),
-        };
-        var coordinator = spy.Create();
+        var failure = new InvalidOperationException("save broke");
+        var spy = new ShutdownSpy { SaveException = failure };
 
-        coordinator.RunSynchronousShutdown("OSShutdown");
+        var thrown = await Assert.ThrowsAsync<InvalidOperationException>(() => spy.Create().RunAsync());
 
-        Assert.Equal(new[] { "save", "dispose" }, spy.Calls);
-        Assert.Equal(2, spy.Logs.Count);
-        Assert.Equal(ShutdownCoordinator.ShutdownState.Stopped, coordinator.State);
+        Assert.Same(failure, thrown);
+        Assert.Equal(new[] { "confirm", "save", "dispose" }, spy.Calls);
+    }
+
+    [Fact]
+    public async Task StopFailure_DisposesAndPropagates()
+    {
+        var failure = new InvalidOperationException("stop failed");
+        var spy = new ShutdownSpy { Stop = () => Task.FromException(failure) };
+
+        var thrown = await Assert.ThrowsAsync<InvalidOperationException>(() => spy.Create().RunAsync());
+
+        Assert.Same(failure, thrown);
+        Assert.Equal(new[] { "confirm", "save", "stop", "dispose" }, spy.Calls);
+    }
+
+    [Fact]
+    public async Task DisposeFailure_Propagates()
+    {
+        var failure = new InvalidOperationException("dispose failed");
+        var spy = new ShutdownSpy { DisposeException = failure };
+
+        var thrown = await Assert.ThrowsAsync<InvalidOperationException>(() => spy.Create().RunAsync());
+
+        Assert.Same(failure, thrown);
+    }
+
+    [Fact]
+    public async Task ConfirmationFailure_PropagatesWithoutSaving()
+    {
+        var failure = new InvalidOperationException("confirm failed");
+        var spy = new ShutdownSpy { Confirm = () => Task.FromException<bool>(failure) };
+
+        var thrown = await Assert.ThrowsAsync<InvalidOperationException>(() => spy.Create().RunAsync());
+
+        Assert.Same(failure, thrown);
+        Assert.Equal(new[] { "confirm" }, spy.Calls);
+    }
+
+    // 確認するのはClosingハンドラーの判定（確認中の取消、取消後の復帰、終了処理完了後の通過）だけ。
+    // lifetimeは開始していないため、完了後にアプリが自動で終了することは確認しない
+    [Fact]
+    public async Task MainWindowClosing_CancelsWhileConfirming_RestoresAfterCancel_AndPassesAfterCompletion()
+    {
+        await HeadlessTestSession.Instance.Value.Dispatch(
+            () =>
+            {
+                var confirm = new TaskCompletionSource<bool>();
+                var spy = new ShutdownSpy { Confirm = () => confirm.Task };
+                var coordinator = spy.Create();
+                var window = new Window();
+                var closed = false;
+                window.Closed += (_, _) => closed = true;
+                QBTemplate.App.AttachShutdown(new ClassicDesktopStyleApplicationLifetime(), window, coordinator);
+                window.Show();
+
+                // 確認の完了待ちと、その間の再要求では閉じない
+                window.Close();
+                window.Close();
+                Assert.False(closed);
+                Assert.Equal(new[] { "confirm" }, spy.Calls);
+
+                // 取り消すと通常状態に戻る
+                confirm.SetResult(false);
+                Dispatcher.UIThread.RunJobs();
+                Assert.False(closed);
+                Assert.Equal(ShutdownCoordinator.ShutdownState.Running, coordinator.State);
+
+                confirm = new TaskCompletionSource<bool>();
+                confirm.SetResult(true);
+                window.Close();
+                Assert.False(closed);
+                Assert.Equal(ShutdownCoordinator.ShutdownState.Stopped, coordinator.State);
+
+                // 後回しにされた終了要求を処理する前に閉じ、完了後のClosingが通過することを確認する
+                window.Close();
+                Assert.True(closed);
+                Dispatcher.UIThread.RunJobs();
+            },
+            CancellationToken.None);
     }
 }

@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using System.Globalization;
 using Avalonia.Threading;
 using libQBAvalonia.DialogServices;
@@ -28,28 +27,6 @@ public static class StartupNotice
         var dialog = new GenericDialog { DataContext = vm };
         vm.CompletionSource.Task.ContinueWith(_ => Dispatcher.UIThread.Post(dialog.Close));
         return dialog;
-    }
-
-    public static void ShowAndWait(GenericDialog dialog)
-    {
-        var frame = new DispatcherFrame();
-        dialog.Closed += (_, _) => frame.Continue = false;
-        dialog.Show();
-        Dispatcher.UIThread.PushFrame(frame);
-    }
-
-    public static bool TryShowAndWait(GenericDialog dialog)
-    {
-        try
-        {
-            ShowAndWait(dialog);
-            return true;
-        }
-        catch (Exception ex)
-        {
-            Trace.TraceError($"Failed to show the notice dialog: {ex}");
-            return false;
-        }
     }
 
     #endregion
@@ -117,20 +94,20 @@ public static class StartupNotice
         return messages.Count == 0 ? null : string.Join(Environment.NewLine + Environment.NewLine, messages);
     }
 
-    // 設定ファイル以外の起動失敗（Host構築・起動など）。設定ファイル用の文言を使わない
-    public static string HostFailure(Exception exception)
+    // 利用者に具体的な対処を示せる原因かどうか。示せない原因は捕捉せず伝播させる。
+    // 現在は権限の拒否だけが該当する。I/Oエラーは原因を特定できないため、型だけでは対象にしない
+    public static bool IsUserCorrectable(SettingStoreException exception)
     {
-        return Format(() => QBTemplate.Resources.Startup_Error_Failed, Reason(exception));
+        return exception is SettingReadException or SettingBackupException
+            && exception.InnerException is UnauthorizedAccessException;
     }
 
-    public static string StartupFailure(Exception exception, string filePath)
+    // IsUserCorrectable が true の例外について、対象・原因・対処を伝える文言を返す
+    public static string LoadFailure(SettingStoreException exception)
     {
-        return exception switch
-        {
-            SettingBackupException backup => Format(() => QBTemplate.Resources.Setting_Error_BackupFailed, backup.FilePath, Reason(backup)),
-            SettingStoreException store => Format(() => QBTemplate.Resources.Setting_Error_ReadFailed, store.FilePath, Reason(store)),
-            _ => Format(() => QBTemplate.Resources.Setting_Error_ReadFailed, filePath, Reason(exception)),
-        };
+        return exception is SettingBackupException
+            ? Format(() => QBTemplate.Resources.Setting_Error_BackupAccessDenied, exception.FilePath)
+            : Format(() => QBTemplate.Resources.Setting_Error_ReadAccessDenied, exception.FilePath);
     }
 
     public static string SaveFailure(SettingSaveException exception)

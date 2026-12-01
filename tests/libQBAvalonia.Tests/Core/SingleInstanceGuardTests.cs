@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using QBTemplate;
 using QBTemplate.Utilities;
 using Xunit;
@@ -7,27 +6,6 @@ namespace libQBAvalonia.Tests;
 
 public sealed class SingleInstanceGuardTests
 {
-    private sealed class CapturingTraceListener : TraceListener
-    {
-        public List<string> Messages { get; } = [];
-
-        public override void Write(string? message)
-        {
-            if (message != null)
-            {
-                Messages.Add(message);
-            }
-        }
-
-        public override void WriteLine(string? message)
-        {
-            if (message != null)
-            {
-                Messages.Add(message);
-            }
-        }
-    }
-
     [Fact]
     public void TryAcquire_SameAppAndUser_SecondAttemptReturnsAlreadyRunningAndReleasesAfterDispose()
     {
@@ -36,7 +14,6 @@ public sealed class SingleInstanceGuardTests
         var first = SingleInstanceGuard.TryAcquire(appName, "userA", "session1");
         Assert.Equal(SingleInstanceAcquireStatus.Acquired, first.Status);
         Assert.NotNull(first.Guard);
-        Assert.Null(first.Error);
 
         using (first.Guard)
         {
@@ -44,7 +21,6 @@ public sealed class SingleInstanceGuardTests
             var second = SingleInstanceGuard.TryAcquire(appName, "userA", "session2");
             Assert.Equal(SingleInstanceAcquireStatus.AlreadyRunning, second.Status);
             Assert.Null(second.Guard);
-            Assert.Null(second.Error);
         }
 
         // 解放後は再取得できる
@@ -55,69 +31,69 @@ public sealed class SingleInstanceGuardTests
     }
 
     [Fact]
-    public void TryAcquire_WhenUserMutexCreationIsDenied_ReturnsFailedWithoutFallbackToSessionScope()
+    public void TryAcquire_WhenUserMutexCreationIsDenied_PropagatesWithoutFallbackToSessionScope()
     {
         var appName = $"QBTemplateDenied_{Guid.NewGuid():N}";
         var callCount = 0;
+        var denied = new UnauthorizedAccessException("Global mutex creation denied");
 
-        using var listener = new CapturingTraceListener();
-        Trace.Listeners.Add(listener);
-        try
-        {
-            var result = SingleInstanceGuard.TryAcquire(
-                appName,
-                "userA",
-                "session1",
-                mutexFactory: (_, options) =>
-                {
-                    callCount++;
-                    Assert.True(options.CurrentUserOnly);
-                    Assert.False(options.CurrentSessionOnly);
-                    throw new UnauthorizedAccessException("Global mutex creation denied");
-                });
+        var thrown = Assert.Throws<UnauthorizedAccessException>(() => SingleInstanceGuard.TryAcquire(
+            appName,
+            "userA",
+            "session1",
+            mutexFactory: (_, options) =>
+            {
+                callCount++;
+                Assert.True(options.CurrentUserOnly);
+                Assert.False(options.CurrentSessionOnly);
+                throw denied;
+            }));
 
-            // フォールバック再試行を行わず 1 回で Failed を返すこと
-            Assert.Equal(1, callCount);
-            Assert.Equal(SingleInstanceAcquireStatus.Failed, result.Status);
-            Assert.Null(result.Guard);
-            Assert.IsType<UnauthorizedAccessException>(result.Error);
-            Assert.Contains(listener.Messages, m => m.Contains("Global mutex creation denied", StringComparison.Ordinal));
-        }
-        finally
-        {
-            Trace.Listeners.Remove(listener);
-        }
+        // フォールバック再試行を行わず、元の例外を伝えること
+        Assert.Equal(1, callCount);
+        Assert.Same(denied, thrown);
     }
 
     [Fact]
-    public void RunSingleInstanceStartup_WhenLockEstablishmentFails_AbortsStartupWithoutLaunchingAppOrActivating()
+    public void RunSingleInstanceStartup_WhenLockEstablishmentFails_PropagatesWithoutLaunchingAppOrActivating()
     {
         var activationRequested = false;
         var appStarted = false;
-        string? reportedApp = null;
-        Exception? reportedError = null;
         var expectedError = new UnauthorizedAccessException("denied");
 
-        var exitCode = Program.RunSingleInstanceStartup(
+        var thrown = Assert.Throws<UnauthorizedAccessException>(() => Program.RunSingleInstanceStartup(
             "TestApp",
-            _ => new SingleInstanceAcquireResult(SingleInstanceAcquireStatus.Failed, null, expectedError),
+            _ => throw expectedError,
             _ =>
             {
                 activationRequested = true;
                 return true;
             },
-            (app, err) =>
+            _ =>
             {
-                reportedApp = app;
-                reportedError = err;
-            },
-            _ => appStarted = true);
+                appStarted = true;
+                return 0;
+            }));
 
-        Assert.Equal(1, exitCode);
+        Assert.Same(expectedError, thrown);
         Assert.False(appStarted);
         Assert.False(activationRequested);
-        Assert.Equal("TestApp", reportedApp);
-        Assert.Same(expectedError, reportedError);
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(1)]
+    public void RunSingleInstanceStartup_WhenAcquired_ReturnsTheApplicationExitCode(int applicationExitCode)
+    {
+        var appName = $"QBTemplateTest_{Guid.NewGuid():N}";
+
+        var exitCode = Program.RunSingleInstanceStartup(
+            appName,
+            name => SingleInstanceGuard.TryAcquire(name, "userA", "session1"),
+            _ => throw new InvalidOperationException("must not request activation"),
+            _ => applicationExitCode);
+
+        Assert.Equal(applicationExitCode, exitCode);
     }
 
     [Fact]
@@ -125,23 +101,24 @@ public sealed class SingleInstanceGuardTests
     {
         var activationRequested = false;
         var appStarted = false;
-        var failureReported = false;
 
         var exitCode = Program.RunSingleInstanceStartup(
             "TestApp",
-            _ => new SingleInstanceAcquireResult(SingleInstanceAcquireStatus.AlreadyRunning, null, null),
+            _ => new SingleInstanceAcquireResult(SingleInstanceAcquireStatus.AlreadyRunning, null),
             _ =>
             {
                 activationRequested = true;
                 return true;
             },
-            (_, _) => failureReported = true,
-            _ => appStarted = true);
+            _ =>
+            {
+                appStarted = true;
+                return 1;
+            });
 
         Assert.Equal(0, exitCode);
         Assert.True(activationRequested);
         Assert.False(appStarted);
-        Assert.False(failureReported);
     }
 
     [Fact]

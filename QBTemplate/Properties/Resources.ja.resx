@@ -185,28 +185,18 @@
 ファイル: {1}
 原因: {2}</value>
   </data>
-  <data name="Setting_Error_ReadFailed" xml:space="preserve">
-    <value>設定ファイルを読み込めないため、アプリケーションを起動できません。ファイルは変更していません。
+  <data name="Setting_Error_ReadAccessDenied" xml:space="preserve">
+    <value>設定ファイルへのアクセスが拒否されたため、アプリを起動できません。ファイルは変更していません。
+ファイルとフォルダのアクセス権を確認してから、アプリを起動し直してください。
 
 設定ファイル:
-{0}
-
-理由:
-{1}</value>
+{0}</value>
   </data>
-  <data name="Setting_Error_BackupFailed" xml:space="preserve">
-    <value>設定ファイルの内容が不正で、バックアップも作成できないため、アプリケーションを起動できません。ファイルは変更していません。
+  <data name="Setting_Error_BackupAccessDenied" xml:space="preserve">
+    <value>設定ファイルが不正で、退避する際にアクセスが拒否されたため、アプリを起動できません。ファイルは変更していません。
+設定フォルダのアクセス権を確認してから、アプリを起動し直してください。
 
 設定ファイル:
-{0}
-
-理由:
-{1}</value>
-  </data>
-  <data name="Startup_Error_Failed" xml:space="preserve">
-    <value>予期しないエラーにより、アプリケーションを起動できませんでした。
-
-理由:
 {0}</value>
   </data>
   <data name="Setting_Error_SaveFailed" xml:space="preserve">
@@ -420,5 +410,4 @@
   <data name="Sample_Rows" xml:space="preserve"><value>行数</value></data>
   <data name="Sample_Selected" xml:space="preserve"><value>選択</value></data>
   <data name="Error_OpenDocumentFailed" xml:space="preserve"><value>マニュアルを開けませんでした。既定のブラウザーまたはビューアーが設定されているか確認してください。</value></data>
-  <data name="Startup_Error_SingleInstanceFailed" xml:space="preserve"><value>現在のユーザーに対する単一起動排他を確立できなかったため、起動を中止しました。</value></data>
 </root>

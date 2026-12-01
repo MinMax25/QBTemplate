@@ -207,9 +207,9 @@ public sealed class SettingServiceTests : IDisposable
         LocalizationManager.Instance.SetCulture("ja-JP");
         SettingService.ApplyLanguage(SettingService.DefaultLanguage);
 
-        var message = QBTemplate.Services.StartupNotice.StartupFailure(
-            new SettingReadException(SettingPath, new IOException("locked")), SettingPath);
-        Assert.Contains("could not be read", message);
+        var message = QBTemplate.Services.StartupNotice.LoadFailure(
+            new SettingReadException(SettingPath, new UnauthorizedAccessException("denied")));
+        Assert.Contains("was denied", message);
         Assert.Equal("en-US", Thread.CurrentThread.CurrentUICulture.Name);
         Assert.Equal("en-US", QBTemplate.Resources.Culture.Name);
     }

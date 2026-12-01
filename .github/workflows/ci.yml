@@ -21,7 +21,7 @@ env:
   DOTNET_CLI_UI_LANGUAGE: 'en'
   DOTNET_SDK_VERSION: '10.0.404'
   LIBQBAVALONIA_REPO: 'MinMax25/libQBAvalonia'
-  LIBQBAVALONIA_SHA: '2633ca7058efed5646aa959d95fbfeed282b2e5c'
+  LIBQBAVALONIA_SHA: '56c66b27f358df6029cdc3fbe960de33c67eee83'
 
 jobs:
   build-test-publish:

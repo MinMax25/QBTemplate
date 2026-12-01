@@ -1,4 +1,3 @@
-using Avalonia.Threading;
 using libQBAvalonia.DialogServices;
 using libQBAvalonia.Localization;
 using libQBAvalonia.Settings;
@@ -47,41 +46,36 @@ public class StartupNoticeTests
     }
 
     [Fact]
-    public void HostFailure_UsesGeneralMessageInsteadOfSettingFileMessage()
+    public void IsUserCorrectable_AcceptsOnlyAccessDenialWhileLoading()
     {
-        var message = StartupNotice.HostFailure(new InvalidOperationException("host broke"));
+        var denied = new UnauthorizedAccessException("denied");
+        var io = new IOException("sharing violation");
 
-        Assert.Contains("unexpected error", message);
-        Assert.Contains("host broke", message);
-        Assert.DoesNotContain("Settings file", message);
+        Assert.True(StartupNotice.IsUserCorrectable(new SettingReadException(FilePath, denied)));
+        Assert.True(StartupNotice.IsUserCorrectable(new SettingBackupException(FilePath, denied)));
+        Assert.False(StartupNotice.IsUserCorrectable(new SettingReadException(FilePath, io)));
+        Assert.False(StartupNotice.IsUserCorrectable(new SettingBackupException(FilePath, io)));
+        Assert.False(StartupNotice.IsUserCorrectable(new SettingSaveException(FilePath, denied)));
     }
 
     [Fact]
-    public void StartupFailure_DistinguishesReadFailureFromBackupFailure()
+    public void LoadFailure_TellsTheTargetCauseAndRemedy_ForReadAndBackup()
     {
-        var io = new IOException("sharing violation");
+        var denied = new UnauthorizedAccessException("technical detail");
 
-        var read = StartupNotice.StartupFailure(new SettingReadException(FilePath, io), FilePath);
-        var backup = StartupNotice.StartupFailure(new SettingBackupException(FilePath, io), FilePath);
+        var read = StartupNotice.LoadFailure(new SettingReadException(FilePath, denied));
+        var backup = StartupNotice.LoadFailure(new SettingBackupException(FilePath, denied));
 
-        Assert.Contains("could not be read", read);
-        Assert.Contains("could not be backed up", backup);
+        Assert.Contains("Access to the settings file was denied", read);
+        Assert.Contains("access was denied while backing it up", backup);
         foreach (var message in new[] { read, backup })
         {
             Assert.Contains(FilePath, message);
-            Assert.Contains("sharing violation", message);
+            Assert.Contains("permissions", message);
             Assert.Contains("cannot start", message);
+            // 例外の技術詳細は画面へ出さず、診断出力に残す
+            Assert.DoesNotContain("technical detail", message);
         }
-    }
-
-    [Fact]
-    public void StartupFailure_UnexpectedException_IsReportedAsUnreadableWithTheDefaultPath()
-    {
-        var message = StartupNotice.StartupFailure(new InvalidOperationException("boom"), FilePath);
-
-        Assert.Contains("could not be read", message);
-        Assert.Contains(FilePath, message);
-        Assert.Contains("boom", message);
     }
 
     [Fact]
@@ -134,70 +128,5 @@ public class StartupNoticeTests
                 Assert.False(window.IsVisible);
             },
             CancellationToken.None);
-    }
-
-    [Fact]
-    public async Task TryShowAndWait_DialogThatCannotBeShown_ReturnsFalseInsteadOfBlockingOrThrowing()
-    {
-        var result = true;
-
-        await HeadlessTestSession.Instance.Value.Dispatch(
-            () =>
-            {
-                var dialog = StartupNotice.CreateDialog("QBTemplate", "save failed", DialogType.Error);
-                dialog.Show();
-                dialog.Close();
-
-                result = StartupNotice.TryShowAndWait(dialog);
-            },
-            CancellationToken.None);
-
-        Assert.False(result);
-    }
-
-    [Fact]
-    public async Task TryShowAndWait_ShowableDialog_WaitsUntilClosedAndReturnsTrue()
-    {
-        var result = false;
-
-        await HeadlessTestSession.Instance.Value.Dispatch(
-            () =>
-            {
-                var dialog = StartupNotice.CreateDialog("QBTemplate", "save failed", DialogType.Error);
-                var vm = (GenericDialogViewModel)dialog.DataContext!;
-                Dispatcher.UIThread.Post(() => vm.OkCommand.Execute(null));
-
-                result = StartupNotice.TryShowAndWait(dialog);
-            },
-            CancellationToken.None);
-
-        Assert.True(result);
-    }
-
-    [Fact]
-    public async Task ShowAndWait_ReturnsOnlyAfterTheDialogIsClosed()
-    {
-        var returned = false;
-
-        await HeadlessTestSession.Instance.Value.Dispatch(
-            () =>
-            {
-                var dialog = StartupNotice.CreateDialog("QBTemplate", "save failed", DialogType.Error);
-                var vm = (GenericDialogViewModel)dialog.DataContext!;
-
-                Dispatcher.UIThread.Post(() =>
-                {
-                    Assert.False(returned);
-                    vm.OkCommand.Execute(null);
-                });
-
-                StartupNotice.ShowAndWait(dialog);
-                returned = true;
-
-                Assert.False(dialog.IsVisible);
-            },
-            CancellationToken.None);
-
-        Assert.True(returned);
     }
 }

@@ -11,20 +11,18 @@ public enum SingleInstanceAcquireStatus
 {
     Acquired,
     AlreadyRunning,
-    Failed,
 }
 
 public readonly record struct SingleInstanceAcquireResult(
     SingleInstanceAcquireStatus Status,
-    SingleInstanceGuard Guard,
-    Exception Error);
+    SingleInstanceGuard Guard);
 
 // 単一起動の排他（ユーザー単位の名前付きMutex）と、既存プロセスへの前面化要求（GUIセッション単位の名前付きパイプ）を担当する。
 // 契約：
 // 1. 排他範囲：.NET 10 の NamedWaitHandleOptions（CurrentUserOnly = true, CurrentSessionOnly = false）により、
 //    同一ユーザー内でセッションをまたいで 1 インスタンスに制限する（設定ファイル等のユーザー単位資産を保護する）。
 //    ユーザー単位の排他を確立できない場合（UnauthorizedAccessException 等）はセッション単位へ縮小フォールバックせず、
-//    診断ログを記録して Failed を返し、起動を安全に中止する。
+//    例外を呼び出し元へ伝えて起動を中止する。
 // 2. 前面化IPC：同一ユーザーかつ同一GUIセッションの先行インスタンスへ前面化を要求する。
 //    - Windows：Process.SessionId（WTSセッションID）でGUIセッションを識別する。
 //    - Linux：XDG_SESSION_ID → WAYLAND_DISPLAY → DISPLAY の優先順でGUIセッションを識別し、POSIXのgetsid()に依存しない。
@@ -71,7 +69,7 @@ public sealed class SingleInstanceGuard : IDisposable
     internal string PipeName => _pipeName;
 
     // 最初のインスタンスなら Acquired と所有権を持つ guard を返す。
-    // 既存インスタンス稼働中は AlreadyRunning、排他機構自体の確立失敗時は Failed を返す。
+    // 既存インスタンス稼働中は AlreadyRunning を返す。排他を確立できない例外は捕捉しない。
     public static SingleInstanceAcquireResult TryAcquire(string appName)
     {
         return TryAcquire(appName, Environment.UserName, GetCurrentGuiSessionId());
@@ -88,28 +86,16 @@ public sealed class SingleInstanceGuard : IDisposable
         var mutexName = BuildMutexName(appName, userName);
         var factory = mutexFactory ?? CreateUserMutex;
 
-        Mutex mutex;
-        bool createdNew;
-        try
-        {
-            (mutex, createdNew) = factory(mutexName, UserExclusionMutexOptions);
-        }
-        catch (Exception ex) when (ex is UnauthorizedAccessException or IOException or PlatformNotSupportedException or WaitHandleCannotBeOpenedException)
-        {
-            Trace.TraceError($"SingleInstance: ユーザー単位排他Mutexの確立に失敗したため起動を中止します。{ex}");
-            return new SingleInstanceAcquireResult(SingleInstanceAcquireStatus.Failed, null, ex);
-        }
-
+        var (mutex, createdNew) = factory(mutexName, UserExclusionMutexOptions);
         if (!createdNew)
         {
             mutex.Dispose();
-            return new SingleInstanceAcquireResult(SingleInstanceAcquireStatus.AlreadyRunning, null, null);
+            return new SingleInstanceAcquireResult(SingleInstanceAcquireStatus.AlreadyRunning, null);
         }
 
         return new SingleInstanceAcquireResult(
             SingleInstanceAcquireStatus.Acquired,
-            new SingleInstanceGuard(mutex, BuildPipeName(appName, userName, guiSessionId)),
-            null);
+            new SingleInstanceGuard(mutex, BuildPipeName(appName, userName, guiSessionId)));
     }
 
     private static (Mutex Mutex, bool CreatedNew) CreateUserMutex(string mutexName, NamedWaitHandleOptions options)
