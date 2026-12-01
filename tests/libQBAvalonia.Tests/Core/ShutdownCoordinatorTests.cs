@@ -22,7 +22,11 @@ public sealed class ShutdownCoordinatorTests
 
         public Exception? SaveException { get; set; }
 
+        public Exception? RecordException { get; set; }
+
         public Exception? DisposeException { get; set; }
+
+        public List<SettingSaveException> Recorded { get; } = new();
 
         public ShutdownCoordinator Create()
         {
@@ -38,6 +42,15 @@ public sealed class ShutdownCoordinatorTests
                     if (SaveException != null)
                     {
                         throw SaveException;
+                    }
+                },
+                recordSaveFailure: failure =>
+                {
+                    Calls.Add("record");
+                    Recorded.Add(failure);
+                    if (RecordException != null)
+                    {
+                        throw RecordException;
                     }
                 },
                 stopHostAsync: () =>
@@ -120,14 +133,30 @@ public sealed class ShutdownCoordinatorTests
     }
 
     [Fact]
-    public async Task SaveFailure_StillStopsAndDisposesAndReturnsOne()
+    public async Task SaveFailure_IsRecordedOnceThenStopsDisposesAndReturnsOne()
     {
-        var spy = new ShutdownSpy { SaveException = new SettingSaveException(SettingFile, new IOException("disk full")) };
+        var failure = new SettingSaveException(SettingFile, new IOException("disk full"));
+        var spy = new ShutdownSpy { SaveException = failure };
         var coordinator = spy.Create();
 
         Assert.Equal(1, await coordinator.RunAsync());
-        Assert.Equal(new[] { "confirm", "save", "stop", "dispose" }, spy.Calls);
+        Assert.Null(await coordinator.RunAsync());
+        Assert.Equal(new[] { "confirm", "save", "record", "stop", "dispose" }, spy.Calls);
+        Assert.Same(failure, Assert.Single(spy.Recorded));
         Assert.Equal(ShutdownCoordinator.ShutdownState.Stopped, coordinator.State);
+    }
+
+    [Fact]
+    public async Task RecordFailure_DisposesAndPropagatesBothFailures()
+    {
+        var saveFailure = new SettingSaveException(SettingFile, new IOException("disk full"));
+        var recordFailure = new SettingSaveException("ShutdownError.toml", new IOException("disk full"));
+        var spy = new ShutdownSpy { SaveException = saveFailure, RecordException = recordFailure };
+
+        var thrown = await Assert.ThrowsAsync<AggregateException>(() => spy.Create().RunAsync());
+
+        Assert.Equal(new Exception[] { saveFailure, recordFailure }, thrown.InnerExceptions);
+        Assert.Equal(new[] { "confirm", "save", "record", "dispose" }, spy.Calls);
     }
 
     [Fact]

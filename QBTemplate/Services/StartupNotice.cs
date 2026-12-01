@@ -1,4 +1,5 @@
 using System.Globalization;
+using Avalonia.Controls;
 using Avalonia.Threading;
 using libQBAvalonia.DialogServices;
 using libQBAvalonia.Localization;
@@ -27,6 +28,21 @@ public static class StartupNotice
         var dialog = new GenericDialog { DataContext = vm };
         vm.CompletionSource.Task.ContinueWith(_ => Dispatcher.UIThread.Post(dialog.Close));
         return dialog;
+    }
+
+    // 利用者が通知を閉じた場合（OK、×、Escなど）だけ処理する。
+    // 本体の終了に伴って閉じる場合は、閉じる理由が異なるため処理しない
+    public static void WhenClosedByUser(Window dialog, Action action)
+    {
+        var reason = WindowCloseReason.Undefined;
+        dialog.Closing += (_, e) => reason = e.CloseReason;
+        dialog.Closed += (_, _) =>
+        {
+            if (reason == WindowCloseReason.WindowClosing)
+            {
+                action();
+            }
+        };
     }
 
     #endregion
@@ -91,7 +107,33 @@ public static class StartupNotice
             messages.Add(PackErrors(report.PackErrors));
         }
 
-        return messages.Count == 0 ? null : string.Join(Environment.NewLine + Environment.NewLine, messages);
+        return Combine([.. messages]);
+    }
+
+    // nullを除いて空行で区切る。何もなければnull
+    public static string Combine(params string[] messages)
+    {
+        var present = messages.Where(m => m != null).ToList();
+        return present.Count == 0 ? null : string.Join(Environment.NewLine + Environment.NewLine, present);
+    }
+
+    // 前回の終了時の保存失敗の記録を伝える文言。記録がなければnull
+    public static string FromShutdownError(string recordPath, ShutdownErrorReport report)
+    {
+        if (report == null)
+        {
+            return null;
+        }
+
+        if (report.Record is { } record)
+        {
+            var occurredAt = record.OccurredAt.ToLocalTime().ToString("G", CultureInfo.CurrentCulture);
+            return Format(() => QBTemplate.Resources.Setting_Notice_PreviousSaveFailed, occurredAt, record.FilePath, record.Reason);
+        }
+
+        return report.BackupPath != null
+            ? Format(() => QBTemplate.Resources.Setting_Notice_SaveRecordInvalid, recordPath, report.BackupPath)
+            : Format(() => QBTemplate.Resources.Setting_Notice_SaveRecordIncomplete, recordPath);
     }
 
     // 利用者に具体的な対処を示せる原因かどうか。示せない原因は捕捉せず伝播させる。
@@ -108,16 +150,6 @@ public static class StartupNotice
         return exception is SettingBackupException
             ? Format(() => QBTemplate.Resources.Setting_Error_BackupAccessDenied, exception.FilePath)
             : Format(() => QBTemplate.Resources.Setting_Error_ReadAccessDenied, exception.FilePath);
-    }
-
-    public static string SaveFailure(SettingSaveException exception)
-    {
-        return Format(() => QBTemplate.Resources.Setting_Error_SaveFailed, exception.FilePath, Reason(exception));
-    }
-
-    private static string Reason(Exception exception)
-    {
-        return exception.InnerException?.Message ?? exception.Message;
     }
 
     private static string Format(System.Linq.Expressions.Expression<Func<string>> resource, params object[] args)

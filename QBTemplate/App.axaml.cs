@@ -32,6 +32,13 @@ public partial class App
         Assembly.GetExecutingAssembly().GetName().Name,
         "Setting.toml");
 
+    // 設定の保存先と別の場所に置く。未作成のフォルダでもパスを得るため、存在を確認しない
+    private static readonly string ShutdownErrorFilePath = Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData, Environment.SpecialFolderOption.DoNotVerify),
+        Assembly.GetExecutingAssembly().GetName().Name,
+        "Logs",
+        "ShutdownError.toml");
+
     public override void Initialize()
     {
         AvaloniaXamlLoader.Load(this);
@@ -87,12 +94,13 @@ public partial class App
 
         host.StartAsync().GetAwaiter().GetResult();
 
+        var errorStore = new ShutdownErrorStore(ShutdownErrorFilePath);
         if (desktop.MainWindow is Window mainWindow)
         {
-            AttachShutdown(desktop, mainWindow, CreateShutdownCoordinator(mainWindow, host));
+            AttachShutdown(desktop, mainWindow, CreateShutdownCoordinator(mainWindow, host, errorStore));
         }
 
-        NotifySettingReport(desktop, appName, settingReport);
+        NotifyStartupReport(desktop, appName, settingReport, errorStore);
     }
 
     // 起動を意図的に中止する。通知が閉じたら、終了確認を経ずに終了コード1で終了する
@@ -106,25 +114,39 @@ public partial class App
         dialog.Show();
     }
 
-    private static void NotifySettingReport(IClassicDesktopStyleApplicationLifetime desktop, string appName, SettingLoadReport report)
+    // 前回の終了時の保存失敗と、設定の読込結果を1つの通知にまとめる
+    private static void NotifyStartupReport(
+        IClassicDesktopStyleApplicationLifetime desktop,
+        string appName,
+        SettingLoadReport report,
+        ShutdownErrorStore errorStore)
     {
-        var message = StartupNotice.FromReport(SettingFilePath, report);
+        var errorReport = errorStore.Load();
+        var message = StartupNotice.Combine(
+            StartupNotice.FromShutdownError(errorStore.FilePath, errorReport),
+            StartupNotice.FromReport(SettingFilePath, report));
         if (message == null)
         {
             return;
         }
 
         var dialog = StartupNotice.CreateDialog(appName, message, DialogType.Alert);
+        if (errorReport != null)
+        {
+            StartupNotice.WhenClosedByUser(dialog, errorStore.DeleteNotified);
+        }
+
         dialog.Show(desktop.MainWindow);
     }
 
-    private static ShutdownCoordinator CreateShutdownCoordinator(Window mainWindow, IHost host)
+    private static ShutdownCoordinator CreateShutdownCoordinator(Window mainWindow, IHost host, ShutdownErrorStore errorStore)
     {
         return new ShutdownCoordinator(
             confirmAsync: () => mainWindow.DataContext is IWindowClosingAware aware
                 ? aware.OnWindowClosingAsync()
                 : Task.FromResult(true),
             saveSettings: () => host.Services.GetRequiredService<ISettingService>().Save(),
+            recordSaveFailure: errorStore.Record,
             stopHostAsync: () => host.StopAsync(),
             disposeHost: () => host.Dispose());
     }

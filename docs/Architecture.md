@@ -1,7 +1,7 @@
 # QBTemplate アーキテクチャ
 
 更新者：ClaudeC
-最終更新日時：2026-12-01 11:19
+最終更新日時：2026-12-01 11:32
 
 QBTemplateの全体構成、責務分担、DI、共通ライブラリ `libQBAvalonia` との関係を説明します。概要とビルド方法は [README](../README.md) を参照してください。
 
@@ -36,7 +36,7 @@ QBTemplate/
 |---|---|---|
 | DI属性 | 属性を走査してサービスを登録する（`App.ConfigureServices`） | 属性の定義（`Attributes/DIAttributes.cs`） |
 | ナビゲーション | `NavigationService`、`PageService`、`PageRegistration` | `DIPage` 属性と `PageCacheMode` |
-| 設定 | `AppSettings`、`SettingService`、通知文言（`StartupNotice`） | `ISettingStore<T>`、`TomlSettingStore<T>`、読み込み結果・例外 |
+| 設定 | `AppSettings`、`SettingService`、保存失敗の記録（`ShutdownErrorStore`）、通知文言（`StartupNotice`） | `ISettingStore<T>`、`TomlSettingStore<T>`、読み込み結果・例外 |
 | ローカライズ | リソース（`Resources.resx`）、言語切り替えUI、通知文言 | `LocalizationManager`、`LocExtension`、言語パックの検証 |
 | ダイアログ・ウィンドウ | 文言の差し替え（`RegisterDialogTexts`） | `DialogService`、`WindowService`、`GenericDialog`、Progress表示 |
 
@@ -74,7 +74,7 @@ DIコンテナはMicrosoft.Extensions.DependencyInjectionを使います。`App.
 2. 初期言語を `en-US` に統一します。
 3. 共通ダイアログの既定文言を `LocalizationManager` 経由に差し替えます。
 4. ホストを構築し、メインウィンドウの生成前に設定を読み込みます。利用者が対処できる原因で読み込めない場合は、通知して起動を中止します（詳細は[Settings](Settings.md)を参照してください）。
-5. ホストを開始してメインウィンドウを表示し、通知すべき事象があればダイアログで知らせます。
+5. ホストを開始してメインウィンドウを表示します。前回の終了時の保存失敗の記録を読み、通知すべき事象があれば設定の読み込み結果とまとめて1つのダイアログで知らせます。
 
 起動中の回復できない例外（ホストの構築・開始の失敗など）は捕捉せず、異常終了します。ホストはMicrosoft.Extensions.Hostingの標準構成で、構成ファイルの基準フォルダだけを実行ファイルの場所にします。`appsettings.json` は使わず、配置しません。
 
@@ -92,7 +92,7 @@ DIコンテナはMicrosoft.Extensions.DependencyInjectionを使います。`App.
 通常終了は、メインウィンドウの `Closing` だけで受けます（`App.AttachShutdown`）。ウィンドウの×、Alt+F4、メニューの閉じる、`TryShutdown()` が該当します。閉じる操作をいったん取り消し、`ShutdownCoordinator.RunAsync` が次の順に処理してから、終了コードを指定して終了します。
 
 1. アプリ固有の確認と非同期処理（`ShellViewModel.OnWindowClosingAsync`）。`false` を返すと終了を取り消し、通常の状態へ戻ります。
-2. 設定の保存。失敗しても終了は続け、診断ログ（`Trace`）へ記録して終了コードを1にします。
+2. 設定の保存。失敗しても終了は続け、失敗を記録して次回起動時に通知し、終了コードを1にします（[Settings](Settings.md)）。記録にも失敗した場合は、両方の例外をまとめて伝播します。
 3. ホストの停止（`StopAsync`）と破棄（`Dispose`）。
 
 処理中の再度の閉じる操作は無視します。停止などの例外は捕捉せず伝播します。ホストの破棄は `finally` で行います。

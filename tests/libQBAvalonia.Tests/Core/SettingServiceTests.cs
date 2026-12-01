@@ -214,6 +214,16 @@ public sealed class SettingServiceTests : IDisposable
         Assert.Equal("en-US", QBTemplate.Resources.Culture.Name);
     }
 
+    private string PreviousSaveFailureNotice() => QBTemplate.Services.StartupNotice.FromShutdownError(
+        "ShutdownError.toml",
+        new ShutdownErrorReport(new ShutdownErrorRecord
+        {
+            OccurredAt = DateTimeOffset.Now,
+            FilePath = SettingPath,
+            Reason = "x",
+            ExceptionDetail = "x",
+        }));
+
     [Fact]
     public void Load_SavedJapanese_SwitchesStartupNoticesToJapanese_ThenCanSwitchBack()
     {
@@ -224,11 +234,11 @@ public sealed class SettingServiceTests : IDisposable
 
         service.Load();
 
-        var ja = QBTemplate.Services.StartupNotice.SaveFailure(new SettingSaveException(SettingPath, new IOException("x")));
+        var ja = PreviousSaveFailureNotice();
         Assert.Contains("保存できませんでした", ja);
 
         service.Language = "en-US";
-        var en = QBTemplate.Services.StartupNotice.SaveFailure(new SettingSaveException(SettingPath, new IOException("x")));
+        var en = PreviousSaveFailureNotice();
         Assert.Contains("could not be saved", en);
     }
 
@@ -244,7 +254,7 @@ public sealed class SettingServiceTests : IDisposable
 
         Assert.Equal("en-US", service.Language);
         Assert.Contains("could not be saved",
-            QBTemplate.Services.StartupNotice.SaveFailure(new SettingSaveException(SettingPath, new IOException("x"))));
+            PreviousSaveFailureNotice());
     }
 
     [Theory]

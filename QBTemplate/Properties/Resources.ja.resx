@@ -199,14 +199,32 @@
 設定ファイル:
 {0}</value>
   </data>
-  <data name="Setting_Error_SaveFailed" xml:space="preserve">
-    <value>設定を保存できませんでした。以前の設定ファイルは変更していません。
+  <data name="Setting_Notice_PreviousSaveFailed" xml:space="preserve">
+    <value>前回の終了時に設定を保存できませんでした。以前の設定ファイルは変更していません。
 
-設定ファイル:
+日時:
 {0}
 
+設定ファイル:
+{1}
+
 理由:
+{2}</value>
+  </data>
+  <data name="Setting_Notice_SaveRecordInvalid" xml:space="preserve">
+    <value>設定の保存失敗の記録を読み取れませんでした。
+
+記録ファイル:
+{0}
+
+元の記録の退避先:
 {1}</value>
+  </data>
+  <data name="Setting_Notice_SaveRecordIncomplete" xml:space="preserve">
+    <value>設定の保存失敗の記録を読み取れませんでした。
+
+記録ファイル:
+{0}</value>
   </data>
   <data name="Alert_AlreadyRunning" xml:space="preserve">
     <value>アプリケーションは既に起動しています。</value>

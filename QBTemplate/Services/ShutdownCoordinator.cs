@@ -4,7 +4,7 @@ using libQBAvalonia.Settings;
 namespace QBTemplate.Services;
 
 // アプリが制御できる通常終了を、非同期の1経路にまとめる。UIスレッドから使うこと。
-// 順序：アプリ固有の確認・非同期処理 → 設定保存 → StopAsync → Dispose → 終了コードの返却。
+// 順序：アプリ固有の確認・非同期処理 → 設定保存（失敗したら記録） → StopAsync → Dispose → 終了コードの返却。
 // OSの終了、強制終了、プロセスの停止などは対象外で、後始末を保証しない。
 // 回復できない例外は呼び出し元へ伝える。
 public sealed class ShutdownCoordinator
@@ -21,17 +21,20 @@ public sealed class ShutdownCoordinator
 
     private readonly Func<Task<bool>> _confirmAsync;
     private readonly Action _saveSettings;
+    private readonly Action<SettingSaveException> _recordSaveFailure;
     private readonly Func<Task> _stopHostAsync;
     private readonly Action _disposeHost;
 
     public ShutdownCoordinator(
         Func<Task<bool>> confirmAsync,
         Action saveSettings,
+        Action<SettingSaveException> recordSaveFailure,
         Func<Task> stopHostAsync,
         Action disposeHost)
     {
         _confirmAsync = confirmAsync;
         _saveSettings = saveSettings;
+        _recordSaveFailure = recordSaveFailure;
         _stopHostAsync = stopHostAsync;
         _disposeHost = disposeHost;
     }
@@ -63,8 +66,9 @@ public sealed class ShutdownCoordinator
             }
             catch (SettingSaveException ex)
             {
-                // 保存に失敗しても終了は続け、終了コードで失敗を伝える
+                // 保存に失敗しても終了は続け、記録して次回起動時に通知する
                 Trace.TraceError($"Failed to save the settings: {ex}");
+                RecordSaveFailure(ex);
                 exitCode = SaveFailureExitCode;
             }
 
@@ -83,5 +87,18 @@ public sealed class ShutdownCoordinator
 
         State = ShutdownState.Stopped;
         return exitCode;
+    }
+
+    private void RecordSaveFailure(SettingSaveException failure)
+    {
+        try
+        {
+            _recordSaveFailure(failure);
+        }
+        catch (Exception ex)
+        {
+            // 記録の失敗だけを伝えると元の保存失敗が失われるため、まとめて伝える
+            throw new AggregateException("Failed to save the settings, and the failure could not be recorded.", failure, ex);
+        }
     }
 }

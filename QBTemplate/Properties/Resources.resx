@@ -199,14 +199,32 @@ Check the permissions of the settings folder, then start the application again.
 Settings file:
 {0}</value>
   </data>
-  <data name="Setting_Error_SaveFailed" xml:space="preserve">
-    <value>The settings could not be saved. The previous settings file was not changed.
+  <data name="Setting_Notice_PreviousSaveFailed" xml:space="preserve">
+    <value>The settings could not be saved when the application last closed. The previous settings file was not changed.
 
-Settings file:
+Date and time:
 {0}
 
+Settings file:
+{1}
+
 Reason:
+{2}</value>
+  </data>
+  <data name="Setting_Notice_SaveRecordInvalid" xml:space="preserve">
+    <value>The record of a failure to save the settings could not be read.
+
+Record file:
+{0}
+
+The original record was saved as:
 {1}</value>
+  </data>
+  <data name="Setting_Notice_SaveRecordIncomplete" xml:space="preserve">
+    <value>The record of a failure to save the settings could not be read.
+
+Record file:
+{0}</value>
   </data>
   <data name="Alert_AlreadyRunning" xml:space="preserve">
     <value>Application is already running.</value>

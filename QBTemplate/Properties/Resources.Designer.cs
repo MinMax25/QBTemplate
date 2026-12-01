@@ -672,14 +672,32 @@ namespace QBTemplate {
         }
 
         /// <summary>
-        ///   The settings could not be saved. The previous settings file was not changed. に類似しているローカライズされた文字列を検索します。
+        ///   The settings could not be saved when the application last closed. The previous settings file was not changed. に類似しているローカライズされた文字列を検索します。
         /// </summary>
-        public static string Setting_Error_SaveFailed {
+        public static string Setting_Notice_PreviousSaveFailed {
             get {
-                return ResourceManager.GetString("Setting_Error_SaveFailed", resourceCulture);
+                return ResourceManager.GetString("Setting_Notice_PreviousSaveFailed", resourceCulture);
             }
         }
-        
+
+        /// <summary>
+        ///   The record of a failure to save the settings could not be read. に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Setting_Notice_SaveRecordInvalid {
+            get {
+                return ResourceManager.GetString("Setting_Notice_SaveRecordInvalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   The record of a failure to save the settings could not be read. に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Setting_Notice_SaveRecordIncomplete {
+            get {
+                return ResourceManager.GetString("Setting_Notice_SaveRecordIncomplete", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Accent Color に類似しているローカライズされた文字列を検索します。
         /// </summary>
