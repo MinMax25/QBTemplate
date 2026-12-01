@@ -22,7 +22,8 @@ public sealed class AppInitializationSmokeTests
         using var about = new AboutViewModel();
 
         Assert.False(string.IsNullOrWhiteSpace(about.ApplicationName));
-        Assert.StartsWith("Version ", about.Version);
+        // 版表記の語はローカライズされるため、版番号が含まれることを確認する
+        Assert.Contains(AboutViewModel.ResolveVersion(typeof(QBTemplate.App).Assembly), about.Version);
         Assert.Equal(licenseText, about.License);
 
         if (string.Equals(about.ApplicationName, TemplateAssemblyName, StringComparison.Ordinal))

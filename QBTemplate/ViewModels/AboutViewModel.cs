@@ -2,6 +2,7 @@ using System.IO;
 using System.Reflection;
 using CommunityToolkit.Mvvm.ComponentModel;
 using libQBAvalonia.Attributes;
+using libQBAvalonia.Localization;
 using QBTemplate.Views;
 
 namespace QBTemplate.ViewModels;
@@ -25,13 +26,24 @@ public partial class AboutViewModel : ViewModelBase
 
     #endregion
 
+    #region Properties
+
+    // Aboutはモーダル表示で、表示中に言語は切り替わらないため、表示のたびに現在の言語で組み立てる
+    public string WindowTitle => string.Format(
+        LocalizationManager.Instance["QBTemplate.Resources.MenuHelpAboutCaption"] ?? QBTemplate.Resources.MenuHelpAboutCaption,
+        ApplicationName);
+
+    #endregion
+
     #region ctor
 
     public AboutViewModel()
     {
         var assembly = typeof(App).Assembly;
         ApplicationName = assembly.GetName().Name;
-        Version = $"Version {ResolveVersion(assembly)}";
+        Version = string.Format(
+            LocalizationManager.Instance["QBTemplate.Resources.About_Version"] ?? QBTemplate.Resources.About_Version,
+            ResolveVersion(assembly));
 
         string path = Path.Combine(AppContext.BaseDirectory, "Resources", "license.txt");
         if (File.Exists(path))

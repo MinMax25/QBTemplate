@@ -36,7 +36,7 @@
             <HeaderedContentControl
                 Grid.Column="0"
                 Classes="GroupBox"
-                Header="ListBox Sample">
+                Header="{loc:Loc Key=QBTemplate.Resources.Sample_ListBoxHeader}">
 
                 <ListBox
                     Classes="Standard"
@@ -55,7 +55,7 @@
             <HeaderedContentControl
                 Grid.Column="1"
                 Classes="GroupBox"
-                Header="DataGrid Sample">
+                Header="{loc:Loc Key=QBTemplate.Resources.Sample_DataGridHeader}">
 
                 <DockPanel>
                     <TextBlock

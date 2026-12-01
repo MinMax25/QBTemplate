@@ -27,25 +27,26 @@ public class StartupNoticeTests
     }
 
     [Fact]
-    public void FromReport_InvalidFile_MentionsDefaultsAndTheBackupPath()
+    public void FromReport_InvalidFile_TellsTheDefaultsAndListsBothPathsSeparately()
     {
         var backup = FilePath + ".20261121-153012.bak";
 
-        var message = StartupNotice.FromReport(FilePath, new SettingLoadReport(backup, null));
+        var content = StartupNotice.FromReport(FilePath, new SettingLoadReport(backup, null));
 
-        Assert.Contains(FilePath, message);
-        Assert.Contains(backup, message);
-        Assert.Contains("invalid", message);
-        Assert.Contains("default settings", message);
+        Assert.Contains("invalid", content.Message);
+        Assert.Contains("default settings", content.Message);
+        Assert.DoesNotContain(FilePath, content.Message);
+        Assert.Equal([("Settings file", FilePath), ("Backup of the original file", backup)], Paths(content));
     }
 
     [Fact]
     public void FromReport_InvalidLanguage_MentionsTheCodeAndFallback()
     {
-        var message = StartupNotice.FromReport(FilePath, new SettingLoadReport(null, "xx-broken"));
+        var content = StartupNotice.FromReport(FilePath, new SettingLoadReport(null, "xx-broken"));
 
-        Assert.Contains("xx-broken", message);
-        Assert.Contains("en-US", message);
+        Assert.Contains("xx-broken", content.Message);
+        Assert.Contains("en-US", content.Message);
+        Assert.Empty(content.Paths);
     }
 
     [Fact]
@@ -69,15 +70,15 @@ public class StartupNoticeTests
         var read = StartupNotice.LoadFailure(new SettingReadException(FilePath, denied));
         var backup = StartupNotice.LoadFailure(new SettingBackupException(FilePath, denied));
 
-        Assert.Contains("Access to the settings file was denied", read);
-        Assert.Contains("access was denied while backing it up", backup);
-        foreach (var message in new[] { read, backup })
+        Assert.Contains("Access to the settings file was denied", read.Message);
+        Assert.Contains("access was denied while backing it up", backup.Message);
+        foreach (var content in new[] { read, backup })
         {
-            Assert.Contains(FilePath, message);
-            Assert.Contains("permissions", message);
-            Assert.Contains("cannot start", message);
+            Assert.Equal([("Settings file", FilePath)], Paths(content));
+            Assert.Contains("permissions", content.Message);
+            Assert.Contains("cannot start", content.Message);
             // 例外の技術詳細は画面へ出さず、診断出力に残す
-            Assert.DoesNotContain("technical detail", message);
+            Assert.DoesNotContain("technical detail", content.Message);
         }
     }
 
@@ -96,36 +97,46 @@ public class StartupNoticeTests
     }
 
     [Fact]
-    public void FromShutdownError_TellsWhenWhatAndWhy_WithoutTheExceptionDetail()
+    public void FromShutdownError_TellsWhenAndWhyWithTheFileAsAPathItem_WithoutTheExceptionDetail()
     {
-        var message = StartupNotice.FromShutdownError("record.toml", SaveFailureReport());
+        var content = StartupNotice.FromShutdownError("record.toml", SaveFailureReport());
 
-        Assert.Contains("could not be saved", message);
-        Assert.Contains("2026", message);
-        Assert.Contains(FilePath, message);
-        Assert.Contains("disk full", message);
-        Assert.DoesNotContain("technical stack trace", message);
+        Assert.Contains("could not be saved", content.Message);
+        Assert.Contains("2026", content.Message);
+        Assert.Contains("disk full", content.Message);
+        Assert.DoesNotContain("technical stack trace", content.Message);
+        Assert.DoesNotContain(FilePath, content.Message);
+        Assert.Equal([("Settings file", FilePath)], Paths(content));
     }
 
     [Theory]
     [InlineData("record.toml.bak")]
     [InlineData(null)]
-    public void FromShutdownError_UnreadableRecord_MentionsTheRecordAndTheBackupWhenThereIsOne(string? backupPath)
+    public void FromShutdownError_UnreadableRecord_ListsTheRecordAndTheBackupWhenThereIsOne(string? backupPath)
     {
-        var message = StartupNotice.FromShutdownError("record.toml", new ShutdownErrorReport(null!, backupPath!));
+        var content = StartupNotice.FromShutdownError("record.toml", new ShutdownErrorReport(null!, backupPath!));
 
-        Assert.Contains("could not be read", message);
-        Assert.Contains("record.toml", message);
-        Assert.Equal(backupPath != null, message.Contains("saved as"));
+        Assert.Contains("could not be read", content.Message);
+        (string, string)[] expected = backupPath == null
+            ? [("Failure record file", "record.toml")]
+            : [("Failure record file", "record.toml"), ("Backup of the original record", backupPath)];
+        Assert.Equal(expected, Paths(content));
     }
 
     [Fact]
-    public void Combine_JoinsOnlyTheMessagesThatExist()
+    public void Combine_JoinsTheMessagesAndListsThePathsInOrder()
     {
+        var first = new NoticeContent("a", [new DialogPathItem("A", "1")]);
+        var second = new NoticeContent("b", [new DialogPathItem("B", "2")]);
+
         Assert.Null(StartupNotice.Combine(null!, null!));
-        Assert.Equal("a", StartupNotice.Combine("a", null!));
-        Assert.Equal($"a{Environment.NewLine}{Environment.NewLine}b", StartupNotice.Combine("a", "b"));
+        Assert.Equal("a", StartupNotice.Combine(first, null!).Message);
+        var combined = StartupNotice.Combine(first, second);
+        Assert.Equal($"a{Environment.NewLine}{Environment.NewLine}b", combined.Message);
+        Assert.Equal([("A", "1"), ("B", "2")], Paths(combined));
     }
+
+    private static IEnumerable<(string, string)> Paths(NoticeContent content) => content.Paths.Select(p => (p.Label, p.Path));
 
     [Fact]
     public void Messages_AreLocalized()
@@ -133,9 +144,10 @@ public class StartupNoticeTests
         LocalizationManager.Instance.SetCulture("ja-JP");
         try
         {
-            var message = StartupNotice.FromShutdownError("record.toml", SaveFailureReport());
+            var content = StartupNotice.FromShutdownError("record.toml", SaveFailureReport());
 
-            Assert.Contains("保存できませんでした", message);
+            Assert.Contains("保存できませんでした", content.Message);
+            Assert.Equal([("設定ファイル", FilePath)], Paths(content));
         }
         finally
         {
@@ -151,7 +163,7 @@ public class StartupNoticeTests
         await session.Dispatch(
             async () =>
             {
-                var window = StartupNotice.CreateDialog("QBTemplate", "message body", DialogType.Error);
+                var window = StartupNotice.CreateDialog("QBTemplate", new NoticeContent("message body", [new DialogPathItem("Settings file", FilePath)]), DialogType.Error);
                 var vm = (GenericDialogViewModel)window.DataContext!;
                 var closed = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
                 window.Closed += (_, _) => closed.SetResult();
@@ -159,6 +171,7 @@ public class StartupNoticeTests
                 window.Show();
                 Assert.True(window.IsVisible);
                 Assert.Equal("message body", vm.Message);
+                Assert.Equal(FilePath, Assert.Single(vm.PathItems).Path);
                 Assert.False(vm.ShowCancel);
 
                 vm.OkCommand.Execute(null);
@@ -185,7 +198,7 @@ public class StartupNoticeTests
             {
                 var owner = new Window();
                 owner.Show();
-                var dialog = StartupNotice.CreateDialog("QBTemplate", "message body", DialogType.Alert);
+                var dialog = StartupNotice.CreateDialog("QBTemplate", new NoticeContent("message body", []), DialogType.Alert);
                 var calls = 0;
                 var closed = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
                 StartupNotice.WhenClosedByUser(dialog, () => calls++);

@@ -12,9 +12,9 @@ public static class StartupNotice
 {
     #region Dialog
 
-    public static GenericDialog CreateDialog(string title, string message, DialogType type)
+    public static GenericDialog CreateDialog(string title, NoticeContent content, DialogType type)
     {
-        var options = GenericDialogOptions.Create(type, message, title);
+        var options = GenericDialogOptions.Create(type, content.Message, title);
 
         var vm = new GenericDialogViewModel
         {
@@ -22,6 +22,7 @@ public static class StartupNotice
             Message = options.Message,
             IconKind = options.IconKind,
             IconColor = options.IconColor,
+            PathItems = content.Paths,
             ShowCancel = false
         };
 
@@ -49,9 +50,14 @@ public static class StartupNotice
 
     #region Message
 
-    public static string InvalidFile(string filePath, string backupPath)
+    public static NoticeContent InvalidFile(string filePath, string backupPath)
     {
-        return Format(() => QBTemplate.Resources.Setting_Notice_FileInvalid, filePath, backupPath);
+        return new NoticeContent(
+            Text(() => QBTemplate.Resources.Setting_Notice_FileInvalidStarted),
+            [
+                PathItem(() => QBTemplate.Resources.Notice_Path_SettingFile, filePath),
+                PathItem(() => QBTemplate.Resources.Notice_Path_SettingBackup, backupPath),
+            ]);
     }
 
     public static string InvalidLanguage(string languageCode)
@@ -69,26 +75,28 @@ public static class StartupNotice
         return Format(() => QBTemplate.Resources.Language_Notice_LanguagePackDisabled, languageCode);
     }
 
-    public static string PackErrors(IReadOnlyList<LanguagePackError> errors)
+    public static NoticeContent PackErrors(IReadOnlyList<LanguagePackError> errors)
     {
-        var lines = new List<string> { LocalizationManager.Instance.Require(() => QBTemplate.Resources.Language_Notice_PackErrors) };
+        var lines = new List<string> { Text(() => QBTemplate.Resources.Language_Notice_PackErrors) };
+        var paths = new List<DialogPathItem>();
 
         foreach (var error in errors)
         {
             lines.Add(string.Empty);
-            lines.Add(Format(() => QBTemplate.Resources.Language_Notice_PackErrorItem, error.FolderName, error.Path, error.Reason));
+            lines.Add(Format(() => QBTemplate.Resources.Language_Notice_PackErrorDetail, error.FolderName, error.Reason));
+            paths.Add(new DialogPathItem(Format(() => QBTemplate.Resources.Notice_Path_LanguagePack, error.FolderName), error.Path));
         }
 
-        return string.Join(Environment.NewLine, lines);
+        return new NoticeContent(string.Join(Environment.NewLine, lines), paths);
     }
 
-    public static string FromReport(string filePath, SettingLoadReport report)
+    public static NoticeContent FromReport(string filePath, SettingLoadReport report)
     {
-        var messages = new List<string>();
+        var notices = new List<NoticeContent>();
 
         if (report.IsFileInvalid)
         {
-            messages.Add(InvalidFile(filePath, report.BackupPath));
+            notices.Add(InvalidFile(filePath, report.BackupPath));
         }
 
         var fallbackCode = report.InvalidLanguage ?? report.UnavailableLanguage;
@@ -97,28 +105,33 @@ public static class StartupNotice
             var isDisabledPack = report.HasPackErrors
                 && report.PackErrors.Any(e => string.Equals(e.FolderName, fallbackCode, StringComparison.OrdinalIgnoreCase));
 
-            messages.Add(isDisabledPack ? DisabledPackLanguage(fallbackCode)
+            var message = isDisabledPack ? DisabledPackLanguage(fallbackCode)
                 : report.IsLanguageInvalid ? InvalidLanguage(fallbackCode)
-                : UnavailableLanguage(fallbackCode));
+                : UnavailableLanguage(fallbackCode);
+            notices.Add(new NoticeContent(message, []));
         }
 
         if (report.HasPackErrors)
         {
-            messages.Add(PackErrors(report.PackErrors));
+            notices.Add(PackErrors(report.PackErrors));
         }
 
-        return Combine([.. messages]);
+        return Combine([.. notices]);
     }
 
-    // nullを除いて空行で区切る。何もなければnull
-    public static string Combine(params string[] messages)
+    // nullを除き、本文は空行で区切り、パス項目は順に並べる。何もなければnull
+    public static NoticeContent Combine(params NoticeContent[] notices)
     {
-        var present = messages.Where(m => m != null).ToList();
-        return present.Count == 0 ? null : string.Join(Environment.NewLine + Environment.NewLine, present);
+        var present = notices.Where(n => n != null).ToList();
+        return present.Count == 0
+            ? null
+            : new NoticeContent(
+                string.Join(Environment.NewLine + Environment.NewLine, present.Select(n => n.Message)),
+                present.SelectMany(n => n.Paths).ToList());
     }
 
-    // 前回の終了時の保存失敗の記録を伝える文言。記録がなければnull
-    public static string FromShutdownError(string recordPath, ShutdownErrorReport report)
+    // 前回の終了時の保存失敗の記録を伝える内容。記録がなければnull
+    public static NoticeContent FromShutdownError(string recordPath, ShutdownErrorReport report)
     {
         if (report == null)
         {
@@ -128,12 +141,18 @@ public static class StartupNotice
         if (report.Record is { } record)
         {
             var occurredAt = record.OccurredAt.ToLocalTime().ToString("G", CultureInfo.CurrentCulture);
-            return Format(() => QBTemplate.Resources.Setting_Notice_PreviousSaveFailed, occurredAt, record.FilePath, record.Reason);
+            return new NoticeContent(
+                Format(() => QBTemplate.Resources.Setting_Notice_LastSaveFailed, occurredAt, record.Reason),
+                [PathItem(() => QBTemplate.Resources.Notice_Path_SettingFile, record.FilePath)]);
         }
 
-        return report.BackupPath != null
-            ? Format(() => QBTemplate.Resources.Setting_Notice_SaveRecordInvalid, recordPath, report.BackupPath)
-            : Format(() => QBTemplate.Resources.Setting_Notice_SaveRecordIncomplete, recordPath);
+        var paths = new List<DialogPathItem> { PathItem(() => QBTemplate.Resources.Notice_Path_SaveRecord, recordPath) };
+        if (report.BackupPath != null)
+        {
+            paths.Add(PathItem(() => QBTemplate.Resources.Notice_Path_SaveRecordBackup, report.BackupPath));
+        }
+
+        return new NoticeContent(Text(() => QBTemplate.Resources.Setting_Notice_SaveRecordUnreadable), paths);
     }
 
     // 利用者に具体的な対処を示せる原因かどうか。示せない原因は捕捉せず伝播させる。
@@ -144,18 +163,28 @@ public static class StartupNotice
             && exception.InnerException is UnauthorizedAccessException;
     }
 
-    // IsUserCorrectable が true の例外について、対象・原因・対処を伝える文言を返す
-    public static string LoadFailure(SettingStoreException exception)
+    // IsUserCorrectable が true の例外について、対象・原因・対処を伝える内容を返す
+    public static NoticeContent LoadFailure(SettingStoreException exception)
     {
-        return exception is SettingBackupException
-            ? Format(() => QBTemplate.Resources.Setting_Error_BackupAccessDenied, exception.FilePath)
-            : Format(() => QBTemplate.Resources.Setting_Error_ReadAccessDenied, exception.FilePath);
+        var message = exception is SettingBackupException
+            ? Text(() => QBTemplate.Resources.Setting_Error_BackupDenied)
+            : Text(() => QBTemplate.Resources.Setting_Error_ReadDenied);
+        return new NoticeContent(message, [PathItem(() => QBTemplate.Resources.Notice_Path_SettingFile, exception.FilePath)]);
+    }
+
+    private static DialogPathItem PathItem(System.Linq.Expressions.Expression<Func<string>> label, string path)
+    {
+        return new DialogPathItem(Text(label), path);
+    }
+
+    private static string Text(System.Linq.Expressions.Expression<Func<string>> resource)
+    {
+        return LocalizationManager.Instance.Require(resource);
     }
 
     private static string Format(System.Linq.Expressions.Expression<Func<string>> resource, params object[] args)
     {
-        var template = LocalizationManager.Instance.Require(resource);
-        return string.Format(CultureInfo.CurrentCulture, template, args);
+        return string.Format(CultureInfo.CurrentCulture, Text(resource), args);
     }
 
     #endregion

@@ -93,7 +93,7 @@ public sealed class ShutdownErrorStoreTests : IDisposable
         await HeadlessTestSession.Instance.Value.Dispatch(
             async () =>
             {
-                var notice = StartupNotice.CreateDialog("QBTemplate", "message body", DialogType.Alert);
+                var notice = StartupNotice.CreateDialog("QBTemplate", new QBTemplate.Models.NoticeContent("message body", []), DialogType.Alert);
                 var closed = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
                 StartupNotice.WhenClosedByUser(notice, store.DeleteNotified);
                 notice.Closed += (_, _) => closed.SetResult();

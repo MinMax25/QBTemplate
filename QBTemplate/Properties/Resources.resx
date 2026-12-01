@@ -159,15 +159,6 @@
   <data name="Alert_FileNotFound" xml:space="preserve">
     <value>File Not Found!</value>
   </data>
-  <data name="Setting_Notice_FileInvalid" xml:space="preserve">
-    <value>The settings file was invalid, so the application started with default settings.
-
-Settings file:
-{0}
-
-The original file was saved as:
-{1}</value>
-  </data>
   <data name="Setting_Notice_LanguageInvalid" xml:space="preserve">
     <value>The saved language setting &quot;{0}&quot; is not valid, so English (en-US) is used. Other settings were not changed.</value>
   </data>
@@ -179,52 +170,6 @@ The original file was saved as:
   </data>
   <data name="Language_Notice_PackErrors" xml:space="preserve">
     <value>Some language packs were invalid and were not loaded. The application started normally. The files were not changed, so please check and fix them.</value>
-  </data>
-  <data name="Language_Notice_PackErrorItem" xml:space="preserve">
-    <value>Language: {0}
-File: {1}
-Cause: {2}</value>
-  </data>
-  <data name="Setting_Error_ReadAccessDenied" xml:space="preserve">
-    <value>Access to the settings file was denied, so the application cannot start. The file was not changed.
-Check the permissions of the file and its folder, then start the application again.
-
-Settings file:
-{0}</value>
-  </data>
-  <data name="Setting_Error_BackupAccessDenied" xml:space="preserve">
-    <value>The settings file is invalid, and access was denied while backing it up, so the application cannot start. The file was not changed.
-Check the permissions of the settings folder, then start the application again.
-
-Settings file:
-{0}</value>
-  </data>
-  <data name="Setting_Notice_PreviousSaveFailed" xml:space="preserve">
-    <value>The settings could not be saved when the application last closed. The previous settings file was not changed.
-
-Date and time:
-{0}
-
-Settings file:
-{1}
-
-Reason:
-{2}</value>
-  </data>
-  <data name="Setting_Notice_SaveRecordInvalid" xml:space="preserve">
-    <value>The record of a failure to save the settings could not be read.
-
-Record file:
-{0}
-
-The original record was saved as:
-{1}</value>
-  </data>
-  <data name="Setting_Notice_SaveRecordIncomplete" xml:space="preserve">
-    <value>The record of a failure to save the settings could not be read.
-
-Record file:
-{0}</value>
   </data>
   <data name="Alert_AlreadyRunning" xml:space="preserve">
     <value>Application is already running.</value>
@@ -428,4 +373,103 @@ Record file:
   <data name="Sample_Rows" xml:space="preserve"><value>Rows</value></data>
   <data name="Sample_Selected" xml:space="preserve"><value>Selected</value></data>
   <data name="Error_OpenDocumentFailed" xml:space="preserve"><value>Could not open the documentation. Please check that a default browser or viewer is configured.</value></data>
+  <data name="Setting_Notice_FileInvalidStarted" xml:space="preserve">
+    <value>The settings file was invalid, so the application started with default settings. The original file was saved as a backup.</value>
+  </data>
+  <data name="Setting_Error_ReadDenied" xml:space="preserve">
+    <value>Access to the settings file was denied, so the application cannot start. The file was not changed.
+Check the permissions of the file and its folder, then start the application again.</value>
+  </data>
+  <data name="Setting_Error_BackupDenied" xml:space="preserve">
+    <value>The settings file is invalid, and access was denied while backing it up, so the application cannot start. The file was not changed.
+Check the permissions of the settings folder, then start the application again.</value>
+  </data>
+  <data name="Setting_Notice_LastSaveFailed" xml:space="preserve">
+    <value>The settings could not be saved when the application last closed. The previous settings file was not changed.
+
+Date and time:
+{0}
+
+Reason:
+{1}</value>
+  </data>
+  <data name="Setting_Notice_SaveRecordUnreadable" xml:space="preserve">
+    <value>The record of a failure to save the settings could not be read.</value>
+  </data>
+  <data name="Language_Notice_PackErrorDetail" xml:space="preserve">
+    <value>Language: {0}
+Cause: {1}</value>
+  </data>
+  <data name="Notice_Path_SettingFile" xml:space="preserve">
+    <value>Settings file</value>
+  </data>
+  <data name="Notice_Path_SettingBackup" xml:space="preserve">
+    <value>Backup of the original file</value>
+  </data>
+  <data name="Notice_Path_SaveRecord" xml:space="preserve">
+    <value>Failure record file</value>
+  </data>
+  <data name="Notice_Path_SaveRecordBackup" xml:space="preserve">
+    <value>Backup of the original record</value>
+  </data>
+  <data name="Notice_Path_LanguagePack" xml:space="preserve">
+    <value>Language pack ({0})</value>
+  </data>
+  <data name="About_License" xml:space="preserve">
+    <value>License</value>
+  </data>
+  <data name="About_Version" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="Setting_Theme" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="Setting_ThemeLight" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="Setting_ThemeDark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="Setting_Color_Steel" xml:space="preserve">
+    <value>Steel</value>
+  </data>
+  <data name="Setting_Color_Blue" xml:space="preserve">
+    <value>Blue</value>
+  </data>
+  <data name="Setting_Color_Cyan" xml:space="preserve">
+    <value>Cyan</value>
+  </data>
+  <data name="Setting_Color_Teal" xml:space="preserve">
+    <value>Teal</value>
+  </data>
+  <data name="Setting_Color_Green" xml:space="preserve">
+    <value>Green</value>
+  </data>
+  <data name="Setting_Color_Lime" xml:space="preserve">
+    <value>Lime</value>
+  </data>
+  <data name="Setting_Color_Yellow" xml:space="preserve">
+    <value>Yellow</value>
+  </data>
+  <data name="Setting_Color_Orange" xml:space="preserve">
+    <value>Orange</value>
+  </data>
+  <data name="Setting_Color_Red" xml:space="preserve">
+    <value>Red</value>
+  </data>
+  <data name="Setting_Color_Pink" xml:space="preserve">
+    <value>Pink</value>
+  </data>
+  <data name="Setting_Color_Purple" xml:space="preserve">
+    <value>Purple</value>
+  </data>
+  <data name="Setting_Color_Indigo" xml:space="preserve">
+    <value>Indigo</value>
+  </data>
+  <data name="Sample_ListBoxHeader" xml:space="preserve">
+    <value>ListBox Sample</value>
+  </data>
+  <data name="Sample_DataGridHeader" xml:space="preserve">
+    <value>DataGrid Sample</value>
+  </data>
 </root>

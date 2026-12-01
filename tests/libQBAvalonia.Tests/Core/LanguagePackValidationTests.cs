@@ -332,7 +332,7 @@ public sealed class LanguagePackValidationTests : IDisposable
         var manager = Initialize(_languages);
 
         Assert.True(IsAvailable(manager, "de-DE"));
-        var message = StartupNotice.FromReport("Setting.toml", new SettingLoadReport(null, null, null, manager.LanguagePackErrors));
+        var message = Flatten(StartupNotice.FromReport("Setting.toml", new SettingLoadReport(null, null, null, manager.LanguagePackErrors)));
         Assert.Contains("en-US", message);
         Assert.Contains("built in", message);
         Assert.DoesNotContain("de-DE", message);
@@ -371,7 +371,7 @@ public sealed class LanguagePackValidationTests : IDisposable
         Assert.True(IsAvailable(manager, "de-DE"));
         Assert.Equal(before, Hash(file));
 
-        var message = StartupNotice.FromReport("Setting.toml", new SettingLoadReport(null, null, null, manager.LanguagePackErrors));
+        var message = Flatten(StartupNotice.FromReport("Setting.toml", new SettingLoadReport(null, null, null, manager.LanguagePackErrors)));
         Assert.Contains("fr-FR", message);
         Assert.Contains("no translation data", message);
     }
@@ -415,7 +415,7 @@ public sealed class LanguagePackValidationTests : IDisposable
 
         Assert.Equal("en-US", service.Language);
         Assert.Equal("Red", service.ThemeColor);
-        var message = StartupNotice.FromReport(SettingPath, report);
+        var message = Flatten(StartupNotice.FromReport(SettingPath, report));
         Assert.Contains("language pack that could not be loaded", message);
         Assert.Contains("no translation data", message);
     }
@@ -436,7 +436,7 @@ public sealed class LanguagePackValidationTests : IDisposable
         var manager = Initialize(_languages);
         manager.SetCulture("en-US");
 
-        var message = StartupNotice.FromReport("Setting.toml", new SettingLoadReport(null, null, null, manager.LanguagePackErrors));
+        var message = Flatten(StartupNotice.FromReport("Setting.toml", new SettingLoadReport(null, null, null, manager.LanguagePackErrors)));
 
         Assert.NotNull(message);
         Assert.Contains("fr-FR", message);
@@ -474,7 +474,7 @@ public sealed class LanguagePackValidationTests : IDisposable
         Assert.Equal("fr-FR", report.UnavailableLanguage);
         Assert.False(report.IsLanguageInvalid);
 
-        var message = StartupNotice.FromReport(SettingPath, report);
+        var message = Flatten(StartupNotice.FromReport(SettingPath, report));
         Assert.Contains("language pack that could not be loaded", message);
         Assert.Contains("Invalid XML", message);
         Assert.DoesNotContain("is not valid", message);
@@ -491,7 +491,7 @@ public sealed class LanguagePackValidationTests : IDisposable
         var report = CreateService().Load();
 
         Assert.True(report.IsLanguageInvalid);
-        var message = StartupNotice.FromReport(SettingPath, report);
+        var message = Flatten(StartupNotice.FromReport(SettingPath, report));
         Assert.Contains("language pack that could not be loaded", message);
         Assert.DoesNotContain("is not valid", message);
     }
@@ -506,7 +506,7 @@ public sealed class LanguagePackValidationTests : IDisposable
         var report = service.Load();
 
         Assert.Equal("en-US", service.Language);
-        var message = StartupNotice.FromReport(SettingPath, report);
+        var message = Flatten(StartupNotice.FromReport(SettingPath, report));
         Assert.Contains("is not available", message);
         Assert.DoesNotContain("language pack that could not be loaded", message);
     }
@@ -552,6 +552,10 @@ public sealed class LanguagePackValidationTests : IDisposable
         Assert.True(SettingService.IsAvailableLanguage("ja-JP"));
         Assert.True(SettingService.IsAvailableLanguage("EN-us"));
     }
+
+    // 本文と、見出し付きのパス項目をまとめて確認する
+    private static string Flatten(QBTemplate.Models.NoticeContent content) =>
+        string.Join('\n', content.Paths.Select(p => $"{p.Label}: {p.Path}").Prepend(content.Message));
 
     private static int CountOccurrences(string text, string part)
     {

@@ -596,7 +596,7 @@ public class SamplePageTests
             try
             {
                 Assert.Equal("QBTemplate", vm.ApplicationName);
-                Assert.StartsWith("Version ", vm.Version);
+                Assert.EndsWith($" {AboutViewModel.ResolveVersion(typeof(QBTemplate.App).Assembly)}", vm.Version);
                 Assert.Equal("This is placeholder license text. Replace it with the appropriate license information for your application.", vm.License.Trim());
                 Assert.Empty(view.GetLogicalDescendants().OfType<Button>());
             }

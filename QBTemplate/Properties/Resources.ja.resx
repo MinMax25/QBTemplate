@@ -159,15 +159,6 @@
   <data name="Alert_FileNotFound" xml:space="preserve">
     <value>ファイルが見つかりません！</value>
   </data>
-  <data name="Setting_Notice_FileInvalid" xml:space="preserve">
-    <value>設定ファイルの内容が不正だったため、既定の設定で起動しました。
-
-設定ファイル:
-{0}
-
-元のファイルの退避先:
-{1}</value>
-  </data>
   <data name="Setting_Notice_LanguageInvalid" xml:space="preserve">
     <value>保存されていた言語設定&quot;{0}&quot;が不正なため、英語(en-US)を使用します。ほかの設定は変更していません。</value>
   </data>
@@ -179,52 +170,6 @@
   </data>
   <data name="Language_Notice_PackErrors" xml:space="preserve">
     <value>不正な言語パックがあったため、読み込まずに起動しました。ファイルは変更していません。内容を確認して修正してください。</value>
-  </data>
-  <data name="Language_Notice_PackErrorItem" xml:space="preserve">
-    <value>言語: {0}
-ファイル: {1}
-原因: {2}</value>
-  </data>
-  <data name="Setting_Error_ReadAccessDenied" xml:space="preserve">
-    <value>設定ファイルへのアクセスが拒否されたため、アプリを起動できません。ファイルは変更していません。
-ファイルとフォルダのアクセス権を確認してから、アプリを起動し直してください。
-
-設定ファイル:
-{0}</value>
-  </data>
-  <data name="Setting_Error_BackupAccessDenied" xml:space="preserve">
-    <value>設定ファイルが不正で、退避する際にアクセスが拒否されたため、アプリを起動できません。ファイルは変更していません。
-設定フォルダのアクセス権を確認してから、アプリを起動し直してください。
-
-設定ファイル:
-{0}</value>
-  </data>
-  <data name="Setting_Notice_PreviousSaveFailed" xml:space="preserve">
-    <value>前回の終了時に設定を保存できませんでした。以前の設定ファイルは変更していません。
-
-日時:
-{0}
-
-設定ファイル:
-{1}
-
-理由:
-{2}</value>
-  </data>
-  <data name="Setting_Notice_SaveRecordInvalid" xml:space="preserve">
-    <value>設定の保存失敗の記録を読み取れませんでした。
-
-記録ファイル:
-{0}
-
-元の記録の退避先:
-{1}</value>
-  </data>
-  <data name="Setting_Notice_SaveRecordIncomplete" xml:space="preserve">
-    <value>設定の保存失敗の記録を読み取れませんでした。
-
-記録ファイル:
-{0}</value>
   </data>
   <data name="Alert_AlreadyRunning" xml:space="preserve">
     <value>アプリケーションは既に起動しています。</value>
@@ -428,4 +373,103 @@
   <data name="Sample_Rows" xml:space="preserve"><value>行数</value></data>
   <data name="Sample_Selected" xml:space="preserve"><value>選択</value></data>
   <data name="Error_OpenDocumentFailed" xml:space="preserve"><value>マニュアルを開けませんでした。既定のブラウザーまたはビューアーが設定されているか確認してください。</value></data>
+  <data name="Setting_Notice_FileInvalidStarted" xml:space="preserve">
+    <value>設定ファイルの内容が不正だったため、既定の設定で起動しました。元のファイルは退避しました。</value>
+  </data>
+  <data name="Setting_Error_ReadDenied" xml:space="preserve">
+    <value>設定ファイルへのアクセスが拒否されたため、アプリを起動できません。ファイルは変更していません。
+ファイルとフォルダのアクセス権を確認してから、アプリを起動し直してください。</value>
+  </data>
+  <data name="Setting_Error_BackupDenied" xml:space="preserve">
+    <value>設定ファイルが不正で、退避する際にアクセスが拒否されたため、アプリを起動できません。ファイルは変更していません。
+設定フォルダのアクセス権を確認してから、アプリを起動し直してください。</value>
+  </data>
+  <data name="Setting_Notice_LastSaveFailed" xml:space="preserve">
+    <value>前回の終了時に設定を保存できませんでした。以前の設定ファイルは変更していません。
+
+日時:
+{0}
+
+理由:
+{1}</value>
+  </data>
+  <data name="Setting_Notice_SaveRecordUnreadable" xml:space="preserve">
+    <value>設定の保存失敗の記録を読み取れませんでした。</value>
+  </data>
+  <data name="Language_Notice_PackErrorDetail" xml:space="preserve">
+    <value>言語: {0}
+原因: {1}</value>
+  </data>
+  <data name="Notice_Path_SettingFile" xml:space="preserve">
+    <value>設定ファイル</value>
+  </data>
+  <data name="Notice_Path_SettingBackup" xml:space="preserve">
+    <value>元のファイルの退避先</value>
+  </data>
+  <data name="Notice_Path_SaveRecord" xml:space="preserve">
+    <value>保存失敗の記録ファイル</value>
+  </data>
+  <data name="Notice_Path_SaveRecordBackup" xml:space="preserve">
+    <value>元の記録の退避先</value>
+  </data>
+  <data name="Notice_Path_LanguagePack" xml:space="preserve">
+    <value>言語パック ({0})</value>
+  </data>
+  <data name="About_License" xml:space="preserve">
+    <value>ライセンス</value>
+  </data>
+  <data name="About_Version" xml:space="preserve">
+    <value>バージョン {0}</value>
+  </data>
+  <data name="Setting_Theme" xml:space="preserve">
+    <value>テーマ</value>
+  </data>
+  <data name="Setting_ThemeLight" xml:space="preserve">
+    <value>ライト</value>
+  </data>
+  <data name="Setting_ThemeDark" xml:space="preserve">
+    <value>ダーク</value>
+  </data>
+  <data name="Setting_Color_Steel" xml:space="preserve">
+    <value>スチール</value>
+  </data>
+  <data name="Setting_Color_Blue" xml:space="preserve">
+    <value>青</value>
+  </data>
+  <data name="Setting_Color_Cyan" xml:space="preserve">
+    <value>シアン</value>
+  </data>
+  <data name="Setting_Color_Teal" xml:space="preserve">
+    <value>青緑</value>
+  </data>
+  <data name="Setting_Color_Green" xml:space="preserve">
+    <value>緑</value>
+  </data>
+  <data name="Setting_Color_Lime" xml:space="preserve">
+    <value>黄緑</value>
+  </data>
+  <data name="Setting_Color_Yellow" xml:space="preserve">
+    <value>黄</value>
+  </data>
+  <data name="Setting_Color_Orange" xml:space="preserve">
+    <value>オレンジ</value>
+  </data>
+  <data name="Setting_Color_Red" xml:space="preserve">
+    <value>赤</value>
+  </data>
+  <data name="Setting_Color_Pink" xml:space="preserve">
+    <value>ピンク</value>
+  </data>
+  <data name="Setting_Color_Purple" xml:space="preserve">
+    <value>紫</value>
+  </data>
+  <data name="Setting_Color_Indigo" xml:space="preserve">
+    <value>藍</value>
+  </data>
+  <data name="Sample_ListBoxHeader" xml:space="preserve">
+    <value>ListBox のサンプル</value>
+  </data>
+  <data name="Sample_DataGridHeader" xml:space="preserve">
+    <value>DataGrid のサンプル</value>
+  </data>
 </root>

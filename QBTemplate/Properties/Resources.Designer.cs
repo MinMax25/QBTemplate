@@ -600,15 +600,6 @@ namespace QBTemplate {
         }
         
         /// <summary>
-        ///   The settings file was invalid, so the application started with default settings. に類似しているローカライズされた文字列を検索します。
-        /// </summary>
-        public static string Setting_Notice_FileInvalid {
-            get {
-                return ResourceManager.GetString("Setting_Notice_FileInvalid", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   The saved language setting "{0}" is not valid, so English (en-US) is used. Other settings were not changed. に類似しているローカライズされた文字列を検索します。
         /// </summary>
         public static string Setting_Notice_LanguageInvalid {
@@ -644,59 +635,11 @@ namespace QBTemplate {
             }
         }
 
-        /// <summary>
-        ///   Language_Notice_PackErrorItem に類似しているローカライズされた文字列を検索します。
-        /// </summary>
-        public static string Language_Notice_PackErrorItem {
-            get {
-                return ResourceManager.GetString("Language_Notice_PackErrorItem", resourceCulture);
-            }
-        }
 
-        /// <summary>
-        ///   Access to the settings file was denied, so the application cannot start. The file was not changed. に類似しているローカライズされた文字列を検索します。
-        /// </summary>
-        public static string Setting_Error_ReadAccessDenied {
-            get {
-                return ResourceManager.GetString("Setting_Error_ReadAccessDenied", resourceCulture);
-            }
-        }
 
-        /// <summary>
-        ///   The settings file is invalid, and access was denied while backing it up, so the application cannot start. に類似しているローカライズされた文字列を検索します。
-        /// </summary>
-        public static string Setting_Error_BackupAccessDenied {
-            get {
-                return ResourceManager.GetString("Setting_Error_BackupAccessDenied", resourceCulture);
-            }
-        }
 
-        /// <summary>
-        ///   The settings could not be saved when the application last closed. The previous settings file was not changed. に類似しているローカライズされた文字列を検索します。
-        /// </summary>
-        public static string Setting_Notice_PreviousSaveFailed {
-            get {
-                return ResourceManager.GetString("Setting_Notice_PreviousSaveFailed", resourceCulture);
-            }
-        }
 
-        /// <summary>
-        ///   The record of a failure to save the settings could not be read. に類似しているローカライズされた文字列を検索します。
-        /// </summary>
-        public static string Setting_Notice_SaveRecordInvalid {
-            get {
-                return ResourceManager.GetString("Setting_Notice_SaveRecordInvalid", resourceCulture);
-            }
-        }
 
-        /// <summary>
-        ///   The record of a failure to save the settings could not be read. に類似しているローカライズされた文字列を検索します。
-        /// </summary>
-        public static string Setting_Notice_SaveRecordIncomplete {
-            get {
-                return ResourceManager.GetString("Setting_Notice_SaveRecordIncomplete", resourceCulture);
-            }
-        }
 
         /// <summary>
         ///   Accent Color に類似しているローカライズされた文字列を検索します。
@@ -856,6 +799,274 @@ namespace QBTemplate {
 
         public static string Error_OpenDocumentFailed => ResourceManager.GetString("Error_OpenDocumentFailed", resourceCulture);
 
+        /// <summary>
+        ///   The settings file was invalid, so the application started with default settings. The original file was saved as a backup. に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Setting_Notice_FileInvalidStarted {
+            get {
+                return ResourceManager.GetString("Setting_Notice_FileInvalidStarted", resourceCulture);
+            }
+        }
 
+        /// <summary>
+        ///   Access to the settings file was denied, so the application cannot start. The file was not changed. に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Setting_Error_ReadDenied {
+            get {
+                return ResourceManager.GetString("Setting_Error_ReadDenied", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   The settings file is invalid, and access was denied while backing it up, so the application cannot start. The file was not changed. に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Setting_Error_BackupDenied {
+            get {
+                return ResourceManager.GetString("Setting_Error_BackupDenied", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   The settings could not be saved when the application last closed. The previous settings file was not changed. に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Setting_Notice_LastSaveFailed {
+            get {
+                return ResourceManager.GetString("Setting_Notice_LastSaveFailed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   The record of a failure to save the settings could not be read. に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Setting_Notice_SaveRecordUnreadable {
+            get {
+                return ResourceManager.GetString("Setting_Notice_SaveRecordUnreadable", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Language: {0} に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Language_Notice_PackErrorDetail {
+            get {
+                return ResourceManager.GetString("Language_Notice_PackErrorDetail", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Settings file に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Notice_Path_SettingFile {
+            get {
+                return ResourceManager.GetString("Notice_Path_SettingFile", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Backup of the original file に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Notice_Path_SettingBackup {
+            get {
+                return ResourceManager.GetString("Notice_Path_SettingBackup", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Failure record file に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Notice_Path_SaveRecord {
+            get {
+                return ResourceManager.GetString("Notice_Path_SaveRecord", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Backup of the original record に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Notice_Path_SaveRecordBackup {
+            get {
+                return ResourceManager.GetString("Notice_Path_SaveRecordBackup", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Language pack ({0}) に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Notice_Path_LanguagePack {
+            get {
+                return ResourceManager.GetString("Notice_Path_LanguagePack", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   License に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string About_License {
+            get {
+                return ResourceManager.GetString("About_License", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Version {0} に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string About_Version {
+            get {
+                return ResourceManager.GetString("About_Version", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Theme に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Setting_Theme {
+            get {
+                return ResourceManager.GetString("Setting_Theme", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Light に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Setting_ThemeLight {
+            get {
+                return ResourceManager.GetString("Setting_ThemeLight", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Dark に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Setting_ThemeDark {
+            get {
+                return ResourceManager.GetString("Setting_ThemeDark", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Steel に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Setting_Color_Steel {
+            get {
+                return ResourceManager.GetString("Setting_Color_Steel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Blue に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Setting_Color_Blue {
+            get {
+                return ResourceManager.GetString("Setting_Color_Blue", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Cyan に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Setting_Color_Cyan {
+            get {
+                return ResourceManager.GetString("Setting_Color_Cyan", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Teal に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Setting_Color_Teal {
+            get {
+                return ResourceManager.GetString("Setting_Color_Teal", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Green に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Setting_Color_Green {
+            get {
+                return ResourceManager.GetString("Setting_Color_Green", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Lime に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Setting_Color_Lime {
+            get {
+                return ResourceManager.GetString("Setting_Color_Lime", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Yellow に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Setting_Color_Yellow {
+            get {
+                return ResourceManager.GetString("Setting_Color_Yellow", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Orange に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Setting_Color_Orange {
+            get {
+                return ResourceManager.GetString("Setting_Color_Orange", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Red に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Setting_Color_Red {
+            get {
+                return ResourceManager.GetString("Setting_Color_Red", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Pink に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Setting_Color_Pink {
+            get {
+                return ResourceManager.GetString("Setting_Color_Pink", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Purple に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Setting_Color_Purple {
+            get {
+                return ResourceManager.GetString("Setting_Color_Purple", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Indigo に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Setting_Color_Indigo {
+            get {
+                return ResourceManager.GetString("Setting_Color_Indigo", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   ListBox Sample に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Sample_ListBoxHeader {
+            get {
+                return ResourceManager.GetString("Sample_ListBoxHeader", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   DataGrid Sample に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Sample_DataGridHeader {
+            get {
+                return ResourceManager.GetString("Sample_DataGridHeader", resourceCulture);
+            }
+        }
     }
 }

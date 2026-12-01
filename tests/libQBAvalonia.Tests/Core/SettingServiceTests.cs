@@ -198,41 +198,6 @@ public sealed class SettingServiceTests : IDisposable
         Assert.Equal(Pages.Layout, reloaded.StartUpPage);
     }
 
-    // 設定コード生成を導入する前の版が保存した内容。キー、値、順序の互換を確認する固定データ
-    private const string SavedDefaults =
-        "BaseTheme = \"Dark\"\nThemeColor = \"Steel\"\nLanguage = \"en-US\"\nStartUpPage = \"TextInput\"\n";
-
-    private const string SavedChanges =
-        "BaseTheme = \"Light\"\nThemeColor = \"Orange \\\"quoted\\\"\"\nLanguage = \"ja-JP\"\nStartUpPage = \"Layout\"\n";
-
-    [Fact]
-    public void Save_WithoutAFile_WritesTheSameDefaultsAsBefore()
-    {
-        var service = CreateService();
-        service.Load();
-
-        service.Save();
-
-        Assert.Equal(SavedDefaults, File.ReadAllText(SettingPath));
-    }
-
-    [Fact]
-    public void LoadAndSave_OfAnExistingFile_KeepsKeysValuesAndOrder()
-    {
-        File.WriteAllText(SettingPath, SavedChanges);
-        var service = CreateService();
-        service.Load();
-
-        Assert.Equal(BaseTheme.Light, service.BaseTheme);
-        Assert.Equal("Orange \"quoted\"", service.ThemeColor);
-        Assert.Equal("ja-JP", service.Language);
-        Assert.Equal(Pages.Layout, service.StartUpPage);
-
-        service.Save();
-
-        Assert.Equal(SavedChanges, File.ReadAllText(SettingPath));
-    }
-
     [Fact]
     public void ChangingEachSetting_RaisesPropertyChangedForThatSetting()
     {
@@ -260,7 +225,7 @@ public sealed class SettingServiceTests : IDisposable
         SettingService.ApplyLanguage(SettingService.DefaultLanguage);
 
         var message = QBTemplate.Services.StartupNotice.LoadFailure(
-            new SettingReadException(SettingPath, new UnauthorizedAccessException("denied")));
+            new SettingReadException(SettingPath, new UnauthorizedAccessException("denied"))).Message;
         Assert.Contains("was denied", message);
         Assert.Equal("en-US", Thread.CurrentThread.CurrentUICulture.Name);
         Assert.Equal("en-US", QBTemplate.Resources.Culture.Name);
@@ -274,7 +239,7 @@ public sealed class SettingServiceTests : IDisposable
             FilePath = SettingPath,
             Reason = "x",
             ExceptionDetail = "x",
-        }));
+        })).Message;
 
     [Fact]
     public void Load_SavedJapanese_SwitchesStartupNoticesToJapanese_ThenCanSwitchBack()

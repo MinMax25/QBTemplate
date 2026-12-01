@@ -1,7 +1,7 @@
 # ローカライズ
 
-更新者：Codex
-最終更新日時：2026-11-24 11:15
+更新者：ClaudeC
+最終更新日時：2026-12-01 12:28
 
 内蔵言語、外部言語パック、動的な言語切り替えについて、QBTemplate（アプリ側）での使い方と確定した仕様を説明します。言語パックの検証規則やAPIなど、共通ライブラリ側の仕様は [libQBAvalonia の Localization](https://github.com/MinMax25/libQBAvalonia/blob/main/docs/Localization.md) を参照してください。全体構成は [Architecture](Architecture.md) を参照してください。
 
@@ -73,8 +73,23 @@ Languages/
 - 戻した原因が、無効にした外部言語パックと同じフォルダ名なら、「パックを無効にした」旨のメッセージで1回だけ伝えます。
 - 無効にした外部言語パックの一覧（フォルダ名・問題のパス・原因）は、起動を継続した旨とともに通知します。
 
-通知の文言は `StartupNotice` が組み立てます。複数の事象は1つのダイアログにまとめます。設定ファイルの異常との関係は [Settings](Settings.md) を参照してください。
+通知の内容（`NoticeContent`：本文とパス項目）は `StartupNotice` が組み立てます。複数の事象は1つのダイアログにまとめます。設定ファイルの異常との関係は [Settings](Settings.md) を参照してください。
+
+## 画面の固定文字列
+
+利用者向けの文言は `Resources.resx`／`Resources.ja.resx` に置き、AXAMLでは `{loc:Loc}`、ViewModelでは `LocalizationManager` で参照します。
+
+- 保存する値と表示名を分けます。アクセントカラーは名前（例：`Teal`）を保存し、表示名だけを `Setting_Color_<名前>` で翻訳します。色を追加するときは両言語のリソースにも追加します。
+- Aboutのタイトル、ライセンス見出し、版表記は、ウィンドウを開いた時点の言語で表示します。
+- TextBoxのクリアボタンの文言は、`App.RegisterDialogTexts` が `Title_Command_Clear` を返します。表示中のボタンも言語の切り替えに追従します。
+- サンプルデータ（`Item n`、`Group A` など）、数字、部品名（`ComboBox`）は翻訳対象外です。
+
+## 通知のパス表示
+
+パスは本文へ埋め込まず、`libQBAvalonia` の `PathItems` に見出し付きで渡します。長いパスは途中を省略して表示し、ツールチップで全体を確認できます。見出しは `Notice_Path_*` のリソースです。
+
+引数の内容を変えたメッセージはキー名も変えます。古いキーを持つ言語パックは、そのキーが使われず、内蔵の英語が表示されます（書式の例外になりません）。
 
 ## テスト
 
-`LocalizationKeyTests`（キー解決・動的切り替え）、`LanguagePackValidationTests`（言語パックの検証）、`LanguageSelectorBindingTests`（言語コンボボックス）、`StartupNoticeTests`（通知文言）があります。
+`LocalizationKeyTests`（キー解決・動的切り替え）、`LanguagePackValidationTests`（言語パックの検証）、`LanguageSelectorBindingTests`（言語コンボボックス）、`StartupNoticeTests`（通知の本文とパス項目）、`FixedTextLocalizationTests`（固定文字列の日英切り替え）があります。

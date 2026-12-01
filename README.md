@@ -1,7 +1,7 @@
 # QBTemplate
 
 更新者：ClaudeC
-最終更新日時：2026-12-01 12:14
+最終更新日時：2026-12-01 12:42
 
 [![.NET](https://img.shields.io/badge/.NET-10.0-blueviolet)](https://dotnet.microsoft.com/)
 [![Avalonia UI](https://img.shields.io/badge/Avalonia%20UI-12.2.0-purple)](https://avaloniaui.net/)
@@ -82,7 +82,7 @@ python tools/settings/generate_settings.py --check
 
 | 区分 | 配置 | 新アプリ複写時の扱い |
 |---|---|---|
-| ① テンプレート／デモ保守専用 | `Demo/`（`SamplePageTests.cs`、`CollectionsRevisitTests.cs`、`DialogResultTests.cs`、`ProgressStateTests.cs`） | **除外**（新アプリへ複写しない） |
+| ① テンプレート／デモ保守専用 | `Demo/`（`SamplePageTests.cs`、`CollectionsRevisitTests.cs`、`DialogResultTests.cs`、`ProgressStateTests.cs`、`SettingFormatCompatibilityTests.cs`） | **除外**（新アプリへ複写しない） |
 | ② 新アプリ共通基盤テスト | ルートの `AssemblyInfo.cs`・`HeadlessTestSession.cs` および `Core/` 配下 | **引継ぎ**（名前空間・参照・既定ページを新アプリに合わせて更新） |
 | ③ 共通 Support＋製品固有雛形 | `Support/`（`BindingLogCaptureSink.cs`、`FakeDialogService.cs`、`IsolatedTestDirectory.cs`）および `Templates/`（`AppInitializationSmokeTests.cs`、`PageHeadlessTestTemplate.cs`、`IoBoundaryTestTemplate.cs`） | **引継ぎ**（`AppInitializationSmokeTests` で `license.txt` 未置換を検出。製品機能追加時は雛形に沿って実アサーションを実装し、空 PASS テストを作らない） |
 

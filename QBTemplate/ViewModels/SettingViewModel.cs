@@ -44,6 +44,18 @@ public partial class SettingViewModel : ViewModelBase
             : $"QBTemplate.Resources.Title_{Page}";
     }
 
+    // 保存する値はKey。表示名だけを言語に合わせる
+    public sealed class AccentColorOption(string key, Brush value) : CommunityToolkit.Mvvm.ComponentModel.ObservableObject
+    {
+        public string Key { get; } = key;
+
+        public Brush Value { get; } = value;
+
+        public string Title => LocalizationManager.Instance[$"QBTemplate.Resources.Setting_Color_{Key}"] ?? Key;
+
+        internal void RefreshTitle() => OnPropertyChanged(nameof(Title));
+    }
+
     public string SelectedLanguageCode
     {
         get
@@ -61,7 +73,7 @@ public partial class SettingViewModel : ViewModelBase
         }
     }
 
-    public Dictionary<string, Brush> AccentColors { get; set; }
+    public IReadOnlyList<AccentColorOption> AccentColors { get; }
 
     private static readonly Dictionary<string, string> DisplayNameOverrides = new()
     {
@@ -130,7 +142,8 @@ public partial class SettingViewModel : ViewModelBase
         LocalizationManager.Instance.PropertyChanged += OnLocalizationChanged;
         AccentColors = ThemeSelectorService.AccentColors
             .OrderBy(x => x.Key, StringComparer.Ordinal)
-            .ToDictionary(x => x.Key, x => (Brush)new SolidColorBrush(x.Value));
+            .Select(x => new AccentColorOption(x.Key, new SolidColorBrush(x.Value)))
+            .ToArray();
     }
 
     #endregion
@@ -139,6 +152,11 @@ public partial class SettingViewModel : ViewModelBase
         foreach (var option in StartPages)
         {
             option.RefreshTitle();
+        }
+
+        foreach (var color in AccentColors)
+        {
+            color.RefreshTitle();
         }
     }
 

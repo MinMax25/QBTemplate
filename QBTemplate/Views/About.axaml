@@ -3,8 +3,9 @@
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:vm="using:QBTemplate.ViewModels"
+    xmlns:loc="using:libQBAvalonia.Localization"
     x:DataType="vm:AboutViewModel"
-    Title="About QBTemplate" Icon="/Resources/QB.ico"
+    Title="{Binding WindowTitle}" Icon="/Resources/QB.ico"
     WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
     CanMinimize="False" CanMaximize="False"
     Width="680" Height="400" MinWidth="460" MinHeight="380"
@@ -21,7 +22,7 @@
         <Border Grid.Row="1" Background="{DynamicResource QBPanelBackground}"
                 BorderBrush="{DynamicResource QBSubtleBorder}" BorderThickness="1" CornerRadius="8" Padding="16">
             <Grid RowDefinitions="Auto,*" RowSpacing="10">
-                <TextBlock Text="License" FontSize="14" FontWeight="SemiBold" />
+                <TextBlock Text="{loc:Loc Key=QBTemplate.Resources.About_License}" FontSize="14" FontWeight="SemiBold" />
                 <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                     <TextBlock Text="{Binding License}" TextWrapping="Wrap" />
                 </ScrollViewer>

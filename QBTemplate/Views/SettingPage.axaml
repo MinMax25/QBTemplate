@@ -33,20 +33,20 @@
                         </ComboBox.ItemTemplate>
                     </ComboBox>
                 </HeaderedContentControl>
-                <HeaderedContentControl Classes="GroupBox" Header="Theme">
+                <HeaderedContentControl Classes="GroupBox" Header="{loc:Loc Key=QBTemplate.Resources.Setting_Theme}">
                     <WrapPanel Margin="4" Orientation="Horizontal">
                         <StackPanel Orientation="Horizontal">
                             <RadioButton
                                 Margin="4"
                                 Width="80"
                                 GroupName="BaseTheme"
-                                Content="Light"
+                                Content="{loc:Loc Key=QBTemplate.Resources.Setting_ThemeLight}"
                                 IsChecked="{Binding Setting.BaseTheme, ConverterParameter=Light, Converter={StaticResource BaseThemeConverter}}" />
                             <RadioButton
                                 Margin="4"
                                 Width="80"
                                 GroupName="BaseTheme"
-                                Content="Dark"
+                                Content="{loc:Loc Key=QBTemplate.Resources.Setting_ThemeDark}"
                                 IsChecked="{Binding Setting.BaseTheme, ConverterParameter=Dark, Converter={StaticResource BaseThemeConverter}}" />
                         </StackPanel>
                         <StackPanel Orientation="Horizontal">
@@ -65,7 +65,7 @@
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal">
                                             <Border Width="12" Height="12" Margin="0,0,6,0" Background="{Binding Value}" />
-                                            <TextBlock Text="{Binding Key}" />
+                                            <TextBlock Text="{Binding Title}" />
                                         </StackPanel>
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>

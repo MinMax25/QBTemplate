@@ -104,9 +104,9 @@ public partial class App
     }
 
     // 起動を意図的に中止する。通知が閉じたら、終了確認を経ずに終了コード1で終了する
-    private static void ShowStartupFailure(IClassicDesktopStyleApplicationLifetime desktop, string appName, string message)
+    private static void ShowStartupFailure(IClassicDesktopStyleApplicationLifetime desktop, string appName, NoticeContent content)
     {
-        var dialog = StartupNotice.CreateDialog(appName, message, DialogType.Error);
+        var dialog = StartupNotice.CreateDialog(appName, content, DialogType.Error);
         desktop.ShutdownMode = ShutdownMode.OnExplicitShutdown;
         // 閉じる処理の内側で終了しないよう、Dispatcherへ後回しにする
         dialog.Closed += (_, _) => Dispatcher.UIThread.Post(() => desktop.Shutdown(StartupFailureExitCode));
@@ -122,15 +122,15 @@ public partial class App
         ShutdownErrorStore errorStore)
     {
         var errorReport = errorStore.Load();
-        var message = StartupNotice.Combine(
+        var content = StartupNotice.Combine(
             StartupNotice.FromShutdownError(errorStore.FilePath, errorReport),
             StartupNotice.FromReport(SettingFilePath, report));
-        if (message == null)
+        if (content == null)
         {
             return;
         }
 
-        var dialog = StartupNotice.CreateDialog(appName, message, DialogType.Alert);
+        var dialog = StartupNotice.CreateDialog(appName, content, DialogType.Alert);
         if (errorReport != null)
         {
             StartupNotice.WhenClosedByUser(dialog, errorStore.DeleteNotified);
@@ -193,7 +193,7 @@ public partial class App
         }
     }
 
-    private static void RegisterDialogTexts()
+    internal static void RegisterDialogTexts()
     {
         var localization = LocalizationManager.Instance;
 

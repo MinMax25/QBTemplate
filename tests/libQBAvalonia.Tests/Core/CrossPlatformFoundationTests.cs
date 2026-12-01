@@ -83,7 +83,8 @@ public sealed class CrossPlatformFoundationTests
         Assert.Equal("1.0.0.0", version);
 
         using var vm = new AboutViewModel();
-        Assert.Equal("Version 1.0.0.0", vm.Version);
+        // 版表記の語はローカライズされるため、版番号だけを確認する
+        Assert.EndsWith(" 1.0.0.0", vm.Version);
         Assert.False(string.IsNullOrWhiteSpace(vm.License));
     }
 
