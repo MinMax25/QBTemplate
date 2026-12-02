@@ -1,7 +1,7 @@
 # QBTemplate
 
 更新者：ClaudeC
-最終更新日時：2026-12-02 13:08
+最終更新日時：2026-12-02 16:42
 
 [![.NET](https://img.shields.io/badge/.NET-10.0-blueviolet)](https://dotnet.microsoft.com/)
 [![Avalonia UI](https://img.shields.io/badge/Avalonia%20UI-12.2.1-purple)](https://avaloniaui.net/)
@@ -12,9 +12,9 @@ C#・Avaloniaアプリケーションの新規Projectを作成するための雛
 ## 対応OSと検証状況
 
 - **Windows（`win-x64`）が主対象**です。Linux（`linux-x64`）と macOS（`osx-arm64`）は**実験的・参考対応**で、全環境での正常動作は保証しません。
-- Linux の実機確認は、Ubuntu 24.04.5 LTS（x86_64、VMware 上の仮想マシン、GNOME・Wayland、`ja_JP.UTF-8`）で、起動、表示言語の切替、日本語の表示と入力、正常終了を確認した範囲に限ります。他のディストリビューション・版・表示環境・フォント構成は未確認です。
+- Linux の実機確認は、Ubuntu 24.04.5 LTS（x86_64、VMware 上の仮想マシン、GNOME・Wayland、`ja_JP.UTF-8`）で、起動、表示言語の切替、日本語の表示と入力、正常終了を確認した範囲に限ります。他のディストリビューション・版・表示環境・フォント構成は未確認で、候補フォントがない環境や 2 番目以降の候補が選ばれる環境も実機では未確認です。
 - macOS は実機未検証です。CI（Linux・macOS を含む 3 OS）の成功は、実画面での動作確認を意味しません。
-- Linux では、起動時に既定フォントを選びます（[`LinuxDefaultFont.cs`](QBTemplate/Utilities/LinuxDefaultFont.cs)）。fontconfig の既定の一致が Type 1 などの OpenType/TrueType でないフォントに当たると、Avalonia 12.2.x が既定フォントを解決できず起動に失敗する場合があるためです。`Noto Sans`、`DejaVu Sans`、`Liberation Sans` の順に、実在して使えるものを `FontManagerOptions.DefaultFamilyName` に指定します（候補はアプリ側で変更できます）。適切な候補がない環境では何も指定せず、Avalonia の既定に従い、診断を `Trace` に出力します。この場合の起動の成否は保証しません。利用者にシステムの変更（フォントの追加・削除など）は求めません。
+- Linux では、起動時に既定フォントを選びます（[`LinuxDefaultFont.cs`](QBTemplate/Utilities/LinuxDefaultFont.cs)）。fontconfig の既定の一致が Type 1 などの OpenType/TrueType でないフォントに当たると、Avalonia 12.2.x が既定フォントを解決できず起動に失敗する場合があるためです。`Noto Sans`、`DejaVu Sans`、`Liberation Sans` の順に、実在し（ファミリ名が一致し）、SFNT の必要条件（テーブルと cmap がある）を満たすものを `FontManagerOptions.DefaultFamilyName` に指定します（必要条件の確認であり、起動の成功を保証するものではありません。候補はアプリ側で変更できます）。適切な候補がない環境では何も指定せず、Avalonia の既定に従い、診断を `Trace` に出力します。この場合の起動の成否は保証しません。利用者にシステムの変更（フォントの追加・削除など）は求めません。
 
 ## 開発環境の準備
 
@@ -105,7 +105,7 @@ dotnet publish QBTemplate/QBTemplate.csproj -c Release -r osx-arm64 --self-conta
 
 - **クロス発行と実機確認の区別**：Windows ホストからの `linux-x64`／`osx-arm64` 発行成功はバイナリ生成実績であり、対象 OS での実起動・GUI 動作の保証ではありません。実機 GUI 確認は [docs/RealMachineTestTemplate.md](docs/RealMachineTestTemplate.md) に従って記録してください。
 - **Linux 側の実行前提**：Windows で zip 等に圧縮すると実行権限が落ちるため、展開後に `chmod +x ./QBTemplate` が必要です。
-- **macOS の制約と仕組みの区別**：現行構成（Avalonia 12.2.0／.NET 10）では `<IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>` が CoreCLR 起動失敗を起こすため使用しません。また、コード署名（`codesign`）、Gatekeeper、Quarantine 属性解除（`xattr -dr com.apple.quarantine`）、Apple 公証（`notarytool`）はそれぞれ別個の仕組みであり、一方を他方の恒久代替として扱いません。
+- **macOS の制約と仕組みの区別**：Avalonia 12.2.0／.NET 10 の構成での観察（12.2.1 での再確認は未実施）では `<IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>` が CoreCLR 起動失敗を起こすため使用しません。また、コード署名（`codesign`）、Gatekeeper、Quarantine 属性解除（`xattr -dr com.apple.quarantine`）、Apple 公証（`notarytool`）はそれぞれ別個の仕組みであり、一方を他方の恒久代替として扱いません。
 
 ## AI Agentへの依頼例
 

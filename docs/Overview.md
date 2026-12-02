@@ -1,7 +1,7 @@
 # QBTemplate 概要
 
 更新者：ClaudeC
-最終更新日時：2026-12-01 11:32
+最終更新日時：2026-12-02 16:42
 
 ## QBTemplateとは
 
@@ -14,7 +14,7 @@ QBTemplateは、QBシリーズの新しいC# / Avaloniaアプリケーション�
 | 項目 | 現行構成 |
 |---|---|
 | Target Framework | `net10.0` |
-| UI | Avalonia 12.2.0（Desktop / Fluentテーマ） |
+| UI | Avalonia 12.2.1（Desktop / Fluentテーマ） |
 | MVVM | CommunityToolkit.Mvvm 8.4.2 |
 | DI・ホスト | Microsoft.Extensions.Hosting 11.0.0 |
 | 共通ライブラリ | `libQBAvalonia`（ProjectReference） |
