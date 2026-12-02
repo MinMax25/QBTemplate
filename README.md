@@ -1,13 +1,20 @@
 # QBTemplate
 
 更新者：ClaudeC
-最終更新日時：2026-12-01 12:46
+最終更新日時：2026-12-02 13:08
 
 [![.NET](https://img.shields.io/badge/.NET-10.0-blueviolet)](https://dotnet.microsoft.com/)
-[![Avalonia UI](https://img.shields.io/badge/Avalonia%20UI-12.2.0-purple)](https://avaloniaui.net/)
+[![Avalonia UI](https://img.shields.io/badge/Avalonia%20UI-12.2.1-purple)](https://avaloniaui.net/)
 [![CommunityToolkit.Mvvm](https://img.shields.io/badge/MVVM%20Toolkit-8.4.2-orange)](https://github.com/CommunityToolkit/dotnet)
 
 C#・Avaloniaアプリケーションの新規Projectを作成するための雛形です。Avalonia（Fluentテーマ）、CommunityToolkit.Mvvm、DIを採用し、ページ遷移、設定管理、多言語対応などの共通機能を備えています。共通ライブラリとして `libQBAvalonia` をProject参照します。
+
+## 対応OSと検証状況
+
+- **Windows（`win-x64`）が主対象**です。Linux（`linux-x64`）と macOS（`osx-arm64`）は**実験的・参考対応**で、全環境での正常動作は保証しません。
+- Linux の実機確認は、Ubuntu 24.04.5 LTS（x86_64、VMware 上の仮想マシン、GNOME・Wayland、`ja_JP.UTF-8`）で、起動、表示言語の切替、日本語の表示と入力、正常終了を確認した範囲に限ります。他のディストリビューション・版・表示環境・フォント構成は未確認です。
+- macOS は実機未検証です。CI（Linux・macOS を含む 3 OS）の成功は、実画面での動作確認を意味しません。
+- Linux では、起動時に既定フォントを選びます（[`LinuxDefaultFont.cs`](QBTemplate/Utilities/LinuxDefaultFont.cs)）。fontconfig の既定の一致が Type 1 などの OpenType/TrueType でないフォントに当たると、Avalonia 12.2.x が既定フォントを解決できず起動に失敗する場合があるためです。`Noto Sans`、`DejaVu Sans`、`Liberation Sans` の順に、実在して使えるものを `FontManagerOptions.DefaultFamilyName` に指定します（候補はアプリ側で変更できます）。適切な候補がない環境では何も指定せず、Avalonia の既定に従い、診断を `Trace` に出力します。この場合の起動の成否は保証しません。利用者にシステムの変更（フォントの追加・削除など）は求めません。
 
 ## 開発環境の準備
 
@@ -88,7 +95,7 @@ python tools/settings/generate_settings.py --check
 
 ## 発行手順（3 OS CLI 正本）
 
-GUI 実機検証や配布物の生成は `dotnet publish` CLI を正本とします（対象主力 RID：`win-x64`、`linux-x64`、`osx-arm64`）。GUI スモークではディレクトリ形式（`PublishSingleFile=false`）を推奨します。
+GUI 実機検証や配布物の生成は `dotnet publish` CLI を正本とします（対象 RID：`win-x64`（主対象）、`linux-x64`・`osx-arm64`（実験的・参考））。GUI スモークではディレクトリ形式（`PublishSingleFile=false`）を推奨します。
 
 ```sh
 dotnet publish QBTemplate/QBTemplate.csproj -c Release -r win-x64 --self-contained true

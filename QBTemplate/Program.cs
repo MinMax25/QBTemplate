@@ -51,8 +51,12 @@ internal static class Program
 
     public static AppBuilder BuildAvaloniaApp()
     {
-        return AppBuilder.Configure<App>()
+        var builder = AppBuilder.Configure<App>()
             .UsePlatformDetect()
             .LogToTrace();
+
+        // Linuxでは既定フォントを明示する（Windows・macOSでは何もしない）。詳細は LinuxDefaultFont を参照
+        var fontOptions = LinuxDefaultFont.CreateOptions(OperatingSystem.IsLinux(), LinuxDefaultFont.SelectInstalled);
+        return fontOptions is null ? builder : builder.With(fontOptions);
     }
 }
