@@ -5,11 +5,11 @@ using Avalonia.Input;
 using Avalonia.Styling;
 using Avalonia.Threading;
 using libQBAvalonia.Localization;
-using libQBAvalonia.Tests.Support;
+using QBTemplate.Tests.Support;
 using Xunit;
 using QBTemplate.ViewModels;
 
-namespace libQBAvalonia.Tests;
+namespace QBTemplate.Tests;
 
 public class LanguageSelectorBindingTests
 {

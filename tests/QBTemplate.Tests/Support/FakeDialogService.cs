@@ -1,6 +1,6 @@
 using libQBAvalonia.DialogServices;
 
-namespace libQBAvalonia.Tests.Support;
+namespace QBTemplate.Tests.Support;
 
 // IDialogService の全10メンバーを満たすテスト用 Fake 実装。
 // ViewModel やサービスの単体・Headless テストで OS 標準ダイアログやモーダル UI を差し替える用途で使用する。

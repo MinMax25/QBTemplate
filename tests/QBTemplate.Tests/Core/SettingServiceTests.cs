@@ -6,7 +6,7 @@ using Xunit;
 using QBTemplate.Models;
 using QBTemplate.Services;
 
-namespace libQBAvalonia.Tests;
+namespace QBTemplate.Tests;
 
 public sealed class SettingServiceTests : IDisposable
 {

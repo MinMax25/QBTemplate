@@ -2,7 +2,7 @@ using QBTemplate;
 using QBTemplate.Utilities;
 using Xunit;
 
-namespace libQBAvalonia.Tests;
+namespace QBTemplate.Tests;
 
 public sealed class SingleInstanceGuardTests
 {

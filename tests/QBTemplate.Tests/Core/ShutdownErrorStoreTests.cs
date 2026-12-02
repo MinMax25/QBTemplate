@@ -1,10 +1,10 @@
 using libQBAvalonia.DialogServices;
 using libQBAvalonia.Settings;
-using libQBAvalonia.Tests.Support;
+using QBTemplate.Tests.Support;
 using QBTemplate.Services;
 using Xunit;
 
-namespace libQBAvalonia.Tests;
+namespace QBTemplate.Tests;
 
 public sealed class ShutdownErrorStoreTests : IDisposable
 {

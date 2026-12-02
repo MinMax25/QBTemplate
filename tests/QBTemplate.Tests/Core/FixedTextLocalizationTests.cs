@@ -6,14 +6,14 @@ using Avalonia.Threading;
 using Avalonia.VisualTree;
 using libQBAvalonia.Localization;
 using libQBAvalonia.Settings;
-using libQBAvalonia.Tests.Support;
+using QBTemplate.Tests.Support;
 using QBTemplate.Models;
 using QBTemplate.Services;
 using QBTemplate.ViewModels;
 using QBTemplate.Views;
 using Xunit;
 
-namespace libQBAvalonia.Tests;
+namespace QBTemplate.Tests;
 
 // 画面の固定文字列が日英で切り替わり、保存値は変わらないことを確認する
 public sealed class FixedTextLocalizationTests

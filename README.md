@@ -87,7 +87,7 @@ python tools/settings/generate_settings.py --check
 
 ## テスト構成と責務分離
 
-`tests/libQBAvalonia.Tests/` は、テンプレート保守用と新アプリ引継ぎ用を分離した 3 区分構成です。
+`tests/QBTemplate.Tests/` は、テンプレート保守用と新アプリ引継ぎ用を分離した 3 区分構成です。
 
 | 区分 | 配置 | 新アプリ複写時の扱い |
 |---|---|---|

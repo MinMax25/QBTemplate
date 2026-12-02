@@ -7,7 +7,7 @@ using QBTemplate.Contracts.ViewModels;
 using QBTemplate.Services;
 using Xunit;
 
-namespace libQBAvalonia.Tests;
+namespace QBTemplate.Tests;
 
 public class PageLifecycleTests
 {

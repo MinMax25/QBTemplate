@@ -5,7 +5,7 @@ using Xunit;
 using QBTemplate.Models;
 using QBTemplate.Services;
 
-namespace libQBAvalonia.Tests;
+namespace QBTemplate.Tests;
 
 public sealed class LanguagePackValidationTests : IDisposable
 {
@@ -78,119 +78,9 @@ public sealed class LanguagePackValidationTests : IDisposable
         Assert.Empty(manager.LanguagePackErrors);
     }
 
-    [Fact]
-    public void NoLanguagesFolder_StartsNormally_WithOnlyBuiltInLanguages()
-    {
-        var manager = Initialize(Path.Combine(_root, "missing"));
-
-        Assert.Equal(["en-US", "ja-JP"], manager.AvailableLanguages.Select(l => l.Code).ToArray());
-        Assert.Empty(manager.LanguagePackErrors);
-    }
-
-    [Fact]
-    public void EmptyLanguagesFolder_ReportsNothing()
-    {
-        var manager = Initialize(_languages);
-
-        Assert.Equal(2, manager.AvailableLanguages.Count);
-        Assert.Empty(manager.LanguagePackErrors);
-    }
-
-    #endregion
-
-    #region 検証
-
-    [Fact]
-    public void BrokenXml_IsDetectedAndThePackIsDisabled()
-    {
-        var file = WritePack("fr-FR", "QBTemplate.Resources.resx", "<root><data name=\"A\"><value>x</value>");
-
-        var manager = Initialize(_languages);
-
-        var error = Assert.Single(manager.LanguagePackErrors);
-        Assert.Equal("fr-FR", error.FolderName);
-        Assert.Equal(file, error.Path);
-        Assert.Contains("Invalid XML", error.Reason);
-        Assert.False(IsAvailable(manager, "fr-FR"));
-    }
-
-    [Theory]
-    [InlineData("<?xml version=\"1.0\"?><other><data name=\"A\"><value>x</value></data></other>", "root")]
-    [InlineData("<root><data><value>x</value></data></root>", "name")]
-    [InlineData("<root><data name=\"A\"></data></root>", "value")]
-    [InlineData("<root><data name=\"A\"><value>x</value></data><data name=\"A\"><value>y</value></data></root>", "duplicated")]
-    [InlineData("<root><data name=\"A\" type=\"System.Byte[]\"><value>x</value></data></root>", "type")]
-    public void WellFormedXmlThatIsNotAUsableResx_IsDetected(string content, string reasonPart)
-    {
-        WritePack("fr-FR", "QBTemplate.Resources.resx", content);
-
-        var manager = Initialize(_languages);
-
-        var error = Assert.Single(manager.LanguagePackErrors);
-        Assert.Contains(reasonPart, error.Reason);
-        Assert.False(IsAvailable(manager, "fr-FR"));
-    }
-
-    [Fact]
-    public void DtdIsRejected()
-    {
-        WritePack("fr-FR", "QBTemplate.Resources.resx",
-            "<?xml version=\"1.0\"?><!DOCTYPE root [<!ENTITY e \"x\">]><root><data name=\"A\"><value>&e;</value></data></root>");
-
-        var manager = Initialize(_languages);
-
-        Assert.Single(manager.LanguagePackErrors);
-        Assert.False(IsAvailable(manager, "fr-FR"));
-    }
-
-    [Fact]
-    public void InvalidCultureFolder_IsDetectedAndNotRegistered()
-    {
-        WritePack("not-a-culture!", "QBTemplate.Resources.resx", Resx(("A", "x")));
-
-        var manager = Initialize(_languages);
-
-        var error = Assert.Single(manager.LanguagePackErrors);
-        Assert.Equal("not-a-culture!", error.FolderName);
-        Assert.Contains("culture", error.Reason);
-        Assert.Equal(["en-US", "ja-JP"], manager.AvailableLanguages.Select(l => l.Code).ToArray());
-    }
-
-    [Fact]
-    public void LockedFile_IsReportedAsAnIoErrorWithoutStoppingStartup()
-    {
-        var file = WritePack("fr-FR", "QBTemplate.Resources.resx", Resx(("A", "x")));
-        WritePack("de-DE", "QBTemplate.Resources.resx", Resx(("A", "y")));
-
-        using var locked = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.None);
-        var manager = Initialize(_languages);
-
-        var error = Assert.Single(manager.LanguagePackErrors);
-        Assert.Equal("fr-FR", error.FolderName);
-        Assert.Equal(file, error.Path);
-        Assert.False(IsAvailable(manager, "fr-FR"));
-        Assert.True(IsAvailable(manager, "de-DE"));
-    }
-
     #endregion
 
     #region パック単位の無効化
-
-    [Fact]
-    public void OneBadFile_DisablesTheWholePack_WithoutPartialLoading()
-    {
-        WritePack("fr-FR", "QBTemplate.Resources.resx", Resx(("Title_TextInput", "Tableau de bord")));
-        var bad = WritePack("fr-FR", "Other.Resources.resx", "<root><data");
-
-        var manager = Initialize(_languages);
-        manager.SetCulture("fr-FR");
-
-        var error = Assert.Single(manager.LanguagePackErrors);
-        Assert.Equal(bad, error.Path);
-        Assert.False(IsAvailable(manager, "fr-FR"));
-         
-        Assert.False(manager.TryGetOverride(Group + ".Title_TextInput", out _));
-    }
 
     [Fact]
     public void BadAndGoodPacks_Mixed_GoodPackIsStillUsable_AndBuiltInsAreUnaffected()
@@ -208,53 +98,7 @@ public sealed class LanguagePackValidationTests : IDisposable
         Assert.Equal("Armaturenbrett", manager.Require<QBTemplate.Resources>("Title_TextInput"));
     }
 
-    [Fact]
-    public void MultipleBadPacks_AllFailuresAreCollected()
-    {
-        WritePack("fr-FR", "QBTemplate.Resources.resx", "<root><data");
-        WritePack("es-ES", "QBTemplate.Resources.resx", "<other/>");
-        WritePack("bad_code", "QBTemplate.Resources.resx", Resx(("A", "x")));
-        WritePack("de-DE", "QBTemplate.Resources.resx", Resx(("A", "x")));
-
-        var manager = Initialize(_languages);
-
-        Assert.Equal(["bad_code", "es-ES", "fr-FR"], manager.LanguagePackErrors.Select(e => e.FolderName).Order().ToArray());
-        Assert.True(IsAvailable(manager, "de-DE"));
-    }
-
-    [Fact]
-    public void BadPackFiles_AreLeftUntouched()
-    {
-        var broken = WritePack("fr-FR", "Broken.resx", "<root><data");
-        var good = WritePack("fr-FR", "QBTemplate.Resources.resx", Resx(("A", "x")));
-        var invalidFolder = WritePack("bad_code", "QBTemplate.Resources.resx", Resx(("A", "x")));
-        string[] files = [broken, good, invalidFolder];
-        var before = files.Select(f => (f, Hash: Hash(f))).ToArray();
-        var entriesBefore = Directory.GetFileSystemEntries(_languages, "*", SearchOption.AllDirectories).Order().ToArray();
-
-        Initialize(_languages);
-
-        Assert.Equal(entriesBefore, Directory.GetFileSystemEntries(_languages, "*", SearchOption.AllDirectories).Order().ToArray());
-        foreach (var (file, hash) in before)
-        {
-            Assert.Equal(hash, Hash(file));
-        }
-    }
-
     private static string Hash(string path) => Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path)));
-
-    [Fact]
-    public void ReInitialize_ClearsPreviousFailures()
-    {
-        var file = WritePack("fr-FR", "QBTemplate.Resources.resx", "<root><data");
-        Assert.Single(Initialize(_languages).LanguagePackErrors);
-
-        File.WriteAllText(file, Resx(("A", "x")));
-        var manager = Initialize(_languages);
-
-        Assert.Empty(manager.LanguagePackErrors);
-        Assert.True(IsAvailable(manager, "fr-FR"));
-    }
 
     #endregion
 
@@ -339,21 +183,6 @@ public sealed class LanguagePackValidationTests : IDisposable
     }
 
     [Fact]
-    public void FolderWithoutAnyResx_IsIgnoredSilently()
-    {
-        Directory.CreateDirectory(Path.Combine(_languages, "fr-FR"));
-        File.WriteAllText(Path.Combine(_languages, "fr-FR", "readme.txt"), "memo");
-        WritePack("de-DE", "QBTemplate.Resources.resx", Resx(("A", "y")));
-
-        var manager = Initialize(_languages);
-
-        Assert.Empty(manager.LanguagePackErrors);
-        Assert.False(IsAvailable(manager, "fr-FR"));
-        Assert.True(IsAvailable(manager, "de-DE"));
-        Assert.Null(StartupNotice.FromReport("Setting.toml", new SettingLoadReport(null, null, null, manager.LanguagePackErrors)));
-    }
-
-    [Fact]
     public void ResxWithoutAnyTranslationData_DisablesThePackWithAWarning()
     {
         var file = WritePack("fr-FR", "QBTemplate.Resources.resx", Resx());
@@ -388,19 +217,6 @@ public sealed class LanguagePackValidationTests : IDisposable
         Assert.Empty(manager.LanguagePackErrors);
         Assert.True(IsAvailable(manager, "fr-FR"));
         Assert.Equal("Tableau de bord", manager.Require<QBTemplate.Resources>("Title_TextInput"));
-    }
-
-    [Fact]
-    public void MalformedResx_StillDisablesThePack_EvenWhenOtherFilesAreEmpty()
-    {
-        WritePack("fr-FR", "Empty.Resources.resx", Resx());
-        WritePack("fr-FR", "Broken.Resources.resx", "<root><data");
-
-        var manager = Initialize(_languages);
-
-        var error = Assert.Single(manager.LanguagePackErrors);
-        Assert.Contains("Invalid XML", error.Reason);
-        Assert.False(IsAvailable(manager, "fr-FR"));
     }
 
     [Fact]

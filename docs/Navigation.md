@@ -1,7 +1,7 @@
 # ページ遷移とDI属性
 
 更新者：Codex
-最終更新日時：2026-11-24 11:15
+最終更新日時：2026-12-03 08:33
 
 サイドバーによるページ切り替え、ページの寿命（キャッシュ）、Visual Treeの扱いを説明します。全体構成は [Architecture](Architecture.md) を参照してください。
 
@@ -79,4 +79,4 @@ Enabledのページは、ContentControlで差し替えるとVisual Treeへの着
 ## 実装例とテスト
 
 - 実装例：`TextInput` はEnabledで、別ページに移動しても入力値が残ります。Selection、Buttons、CollectionsもEnabledです。Layout、Dialogs、Progress、設定画面はDisabledです。
-- 回帰テストは `tests/libQBAvalonia.Tests/PageLifecycleTests.cs` と `CollectionsRevisitTests.cs` です。
+- 回帰テストは `tests/QBTemplate.Tests/Core/PageLifecycleTests.cs` と `tests/QBTemplate.Tests/Demo/CollectionsRevisitTests.cs` です。

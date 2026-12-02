@@ -15,7 +15,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <InternalsVisibleTo Include="libQBAvalonia.Tests" />
+    <InternalsVisibleTo Include="QBTemplate.Tests" />
   </ItemGroup>
 
   <ItemGroup>

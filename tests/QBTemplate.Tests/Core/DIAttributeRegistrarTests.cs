@@ -5,7 +5,7 @@ using QBTemplate.Contracts.Services;
 using QBTemplate.Services;
 using Xunit;
 
-namespace libQBAvalonia.Tests;
+namespace QBTemplate.Tests;
 
 public class DIAttributeRegistrarTests
 {

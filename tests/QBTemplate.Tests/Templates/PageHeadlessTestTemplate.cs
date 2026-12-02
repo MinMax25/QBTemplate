@@ -3,14 +3,14 @@ using Avalonia.LogicalTree;
 using Avalonia.Threading;
 using libQBAvalonia.Localization;
 using libQBAvalonia.Settings;
-using libQBAvalonia.Tests.Support;
+using QBTemplate.Tests.Support;
 using QBTemplate.Models;
 using QBTemplate.Services;
 using QBTemplate.ViewModels;
 using QBTemplate.Views;
 using Xunit;
 
-namespace libQBAvalonia.Tests.Templates;
+namespace QBTemplate.Tests.Templates;
 
 // 新規画面の Headless UI テスト実装雛形。
 // 実 View と実コントロールを Window へホストし、操作結果の検証と Binding エラー 0 件の監視を行う。

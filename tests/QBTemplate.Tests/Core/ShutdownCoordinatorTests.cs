@@ -5,7 +5,7 @@ using libQBAvalonia.Settings;
 using QBTemplate.Services;
 using Xunit;
 
-namespace libQBAvalonia.Tests;
+namespace QBTemplate.Tests;
 
 public sealed class ShutdownCoordinatorTests
 {

@@ -1,4 +1,4 @@
-namespace libQBAvalonia.Tests.Support;
+namespace QBTemplate.Tests.Support;
 
 // ファイル I/O・削除テスト用の一時隔離ルート（isolationRoot/target）を提供する。
 // target の外にある兄弟ファイル（sentinel）への副作用がないことを前後スナップショット比較で検証できる。

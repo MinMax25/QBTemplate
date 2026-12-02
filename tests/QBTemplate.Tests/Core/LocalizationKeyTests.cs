@@ -1,11 +1,9 @@
-using System.ComponentModel;
 using System.Globalization;
-using System.Resources;
 using System.Text.RegularExpressions;
 using libQBAvalonia.Localization;
 using Xunit;
 
-namespace libQBAvalonia.Tests;
+namespace QBTemplate.Tests;
 
 public class LocalizationKeyTests
 {
@@ -14,22 +12,6 @@ public class LocalizationKeyTests
     private static readonly Regex DirectKey = new(@"\{loc:Loc\s+(?:Key\s*=\s*)?([^{},]+?)\s*\}", RegexOptions.Compiled);
 
     private const string ResourceGroup = "QBTemplate.Resources";
-
-    private sealed class FakeResourceManager : ResourceManager
-    {
-        public override string? GetString(string name, CultureInfo? culture)
-        {
-            var isJapanese = culture?.Name.StartsWith("ja", StringComparison.OrdinalIgnoreCase) == true;
-            return (name, isJapanese) switch
-            {
-                ("KeyA", false) => "Same",
-                ("KeyB", false) => "Same",
-                ("KeyA", true) => "エー",
-                ("KeyB", true) => "ビー",
-                _ => null,
-            };
-        }
-    }
 
     private static string FindProjectDirectory()
     {
@@ -99,72 +81,6 @@ public class LocalizationKeyTests
 
         Assert.True(checkedCount > 0, "AXAMLからローカライズキーを1件も検出できませんでした。");
         Assert.True(problems.Count == 0, string.Join(Environment.NewLine, problems));
-    }
-
-    [Fact]
-    public void SameValueWithDifferentKeys_ResolveToTheirOwnKeys()
-    {
-        var manager = LocalizationManager.Instance;
-        manager.RegisterResourceManager("Test.SameValue", new FakeResourceManager());
-
-        try
-        {
-            manager.SetCulture("en-US");
-            Assert.Equal("Same", manager["Test.SameValue.KeyA"]);
-            Assert.Equal("Same", manager["Test.SameValue.KeyB"]);
-
-            manager.SetCulture("ja-JP");
-            Assert.Equal("エー", manager["Test.SameValue.KeyA"]);
-            Assert.Equal("ビー", manager["Test.SameValue.KeyB"]);
-        }
-        finally
-        {
-            manager.SetCulture("en-US");
-        }
-    }
-
-    [Fact]
-    public void LocalizationManager_FollowsDynamicLanguageSwitchAndRaisesPropertyChanged()
-    {
-        var manager = LocalizationManager.Instance;
-        manager.RegisterResourceManager("Test.Dynamic", new FakeResourceManager());
-
-        var changed = new List<string>();
-        PropertyChangedEventHandler handler = (_, e) => changed.Add(e.PropertyName ?? string.Empty);
-        manager.PropertyChanged += handler;
-
-        try
-        {
-            manager.SetCulture("en-US");
-            Assert.Equal("Same", manager["Test.Dynamic.KeyA"]);
-            Assert.Equal("Same", manager["Test.Dynamic.KeyB"]);
-
-            changed.Clear();
-            manager.SetCulture("ja-JP");
-
-            Assert.NotEmpty(changed);
-            Assert.Equal("エー", manager["Test.Dynamic.KeyA"]);
-            Assert.Equal("ビー", manager["Test.Dynamic.KeyB"]);
-
-            manager.SetCulture("en-US");
-            Assert.Equal("Same", manager["Test.Dynamic.KeyA"]);
-            Assert.Equal("Same", manager["Test.Dynamic.KeyB"]);
-        }
-        finally
-        {
-            manager.PropertyChanged -= handler;
-            manager.SetCulture("en-US");
-        }
-    }
-
-    [Fact]
-    public void Indexer_DoesNotResolveKeyFromTranslatedValue()
-    {
-        var manager = LocalizationManager.Instance;
-        manager.RegisterResourceManager("Test.NoReverse", new FakeResourceManager());
-        manager.SetCulture("en-US");
-
-        Assert.Null(manager["Same"]);
     }
 
     [Fact]

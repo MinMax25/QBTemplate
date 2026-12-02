@@ -1,6 +1,6 @@
 using Avalonia.Headless;
 
-namespace libQBAvalonia.Tests;
+namespace QBTemplate.Tests;
 
 internal static class HeadlessTestSession
 {

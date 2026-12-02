@@ -3,7 +3,7 @@ using Avalonia.Logging;
 using libQBAvalonia.DialogServices;
 using libQBAvalonia.Localization;
 using libQBAvalonia.Settings;
-using libQBAvalonia.Tests.Support;
+using QBTemplate.Tests.Support;
 using QBTemplate.Contracts.Services;
 using QBTemplate.Converters;
 using QBTemplate.Models;
@@ -11,7 +11,7 @@ using QBTemplate.Services;
 using QBTemplate.ViewModels;
 using Xunit;
 
-namespace libQBAvalonia.Tests;
+namespace QBTemplate.Tests;
 
 public sealed class CrossPlatformFoundationTests
 {

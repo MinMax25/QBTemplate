@@ -2,7 +2,7 @@ using System.Collections.Concurrent;
 using System.Text.RegularExpressions;
 using Avalonia.Logging;
 
-namespace libQBAvalonia.Tests.Support;
+namespace QBTemplate.Tests.Support;
 
 // Avalonia の LogArea.Binding（Warning 以上）を捕捉し、テスト終了時に Logger.Sink を確実に復元する支援クラス。
 // 名前付きメッセージテンプレート（例: "Error in binding to '{Target}'.'{Property}': '{Message}'"）を

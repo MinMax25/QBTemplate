@@ -1,7 +1,7 @@
 using QBTemplate.ViewModels;
 using Xunit;
 
-namespace libQBAvalonia.Tests.Templates;
+namespace QBTemplate.Tests.Templates;
 
 // 製品化後の初期化ダミー残存を検出するスモークテスト。
 // - QBTemplate 自身（アセンブリ名が "QBTemplate"）では、テンプレート用のプレースホルダーが維持されていることを検証する。

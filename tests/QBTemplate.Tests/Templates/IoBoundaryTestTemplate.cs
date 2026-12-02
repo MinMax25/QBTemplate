@@ -1,7 +1,7 @@
-using libQBAvalonia.Tests.Support;
+using QBTemplate.Tests.Support;
 using Xunit;
 
-namespace libQBAvalonia.Tests.Templates;
+namespace QBTemplate.Tests.Templates;
 
 // ファイル I/O・出力境界・安全削除テストの雛形。
 // ここでは隔離ヘルパー（IsolatedTestDirectory）自身の動作を検証する。

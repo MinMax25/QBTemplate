@@ -8,7 +8,7 @@ using QBTemplate.Views;
 using libQBAvalonia.Attributes;
 using Xunit;
 
-namespace libQBAvalonia.Tests;
+namespace QBTemplate.Tests;
 
 public class CollectionsRevisitTests
 {

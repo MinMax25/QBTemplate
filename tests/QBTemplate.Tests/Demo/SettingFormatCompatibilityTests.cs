@@ -6,7 +6,7 @@ using Xunit;
 using QBTemplate.Models;
 using QBTemplate.Services;
 
-namespace libQBAvalonia.Tests;
+namespace QBTemplate.Tests;
 
 // テンプレートの現在の設定項目について、保存内容がキー・値・順序まで変わらないことを確認する。
 // 項目を追加・変更する派生アプリでは内容が変わるため、引き継がない(Demo区分)
