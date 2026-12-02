@@ -62,16 +62,13 @@
     <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
     <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1" />
     <PackageReference Include="Avalonia.Controls.DataGrid" Version="12.1.2" />
+    <PackageReference Include="libQBAvalonia" Version="1.1.0" />
     <PackageReference Include="Xaml.Behaviors.Avalonia" Version="12.2.0" />
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     <PackageReference Include="Material.Icons.Avalonia" Version="3.0.2" />
     <!-- Avalonia.Desktop経由で引き込まれるTmds.DBus.Protocol 0.21.2の脆弱性(GHSA-xrw6-gwf8-vvr9)を避けるため、修正済みの版を直接指定する -->
     <PackageReference Include="Tmds.DBus.Protocol" Version="0.95.2" />
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="11.0.0" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <ProjectReference Include="..\..\lib\libQBAvalonia\libQBAvalonia.csproj" />
   </ItemGroup>
 
   <ItemGroup>

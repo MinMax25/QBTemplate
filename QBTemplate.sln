@@ -1,11 +1,9 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.0.31903.59
+# Visual Studio Version 18
+VisualStudioVersion = 18.12.12412.261 stable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QBTemplate", "QBTemplate\QBTemplate.csproj", "{6B121506-2443-4089-9EDB-A3B2D1AD2228}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "libQBAvalonia", "..\lib\libQBAvalonia\libQBAvalonia.csproj", "{4E3A39C6-1030-41E1-87D6-9EBFCAEC4633}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05-4346-4AA6-1389-037BE0695223}"
 EndProject
@@ -33,18 +31,6 @@ Global
 		{6B121506-2443-4089-9EDB-A3B2D1AD2228}.Release|x64.Build.0 = Release|Any CPU
 		{6B121506-2443-4089-9EDB-A3B2D1AD2228}.Release|x86.ActiveCfg = Release|Any CPU
 		{6B121506-2443-4089-9EDB-A3B2D1AD2228}.Release|x86.Build.0 = Release|Any CPU
-		{4E3A39C6-1030-41E1-87D6-9EBFCAEC4633}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{4E3A39C6-1030-41E1-87D6-9EBFCAEC4633}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{4E3A39C6-1030-41E1-87D6-9EBFCAEC4633}.Debug|x64.ActiveCfg = Debug|Any CPU
-		{4E3A39C6-1030-41E1-87D6-9EBFCAEC4633}.Debug|x64.Build.0 = Debug|Any CPU
-		{4E3A39C6-1030-41E1-87D6-9EBFCAEC4633}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{4E3A39C6-1030-41E1-87D6-9EBFCAEC4633}.Debug|x86.Build.0 = Debug|Any CPU
-		{4E3A39C6-1030-41E1-87D6-9EBFCAEC4633}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{4E3A39C6-1030-41E1-87D6-9EBFCAEC4633}.Release|Any CPU.Build.0 = Release|Any CPU
-		{4E3A39C6-1030-41E1-87D6-9EBFCAEC4633}.Release|x64.ActiveCfg = Release|Any CPU
-		{4E3A39C6-1030-41E1-87D6-9EBFCAEC4633}.Release|x64.Build.0 = Release|Any CPU
-		{4E3A39C6-1030-41E1-87D6-9EBFCAEC4633}.Release|x86.ActiveCfg = Release|Any CPU
-		{4E3A39C6-1030-41E1-87D6-9EBFCAEC4633}.Release|x86.Build.0 = Release|Any CPU
 		{DB320BDF-0F5F-4596-86FE-3955717981EE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{DB320BDF-0F5F-4596-86FE-3955717981EE}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{DB320BDF-0F5F-4596-86FE-3955717981EE}.Debug|x64.ActiveCfg = Debug|Any CPU
