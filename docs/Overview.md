@@ -1,11 +1,11 @@
 # QBTemplate 概要
 
-更新者：ClaudeC
-最終更新日時：2026-12-02 16:42
+更新者：Codex
+最終更新日時：2026-12-03 14:33
 
 ## QBTemplateとは
 
-QBTemplateは、QBシリーズの新しいC# / Avaloniaアプリケーションを始めるための雛形です。WPF版QBTemplateのMVVM・DIの考え方を引き継ぎつつ、AvaloniaのFluentテーマでViewを構成します。共通UI機能は別リポジトリの[libQBAvalonia](https://github.com/MinMax25/libQBAvalonia)をProjectReferenceで参照します。
+QBTemplateは、QBシリーズの新しいC# / Avaloniaアプリケーションを始めるための雛形です。WPF版QBTemplateのMVVM・DIの考え方を引き継ぎつつ、AvaloniaのFluentテーマでViewを構成します。共通UI機能は[libQBAvalonia](https://github.com/MinMax25/libQBAvalonia) 2.0.0のNuGetパッケージを参照します。
 
 雛形を別プロジェクトへ複写する際のルールは[ルートREADME](../README.md)に記載しています。ここでは、実装済みの機能と責務を俯瞰します。
 
@@ -17,8 +17,8 @@ QBTemplateは、QBシリーズの新しいC# / Avaloniaアプリケーション�
 | UI | Avalonia 12.2.1（Desktop / Fluentテーマ） |
 | MVVM | CommunityToolkit.Mvvm 8.4.2 |
 | DI・ホスト | Microsoft.Extensions.Hosting 11.0.0 |
-| 共通ライブラリ | `libQBAvalonia`（ProjectReference） |
-| その他 | Avalonia.Controls.DataGrid 12.1.2、Xaml.Behaviors.Avalonia 12.2.0、Material.Icons.Avalonia 3.0.2 |
+| 共通ライブラリ | `libQBAvalonia` 2.0.0（NuGet PackageReference） |
+| その他 | Avalonia.Controls.DataGrid 12.1.2、Xaml.Behaviors.Avalonia 12.2.0 |
 
 上記は`QBTemplate.csproj`に記載された値であり、各移植先プロジェクトの技術選定を強制するものではありません。ビルドとリポジトリ配置は[READMEの「開発環境の準備」](../README.md#開発環境の準備)を参照してください。
 
@@ -40,7 +40,7 @@ QBTemplateは、QBシリーズの新しいC# / Avaloniaアプリケーション�
 
 Views/ と ViewModels/ にページ名で対応する実装があります。Text Input、Selection、Buttons、Collections、Layout は Avalonia のコントロールと CommunityToolkit.Mvvm の状態通知・コマンド・入力検証を使います。
 
-Dialogs は libQBAvalonia の IDialogService、GenericDialogOptions、ThreeButtonDialogOptions を使います。未保存の変更のサンプルでは First を保存、Second を保存しない、Third をキャンセルとして表示します。Esc と × も Third を返します。Progress の Overlay と Modal は IProgressDialogService.RunAsync、ProgressOptions、ProgressUpdate を使用します。
+Dialogs は libQBAvalonia の IDialogService、GenericDialogOptions、ThreeButtonDialogOptions を使います。未保存の変更のサンプルでは First を保存、Second を保存しない、Third をキャンセルとして表示します。Esc と × も Third を返します。サンプルはライブラリ標準の警告Geometryを使います。カスタムダイアログでは `Icon` にアプリ側のGeometryを指定でき、`IconColor` で色を設定できます。`Icon = null` では表示を省略します。Progress の Overlay と Modal は IProgressDialogService.RunAsync、ProgressOptions、ProgressUpdate を使用します。
 
 ## リポジトリ間の役割
 
@@ -54,7 +54,7 @@ Dialogs は libQBAvalonia の IDialogService、GenericDialogOptions、ThreeButto
 - 雛形の複写先は明示的に指定します。QBTemplateのGit履歴は引き継がず、新しいプロジェクトで独立させます。
 - フォルダ・ソリューション・アセンブリ・リソース・コード等の識別子を新しいプロジェクト名へ揃えます。
 - 用途別の7つのデモページのサンプル表示や設定項目は、移植先アプリの要件に合わせて扱います。未確定の新機能を雛形に推測で追加しません。
-- `libQBAvalonia`は現時点ではProjectReferenceを使用しています。パッケージ配布方式が確定したことを意味しません。
+- `libQBAvalonia` 2.0.0はNuGetから復元し、新しいプロジェクトにもPackageReferenceを引き継ぎます。
 
 詳しい複写・名称変更・Git初期化手順は[README](../README.md)を参照してください。
 

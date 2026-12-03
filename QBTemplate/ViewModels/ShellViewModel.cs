@@ -9,7 +9,6 @@ using libQBAvalonia.Attributes;
 using libQBAvalonia.DialogServices;
 using libQBAvalonia.Localization;
 using libQBAvalonia.WindowServices;
-using Material.Icons;
 using QBTemplate.Contracts.Services;
 using QBTemplate.Contracts.Views;
 using QBTemplate.Services;
@@ -64,18 +63,18 @@ public partial class ShellViewModel : ViewModelBase, IWindowClosingAware
 
     public ObservableCollection<NavMenuItem> MenuItems { get; } =
     [
-        NavMenuItem.Create("QBTemplate.Resources.Title_TextInput", Resources.Title_TextInput, MaterialIconKind.FormTextbox, typeof(TextInputViewModel)),
-        NavMenuItem.Create("QBTemplate.Resources.Title_Selection", Resources.Title_Selection, MaterialIconKind.CheckboxMarkedOutline, typeof(SelectionViewModel)),
-        NavMenuItem.Create("QBTemplate.Resources.Title_Buttons", Resources.Title_Buttons, MaterialIconKind.GestureTapButton, typeof(ButtonsViewModel)),
-        NavMenuItem.Create("QBTemplate.Resources.Title_Collections", Resources.Title_Collections, MaterialIconKind.Table, typeof(CollectionsViewModel)),
-        NavMenuItem.Create("QBTemplate.Resources.Title_Layout", Resources.Title_Layout, MaterialIconKind.ViewGridOutline, typeof(LayoutViewModel)),
-        NavMenuItem.Create("QBTemplate.Resources.Title_Dialogs", Resources.Title_Dialogs, MaterialIconKind.MessageOutline, typeof(DialogsViewModel)),
-        NavMenuItem.Create("QBTemplate.Resources.Title_Progress", Resources.Title_Progress, MaterialIconKind.ProgressClock, typeof(ProgressViewModel))
+        NavMenuItem.Create("QBTemplate.Resources.Title_TextInput", Resources.Title_TextInput, "QBTextInputIcon", typeof(TextInputViewModel)),
+        NavMenuItem.Create("QBTemplate.Resources.Title_Selection", Resources.Title_Selection, "QBSelectionIcon", typeof(SelectionViewModel)),
+        NavMenuItem.Create("QBTemplate.Resources.Title_Buttons", Resources.Title_Buttons, "QBButtonsIcon", typeof(ButtonsViewModel)),
+        NavMenuItem.Create("QBTemplate.Resources.Title_Collections", Resources.Title_Collections, "QBCollectionsIcon", typeof(CollectionsViewModel)),
+        NavMenuItem.Create("QBTemplate.Resources.Title_Layout", Resources.Title_Layout, "QBLayoutIcon", typeof(LayoutViewModel)),
+        NavMenuItem.Create("QBTemplate.Resources.Title_Dialogs", Resources.Title_Dialogs, "QBDialogsIcon", typeof(DialogsViewModel)),
+        NavMenuItem.Create("QBTemplate.Resources.Title_Progress", Resources.Title_Progress, "QBProgressIcon", typeof(ProgressViewModel))
     ];
 
     public ObservableCollection<NavMenuItem> OptionMenuItems { get; } =
     [
-        NavMenuItem.Create("QBTemplate.Resources.Setting_PageTitle", Resources.Setting_PageTitle, MaterialIconKind.CogOutline, typeof(SettingViewModel))
+        NavMenuItem.Create("QBTemplate.Resources.Setting_PageTitle", Resources.Setting_PageTitle, "QBSettingsIcon", typeof(SettingViewModel))
     ];
 
     #endregion

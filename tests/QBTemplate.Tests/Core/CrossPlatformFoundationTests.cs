@@ -1,4 +1,10 @@
 using System.Diagnostics;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Media;
+using Avalonia.Styling;
+using Avalonia.Threading;
+using Avalonia.VisualTree;
 using Avalonia.Logging;
 using libQBAvalonia.DialogServices;
 using libQBAvalonia.Localization;
@@ -9,6 +15,7 @@ using QBTemplate.Converters;
 using QBTemplate.Models;
 using QBTemplate.Services;
 using QBTemplate.ViewModels;
+using QBTemplate.Views;
 using Xunit;
 
 namespace QBTemplate.Tests;
@@ -149,6 +156,55 @@ public sealed class CrossPlatformFoundationTests
 
         // 診断ログには技術詳細を記録する
         Assert.Contains(listener.Messages, m => m.Contains("RAW_INTERNAL_LAUNCHER_ERROR_TOKEN", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public async Task ShellBindsTheMenuAndAllPageIconsInLightAndDarkThemes()
+    {
+        await HeadlessTestSession.Instance.Value.Dispatch(() =>
+        {
+            LocalizationManager.Instance.RegisterResourceManager("QBTemplate.Resources", QBTemplate.Resources.ResourceManager);
+            using var vm = new ShellViewModel(new StubNavigationService(), new FakeDialogService(), new StubWindowService(), null!);
+            using var capture = BindingLogCaptureSink.BeginCapture();
+            var window = new ShellWindow(vm);
+            window.Show();
+            try
+            {
+                var app = Assert.IsAssignableFrom<Application>(Application.Current);
+                Assert.True(app.TryGetResource("QBMenuIcon", ThemeVariant.Default, out var menuResource));
+                var expected = vm.MenuItems.Concat(vm.OptionMenuItems).Select(item => item.Icon).Prepend(
+                    Assert.IsType<StreamGeometry>(menuResource)).ToArray();
+                Assert.Equal(9, expected.Distinct().Count());
+
+                foreach (var theme in new[] { ThemeVariant.Light, ThemeVariant.Dark })
+                {
+                    window.RequestedThemeVariant = theme;
+                    Dispatcher.UIThread.RunJobs();
+                    window.UpdateLayout();
+                    Assert.Equal(theme, window.ActualThemeVariant);
+
+                    var icons = window.GetVisualDescendants().OfType<PathIcon>().Where(icon => icon.IsEffectivelyVisible).ToArray();
+                    foreach (var geometry in expected)
+                    {
+                        var bounds = Assert.IsType<StreamGeometry>(geometry).Bounds;
+                        Assert.InRange(bounds.Left, 2, 21);
+                        Assert.InRange(bounds.Top, 2, 21);
+                        Assert.InRange(bounds.Right, 3, 22);
+                        // The rounded pointer has a Bezier control point just below y=22.
+                        Assert.InRange(bounds.Bottom, 3, 22.25);
+                        var icon = Assert.Single(icons, icon => ReferenceEquals(geometry, icon.Data));
+                        Assert.NotNull(icon.Foreground);
+                        Assert.Equal(new Size(20, 20), icon.Bounds.Size);
+                    }
+                }
+
+                Assert.Empty(capture.Errors);
+            }
+            finally
+            {
+                window.Close();
+            }
+        }, TestContext.Current.CancellationToken);
     }
 
     [Fact]

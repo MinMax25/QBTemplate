@@ -20,7 +20,7 @@ public static class StartupNotice
         {
             Title = options.Title,
             Message = options.Message,
-            IconKind = options.IconKind,
+            Icon = options.Icon,
             IconColor = options.IconColor,
             PathItems = content.Paths,
             ShowCancel = false

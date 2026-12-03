@@ -93,6 +93,10 @@ public class SamplePageTests
                     window.Content = page;
                     window.UpdateLayout();
                     Assert.NotNull(page.Content);
+                    var icon = Assert.Single(page.GetLogicalDescendants().OfType<PathIcon>(),
+                        icon => icon.Classes.Contains("PageIcon"));
+                    var geometry = Assert.IsType<StreamGeometry>(icon.Data);
+                    Assert.True(geometry.Bounds.Width > 0 && geometry.Bounds.Height > 0);
                     Assert.True(page.Bounds.Width > 0);
                 }
             }
@@ -597,7 +601,13 @@ public class SamplePageTests
             {
                 Assert.Equal("QBTemplate", vm.ApplicationName);
                 Assert.EndsWith($" {AboutViewModel.ResolveVersion(typeof(QBTemplate.App).Assembly)}", vm.Version);
-                Assert.Equal("This is placeholder license text. Replace it with the appropriate license information for your application.", vm.License.Trim());
+                var licensePath = Path.Combine(AppContext.BaseDirectory, "Resources", "license.txt");
+                Assert.True(File.Exists(licensePath));
+                var expectedLicense = File.ReadAllText(licensePath);
+                Assert.Contains("placeholder license text", expectedLicense, StringComparison.OrdinalIgnoreCase);
+                Assert.Equal(expectedLicense, vm.License);
+                Assert.Contains("Avalonia.Controls.DataGrid 12.1.2", vm.License);
+                Assert.DoesNotContain("Material.Icons", vm.License, StringComparison.OrdinalIgnoreCase);
                 Assert.Empty(view.GetLogicalDescendants().OfType<Button>());
             }
             finally

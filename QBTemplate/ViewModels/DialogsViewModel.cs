@@ -1,10 +1,8 @@
 using System.ComponentModel;
-using Avalonia.Media;
 using CommunityToolkit.Mvvm.Input;
 using libQBAvalonia.Attributes;
 using libQBAvalonia.DialogServices;
 using libQBAvalonia.Localization;
-using Material.Icons;
 using QBTemplate.Views;
 
 namespace QBTemplate.ViewModels;
@@ -89,12 +87,14 @@ public partial class DialogsViewModel : ViewModelBase
     [RelayCommand]
     private async Task ShowUnsavedChangesAsync()
     {
+        var warning = GenericDialogOptions.Create(
+            DialogType.Warning, Resources.Sample_UnsavedMessage, Resources.Sample_UnsavedTitle);
         var answer = await _dialog.ShowThreeButtonDialogAsync(new ThreeButtonDialogOptions
         {
-            Title = Resources.Sample_UnsavedTitle,
-            Message = Resources.Sample_UnsavedMessage,
-            IconKind = MaterialIconKind.ShieldAlertOutline,
-            IconColor = Brushes.Orange,
+            Title = warning.Title,
+            Message = warning.Message,
+            Icon = warning.Icon,
+            IconColor = warning.IconColor,
             FirstButtonText = Resources.Sample_SaveChanges,
             SecondButtonText = Resources.Sample_DiscardChanges,
             ThirdButtonText = Resources.Button_Cancel,

@@ -4,7 +4,7 @@
 [![Avalonia UI](https://img.shields.io/badge/Avalonia%20UI-12.2.1-purple)](https://avaloniaui.net/)
 [![CommunityToolkit.Mvvm](https://img.shields.io/badge/MVVM%20Toolkit-8.4.2-orange)](https://github.com/CommunityToolkit/dotnet)
 
-C#・Avaloniaアプリケーションの新規Projectを作成するための雛形です。Avalonia（Fluentテーマ）、CommunityToolkit.Mvvm、DIを採用し、ページ遷移、設定管理、多言語対応などの共通機能を備えています。共通ライブラリには `libQBAvalonia` の NuGet パッケージ 1.1.0 を使用します。
+C#・Avaloniaアプリケーションの新規Projectを作成するための雛形です。Avalonia（Fluentテーマ）、CommunityToolkit.Mvvm、DIを採用し、ページ遷移、設定管理、多言語対応などの共通機能を備えています。共通ライブラリには `libQBAvalonia` の NuGet パッケージ 2.0.0 を使用します。
 
 <img width="1302" height="832" alt="QBTemplateのText Input画面" src="docs/images/QBTemplate.webp" />
 
@@ -21,9 +21,9 @@ C#・Avaloniaアプリケーションの新規Projectを作成するための雛
 
 対象フレームワークは .NET 10（`net10.0`）です。.NET 10 をビルドできる SDK と、依存パッケージを取得できる NuGet ソースが必要です。CI は SDK 10.0.404 を使用しています。
 
-QBTemplate リポジトリを clone し、そのルートで実行します。共通ライブラリの `libQBAvalonia` 1.1.0 は、アプリの `PackageReference` に基づいて NuGet.org から復元されます。開発環境の準備は QBTemplate の clone だけで足ります。
+QBTemplate リポジトリを clone し、そのルートで実行します。共通ライブラリ `libQBAvalonia 2.0.0` はNuGet.orgから復元します。
 
-```sh
+```powershell
 git clone https://github.com/MinMax25/QBTemplate.git
 cd QBTemplate
 dotnet restore QBTemplate.sln
@@ -70,12 +70,14 @@ python tools/settings/generate_settings.py --check
 |---|---|
 | [docs/Overview.md](docs/Overview.md) | プロジェクト全体の機能、動作環境、テスト 4 層モデル、共通ライブラリとの責務分担 |
 | [docs/Architecture.md](docs/Architecture.md) | 全体構成、責務分担、DI、起動と終了の流れ、単一起動設計、共通ライブラリとの関係 |
+| [docs/Icons.md](docs/Icons.md) | アプリのアイコンを設計・登録・検証する手順 |
+| [docs/LicenseGuide.md](docs/LicenseGuide.md) | 雛形のライセンス、About表示と配布時の通知 |
 | [docs/Navigation.md](docs/Navigation.md) | ページ遷移、DI属性、PageCacheMode、2リージョン構成(Visual Treeキャッシュ)、ページの寿命 |
 | [docs/Localization.md](docs/Localization.md) | 内蔵言語、外部言語パック、動的言語切り替え、起動時の言語の扱い |
 | [docs/Settings.md](docs/Settings.md) | 設定の保存先とTOML、読み込み時の異常処理、バックアップ、保存 |
 | [docs/RealMachineTestTemplate.md](docs/RealMachineTestTemplate.md) | 3 OS 実機 GUI スモークおよび第 4 層外部連携テストの検証記録テンプレート |
 
-共通ライブラリの導入には [libQBAvalonia 1.1.0（NuGet）](https://www.nuget.org/packages/libQBAvalonia/1.1.0) を参照してください。仕様とテストガイドは [libQBAvaloniaリポジトリ](https://github.com/MinMax25/libQBAvalonia) の `docs/`（テストの詳細は `TestingGuide.md`）にあります。外部言語パックの配置方法は [QBTemplate/Languages/README.md](QBTemplate/Languages/README.md) にあります。
+共通ライブラリの導入には [libQBAvaloniaの導入手順](#開発環境の準備) を参照してください。仕様とテストガイドは [libQBAvaloniaリポジトリ](https://github.com/MinMax25/libQBAvalonia) の `docs/`（テストの詳細は `TestingGuide.md`）にあります。外部言語パックの配置方法は [QBTemplate/Languages/README.md](QBTemplate/Languages/README.md) にあります。
 
 ## テスト構成と責務分離
 
@@ -119,10 +121,10 @@ QBTemplate（C# / Avalonia）を雛形として、新しいアプリのProject�
 要件:
 - QBTemplate本体は変更せず、指定したProjectPathに独立した新Projectを作成する。
 - ProjectPathの末尾をProject名として使い、ソリューション・Project・名前空間・関連する識別子を適切に変更する。
-- 新アプリ本体の libQBAvalonia 1.1.0 への PackageReference を引き継ぎ、NuGet で復元する。テストプロジェクトは新アプリ本体を ProjectReference で参照する。
+- 新アプリ本体の libQBAvalonia 2.0.0 への PackageReference を引き継ぎ、NuGet で復元する。テストプロジェクトは新アプリ本体を ProjectReference で参照する。
 - .git・.vs・bin・obj・README専用の docs/images/QBTemplate.webp・テストの Demo/（テンプレート／デモ保守専用テスト）はコピーしない。
 - 共通基盤テスト（Core/・Support/・Templates/・AssemblyInfo.cs・HeadlessTestSession.cs）は新Projectのテストプロジェクトへ引き継ぎ、名前空間・参照・既定ページを合わせる。xUnit v3 / Microsoft.Testing.Platform を使う場合は global.json も複写する。
-- Resources/license.txt のプレースホルダーを新アプリ用のライセンス文言へ置換する（未置換のままでは AppInitializationSmokeTests が失敗する）。
+- Resources/license.txt の先頭にあるアプリ自身のプレースホルダーだけを新アプリ用のライセンス文言へ置換し、引き継ぐ依存ライブラリの表記・通知を保持する（未置換のままでは AppInitializationSmokeTests が失敗する）。
 - 7つのデモページはデモ用。新アプリの画面が明確な場合は、不要なView・ViewModel・DI/ナビゲーション登録・関連リソースを削除する。画面が未確定なら一時的な保持を明示し、完成した機能として扱わない。
 - 新アプリ固有の機能は、指定された要件の範囲で実装する。未指定の機能や仕様は推測して追加しない。
 - 新ProjectのREADMEを、そのアプリの目的と実際の構成に合わせて作成する。テンプレートのREADMEをそのまま残さない。
@@ -143,12 +145,12 @@ QBTemplate（C# / Avalonia）を雛形として、新しいアプリのProject�
 
 - QBTemplate自体は変更しません。
 - 指定されたProjectPathの末尾を新Project名として使用します。
-- アプリ本体ソース資産と `.gitignore`、`.gitattributes`、`tools/settings/`、`tools/localization/` を複写します。アプリ本体の `libQBAvalonia` 1.1.0 への `PackageReference` を引き継ぎます。
+- アプリ本体ソース資産と `.gitignore`、`.gitattributes`、`tools/settings/`、`tools/localization/` を複写します。アプリ本体の `libQBAvalonia` 2.0.0 への `PackageReference` を引き継ぎます。
 - `docs/images/QBTemplate.webp` はテンプレートのREADME専用画像です。製品のビルド・配布や新アプリの複写には含めません。
 - `global.json` は、新Projectで xUnit v3（`Microsoft.Testing.Platform`）テストランナーを引き継ぐ場合、または SDK 選択を固定する必要がある場合に複写します（テストプロジェクトを持たない最小構成では不要です）。
 - `.git`、`.vs`、`.claude`、`graphify-out`、`bin`、`obj`、`TestResults` およびその他の環境固有情報・生成物は複写しません。
 - `tests/` は **区分別に選別複写** します。`Demo/`（テンプレート／デモ保守専用テスト）は複写しません。共通基盤テスト（`AssemblyInfo.cs`、`HeadlessTestSession.cs`、`Core/`、`Support/`、`Templates/`）を引き継ぎ、テストプロジェクト名・名前空間・`ProjectReference`・既定ページを新Projectに合わせて調整します。
-- `Resources/license.txt` のプレースホルダー文言は新Project用のライセンス情報へ置換します。
+- `Resources/license.txt` の先頭にあるアプリ自身のプレースホルダーだけを新Project用に置換し、引き継ぐ依存ライブラリの著作権表記・ライセンス本文・通知は保持します。
 - コピー、名称変更、内容置換、検証を段階的に行い、前段階の結果を確認してから次へ進みます。
 - 本READMEは雛形の使用手順です。複写先へそのまま残さず、新Projectの目的と現在の構成を記述したProject READMEを作成します。
 
@@ -179,7 +181,11 @@ QBTemplate（C# / Avalonia）を雛形として、新しいアプリのProject�
 - テンプレート元ディレクトリへ依存しない状態で、新Projectのソリューションを `restore`・`build`（Debug／Release 警告 0）・`test` し、全件 PASS を確認します。
 - 引き継いだ `AppInitializationSmokeTests` により、`Resources/license.txt` にプレースホルダーやテンプレート名が残っていないことを確認します。
 - アプリを起動し、各ページの表示、ダイアログ、言語・テーマ切替が動作することを確認します（実機検証記録は [docs/RealMachineTestTemplate.md](docs/RealMachineTestTemplate.md) を参照）。
-- 複写先で `libQBAvalonia` 1.1.0 がNuGetから復元され、テストプロジェクトの `ProjectReference` が新アプリ本体を参照することを確認します。
+- 複写先で `libQBAvalonia` 2.0.0 がNuGetから復元され、テストプロジェクトの `ProjectReference` が新アプリ本体を参照することを確認します。
 - 意図しない `QBTemplate` の残存、`Demo/` テストや `.git`・`bin`・`obj` 等の除外対象フォルダの混入、古いGit履歴の混入がないことを確認します。
 - 不要となった7つのデモページのサンプル画面・ViewModel・登録・参照が、新Projectに残っていないことを確認します。
 - Project README、WorkのStatus、必要なhistoryを現行runtime Standardに従って作成・更新します。
+
+## ライセンス
+
+QBTemplateは [MIT License](LICENSE) で提供します。アプリ内の `QBTemplate/Resources/license.txt` は、先頭に新規アプリ用のプレースホルダーを置き、後続に依存ライブラリのライセンスと通知を記載します。引き継ぐ通知と変更する箇所は [ライセンスガイド](docs/LicenseGuide.md) を参照してください。

@@ -1,13 +1,13 @@
 # QBTemplate アーキテクチャ
 
 更新者：Codex
-最終更新日時：2026-12-03 08:33
+最終更新日時：2026-12-03 14:33
 
 QBTemplateの全体構成、責務分担、DI、共通ライブラリ `libQBAvalonia` との関係を説明します。概要とビルド方法は [README](../README.md) を参照してください。
 
 ## 全体構成
 
-QBTemplateはC#・Avalonia（Fluentテーマ）のアプリケーションで、MVVMにはCommunityToolkit.Mvvm、ホストとDIにはMicrosoft.Extensions.Hostingを使います。共通部品は別リポジトリの `libQBAvalonia` にあり、QBTemplateはProjectReferenceで参照します。配置方法は [README](../README.md) の「開発環境の準備」を参照してください。
+QBTemplateはC#・Avalonia（Fluentテーマ）のアプリケーションで、MVVMにはCommunityToolkit.Mvvm、ホストとDIにはMicrosoft.Extensions.Hostingを使います。共通部品は `libQBAvalonia` 2.0.0 のNuGetパッケージとして参照します。復元方法は [README](../README.md) の「開発環境の準備」を参照してください。
 
 ```text
 QBTemplate/

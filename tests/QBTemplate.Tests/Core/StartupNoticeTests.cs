@@ -1,6 +1,7 @@
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Input;
+using Avalonia.Media;
 using libQBAvalonia.DialogServices;
 using libQBAvalonia.Localization;
 using libQBAvalonia.Settings;
@@ -173,6 +174,9 @@ public class StartupNoticeTests
                 Assert.Equal("message body", vm.Message);
                 Assert.Equal(FilePath, Assert.Single(vm.PathItems).Path);
                 Assert.False(vm.ShowCancel);
+                var icon = window.FindControl<PathIcon>("DialogIcon");
+                Assert.IsType<StreamGeometry>(icon?.Data);
+                Assert.Same(Brushes.Red, icon.Foreground);
 
                 vm.OkCommand.Execute(null);
                 // CompletionSource の継続が ThreadPool から Dispatcher.UIThread.Post(dialog.Close) を積むため、

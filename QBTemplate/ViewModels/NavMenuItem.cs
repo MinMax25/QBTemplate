@@ -1,7 +1,8 @@
 using System.ComponentModel;
+using Avalonia;
+using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using libQBAvalonia.Localization;
-using Material.Icons;
 
 namespace QBTemplate.ViewModels;
 
@@ -15,18 +16,32 @@ public partial class NavMenuItem : ObservableObject
 
     public bool IsItem => !IsSeparator;
 
-    public MaterialIconKind Icon { get; }
+    private readonly string _iconKey;
+
+    public Geometry Icon
+    {
+        get
+        {
+            if (Application.Current is { } app && _iconKey is { } key &&
+                app.TryGetResource(key, app.ActualThemeVariant, out var icon))
+            {
+                return (Geometry)icon;
+            }
+
+            return null;
+        }
+    }
 
     public Type TargetPageType { get; }
 
     public string Label => LocalizationManager.Instance[_localizationKey] ?? _fallback;
 
-    private NavMenuItem(bool isSeparator, string localizationKey, string fallback, MaterialIconKind icon, Type targetPageType)
+    private NavMenuItem(bool isSeparator, string localizationKey, string fallback, string iconKey, Type targetPageType)
     {
         IsSeparator = isSeparator;
         _localizationKey = localizationKey;
         _fallback = fallback;
-        Icon = icon;
+        _iconKey = iconKey;
         TargetPageType = targetPageType;
 
         if (!isSeparator)
@@ -40,9 +55,9 @@ public partial class NavMenuItem : ObservableObject
         return new NavMenuItem(true, string.Empty, string.Empty, default, null);
     }
 
-    public static NavMenuItem Create(string localizationKey, string fallback, MaterialIconKind icon, Type targetPageType)
+    public static NavMenuItem Create(string localizationKey, string fallback, string iconKey, Type targetPageType)
     {
-        return new NavMenuItem(false, localizationKey, fallback, icon, targetPageType);
+        return new NavMenuItem(false, localizationKey, fallback, iconKey, targetPageType);
     }
 
     private void OnLocalizationChanged(object sender, PropertyChangedEventArgs e)

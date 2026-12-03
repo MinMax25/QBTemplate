@@ -1,8 +1,6 @@
 name: CI
 
 # 3 OS（Windows x64・Linux x64・macOS ARM64）でのビルド・テスト・OS別発行を検証する。
-# 依存ライブラリ libQBAvalonia は正式公開前の暫定運用として、Repository secret（LIBQBAVALONIA_READ_TOKEN）により固定SHAでチェックアウトする。
-# libQBAvalonia 正式公開後は PAT および Secret を撤廃する予定。
 on:
   push:
     branches: [main]
@@ -20,8 +18,6 @@ env:
   DOTNET_NOLOGO: '1'
   DOTNET_CLI_UI_LANGUAGE: 'en'
   DOTNET_SDK_VERSION: '10.0.404'
-  LIBQBAVALONIA_REPO: 'MinMax25/libQBAvalonia'
-  LIBQBAVALONIA_SHA: '6b1dace787db13bb7084551de7d40b531f7fe648'
 
 jobs:
   build-test-publish:
@@ -49,17 +45,6 @@ jobs:
           path: QBTemplate
           persist-credentials: false
 
-      # 暫定運用：libQBAvalonia 正式公開前は Fine-grained PAT（LIBQBAVALONIA_READ_TOKEN）で固定SHAをチェックアウトし、
-      # QBTemplate/ と lib/libQBAvalonia/ の相対配置を再現する。
-      - name: Checkout libQBAvalonia (pinned SHA)
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: ${{ env.LIBQBAVALONIA_REPO }}
-          ref: ${{ env.LIBQBAVALONIA_SHA }}
-          token: ${{ secrets.LIBQBAVALONIA_READ_TOKEN }}
-          path: lib/libQBAvalonia
-          persist-credentials: false
-
       - name: Setup .NET SDK
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         env:
@@ -68,11 +53,10 @@ jobs:
           dotnet-version: ${{ env.DOTNET_SDK_VERSION }}
           skip-lts-prepass: true
 
-      # 後続が失敗しても検証対象を追えるよう、SDK検証より先に環境と双方のSHAを記録する
+      # 後続が失敗しても検証対象を追えるよう、SDK検証より先に環境とQBTemplateのSHAを記録する
       - name: Record environment
         run: |
           $head = (git rev-parse HEAD).Trim()
-          $libHead = (git -C ../lib/libQBAvalonia rev-parse HEAD).Trim()
           $arch = [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString()
           $sdkVersion = (dotnet --version).Trim()
           $globalJson = Get-Content -LiteralPath 'global.json' -Raw | ConvertFrom-Json
@@ -83,8 +67,6 @@ jobs:
             "- Event: $($env:GITHUB_EVENT_NAME)"
             "- QBTemplate Commit (GITHUB_SHA): $($env:GITHUB_SHA)"
             "- QBTemplate Commit (checked out): $head"
-            "- libQBAvalonia Commit (expected): $($env:LIBQBAVALONIA_SHA)"
-            "- libQBAvalonia Commit (checked out): $libHead"
             "- OS: $([System.Runtime.InteropServices.RuntimeInformation]::OSDescription)"
             "- CPU: $arch"
             "- Target RID: ${{ matrix.rid }}"
@@ -97,7 +79,6 @@ jobs:
           $lines | Add-Content -Path $env:GITHUB_STEP_SUMMARY
           $lines | Write-Host
           if ($head -ne $env:GITHUB_SHA) { throw "Checked out QBTemplate commit $head does not match GITHUB_SHA $($env:GITHUB_SHA)" }
-          if ($libHead -ne $env:LIBQBAVALONIA_SHA) { throw "Checked out libQBAvalonia commit $libHead does not match expected $($env:LIBQBAVALONIA_SHA)" }
           if ($env:RUNNER_OS -eq 'macOS' -and $arch -ne 'Arm64') { throw "Expected Arm64 on macOS, observed $arch" }
 
       - name: Verify SDK and test runner

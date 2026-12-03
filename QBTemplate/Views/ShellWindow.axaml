@@ -4,7 +4,6 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:mi="using:Material.Icons.Avalonia"
     xmlns:loc="using:libQBAvalonia.Localization"
     xmlns:vm="using:QBTemplate.ViewModels"
     xmlns:progress="using:libQBAvalonia.ProgressServices"
@@ -56,7 +55,7 @@
                         VerticalContentAlignment="Center"
                         Background="Transparent"
                         Command="{Binding TogglePaneCommand}">
-                        <mi:MaterialIcon Kind="Menu" Width="20" Height="20" />
+                        <PathIcon Data="{StaticResource QBMenuIcon}" Width="20" Height="20" />
                     </Button>
 
                     <ListBox
@@ -75,9 +74,9 @@
                                 <Panel>
                                     
                                     <Grid Height="40" ColumnDefinitions="48,*" IsVisible="{Binding IsItem}">
-                                        <mi:MaterialIcon
+                                        <PathIcon
                                             Grid.Column="0"
-                                            Kind="{Binding Icon}"
+                                            Data="{Binding Icon}"
                                             Width="20"
                                             Height="20"
                                             HorizontalAlignment="Center"
@@ -103,9 +102,9 @@
                         <ListBox.ItemTemplate>
                             <DataTemplate>
                                 <Grid Height="40" ColumnDefinitions="48,*">
-                                    <mi:MaterialIcon
+                                    <PathIcon
                                         Grid.Column="0"
-                                        Kind="{Binding Icon}"
+                                        Data="{Binding Icon}"
                                         Width="20"
                                         Height="20"
                                         HorizontalAlignment="Center"
