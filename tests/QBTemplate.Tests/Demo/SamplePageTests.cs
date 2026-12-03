@@ -590,7 +590,7 @@ public class SamplePageTests
     }
 
     [Fact]
-    public async Task AboutShowsApplicationInformationAndPlaceholderLicense()
+    public async Task AboutShowsApplicationInformationAndLicense()
     {
         await HeadlessTestSession.Instance.Value.Dispatch(() =>
         {
@@ -604,7 +604,7 @@ public class SamplePageTests
                 var licensePath = Path.Combine(AppContext.BaseDirectory, "Resources", "license.txt");
                 Assert.True(File.Exists(licensePath));
                 var expectedLicense = File.ReadAllText(licensePath);
-                Assert.Contains("placeholder license text", expectedLicense, StringComparison.OrdinalIgnoreCase);
+                Assert.Contains("MIT License", vm.License, StringComparison.Ordinal);
                 Assert.Equal(expectedLicense, vm.License);
                 Assert.Contains("Avalonia.Controls.DataGrid 12.1.2", vm.License);
                 Assert.DoesNotContain("Material.Icons", vm.License, StringComparison.OrdinalIgnoreCase);

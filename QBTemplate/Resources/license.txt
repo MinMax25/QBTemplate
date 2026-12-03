@@ -1,11 +1,4 @@
-/***************
- * Application license — replace this section for the new application
- */
-This is placeholder license text. Replace it with the appropriate license information for your application.
-
-
 ========== QBTemplate license (MIT) ==========
-The placeholder above is for a derived application; QBTemplate license follows.
 
 MIT License
 

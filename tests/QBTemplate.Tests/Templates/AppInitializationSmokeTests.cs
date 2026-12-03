@@ -4,12 +4,13 @@ using Xunit;
 namespace QBTemplate.Tests.Templates;
 
 // 製品化後の初期化ダミー残存を検出するスモークテスト。
-// - QBTemplate 自身（アセンブリ名が "QBTemplate"）では、テンプレート用のプレースホルダーが維持されていることを検証する。
+// - QBTemplate 自身では、About に正式なMIT区間が先頭に1回だけ表示されることを検証する。
 // - 新規アプリへ複写・名称変更した後（アセンブリ名が "QBTemplate" 以外）では、
-//   Resources/license.txt のプレースホルダー文言や "QBTemplate" 識別子が未置換のまま残っていると確実に FAIL する。
+//   派生アプリのライセンスが先頭にあり、プレースホルダーが残っていないことを検証する。
 public sealed class AppInitializationSmokeTests
 {
     private const string TemplateAssemblyName = "QBTemplate";
+    private const string TemplateLicenseHeading = "========== QBTemplate license (MIT) ==========";
     private const string PlaceholderMarker = "placeholder license text";
 
     [Fact]
@@ -28,8 +29,9 @@ public sealed class AppInitializationSmokeTests
 
         if (string.Equals(about.ApplicationName, TemplateAssemblyName, StringComparison.Ordinal))
         {
-            // テンプレート自身の不変条件：プレースホルダーが保持されていること
-            Assert.Contains(PlaceholderMarker, licenseText, StringComparison.OrdinalIgnoreCase);
+            Assert.StartsWith(TemplateLicenseHeading, licenseText, StringComparison.Ordinal);
+            Assert.Equal(0, licenseText.LastIndexOf(TemplateLicenseHeading, StringComparison.Ordinal));
+            Assert.DoesNotContain(PlaceholderMarker, licenseText, StringComparison.OrdinalIgnoreCase);
             return;
         }
 
@@ -56,8 +58,10 @@ public sealed class AppInitializationSmokeTests
 
         var validViolations = ValidateProductLicense(
             "MyProductApp",
-            "MIT License\nCopyright (c) 2026 Example");
+            $"MIT License\nCopyright (c) 2026 Example\n\n{TemplateLicenseHeading}");
         Assert.Empty(validViolations);
+
+        Assert.NotEmpty(ValidateProductLicense("MyProductApp", TemplateLicenseHeading));
     }
 
     internal static IReadOnlyList<string> ValidateProductLicense(string applicationName, string? licenseText)
@@ -80,9 +84,12 @@ public sealed class AppInitializationSmokeTests
             violations.Add("Resources/license.txt still contains the placeholder license text.");
         }
 
-        if (licenseText.Contains(TemplateAssemblyName, StringComparison.OrdinalIgnoreCase))
+        var templateLicenseIndex = licenseText.IndexOf(TemplateLicenseHeading, StringComparison.Ordinal);
+        var applicationLicense = templateLicenseIndex < 0 ? licenseText : licenseText[..templateLicenseIndex];
+        if (string.IsNullOrWhiteSpace(applicationLicense)
+            || applicationLicense.Contains(TemplateAssemblyName, StringComparison.OrdinalIgnoreCase))
         {
-            violations.Add("Resources/license.txt still contains 'QBTemplate'.");
+            violations.Add("Resources/license.txt must start with the derived application license.");
         }
 
         return violations;

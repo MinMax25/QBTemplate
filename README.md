@@ -89,7 +89,7 @@ python tools/settings/generate_settings.py --check
 |---|---|---|
 | ① テンプレート／デモ保守専用 | `Demo/`（`SamplePageTests.cs`、`CollectionsRevisitTests.cs`、`SettingFormatCompatibilityTests.cs`） | **除外**（新アプリへ複写しない） |
 | ② 新アプリ共通基盤テスト | ルートの `AssemblyInfo.cs`・`HeadlessTestSession.cs` および `Core/` 配下 | **引継ぎ**（名前空間・参照・既定ページを新アプリに合わせて更新） |
-| ③ 共通 Support＋製品固有雛形 | `Support/`（`BindingLogCaptureSink.cs`、`FakeDialogService.cs`、`IsolatedTestDirectory.cs`）および `Templates/`（`AppInitializationSmokeTests.cs`、`PageHeadlessTestTemplate.cs`、`IoBoundaryTestTemplate.cs`） | **引継ぎ**（`AppInitializationSmokeTests` で `license.txt` 未置換を検出。製品機能追加時は雛形に沿って実アサーションを実装し、空 PASS テストを作らない） |
+| ③ 共通 Support＋製品固有雛形 | `Support/`（`BindingLogCaptureSink.cs`、`FakeDialogService.cs`、`IsolatedTestDirectory.cs`）および `Templates/`（`AppInitializationSmokeTests.cs`、`PageHeadlessTestTemplate.cs`、`IoBoundaryTestTemplate.cs`） | **引継ぎ**（`AppInitializationSmokeTests` で `license.txt` のアプリ用ライセンス未追加を検出。製品機能追加時は雛形に沿って実アサーションを実装し、空 PASS テストを作らない） |
 
 ## 発行手順（3 OS CLI 正本）
 
@@ -124,7 +124,7 @@ QBTemplate（C# / Avalonia）を雛形として、新しいアプリのProject�
 - 新アプリ本体の libQBAvalonia 2.0.0 への PackageReference を引き継ぎ、NuGet で復元する。テストプロジェクトは新アプリ本体を ProjectReference で参照する。
 - .git・.vs・bin・obj・README専用の docs/images/QBTemplate.webp・テストの Demo/（テンプレート／デモ保守専用テスト）はコピーしない。
 - 共通基盤テスト（Core/・Support/・Templates/・AssemblyInfo.cs・HeadlessTestSession.cs）は新Projectのテストプロジェクトへ引き継ぎ、名前空間・参照・既定ページを合わせる。xUnit v3 / Microsoft.Testing.Platform を使う場合は global.json も複写する。
-- Resources/license.txt の先頭にあるアプリ自身のプレースホルダーだけを新アプリ用のライセンス文言へ置換し、引き継ぐ依存ライブラリの表記・通知を保持する（未置換のままでは AppInitializationSmokeTests が失敗する）。
+- `Resources/license.txt` の先頭に新アプリのライセンスを追加し、QBTemplateのMIT区間と引き継ぐ依存ライブラリの通知を保持する。手順は [ライセンスガイド](docs/LicenseGuide.md) を参照。
 - 7つのデモページはデモ用。新アプリの画面が明確な場合は、不要なView・ViewModel・DI/ナビゲーション登録・関連リソースを削除する。画面が未確定なら一時的な保持を明示し、完成した機能として扱わない。
 - 新アプリ固有の機能は、指定された要件の範囲で実装する。未指定の機能や仕様は推測して追加しない。
 - 新ProjectのREADMEを、そのアプリの目的と実際の構成に合わせて作成する。テンプレートのREADMEをそのまま残さない。
@@ -150,7 +150,7 @@ QBTemplate（C# / Avalonia）を雛形として、新しいアプリのProject�
 - `global.json` は、新Projectで xUnit v3（`Microsoft.Testing.Platform`）テストランナーを引き継ぐ場合、または SDK 選択を固定する必要がある場合に複写します（テストプロジェクトを持たない最小構成では不要です）。
 - `.git`、`.vs`、`.claude`、`graphify-out`、`bin`、`obj`、`TestResults` およびその他の環境固有情報・生成物は複写しません。
 - `tests/` は **区分別に選別複写** します。`Demo/`（テンプレート／デモ保守専用テスト）は複写しません。共通基盤テスト（`AssemblyInfo.cs`、`HeadlessTestSession.cs`、`Core/`、`Support/`、`Templates/`）を引き継ぎ、テストプロジェクト名・名前空間・`ProjectReference`・既定ページを新Projectに合わせて調整します。
-- `Resources/license.txt` の先頭にあるアプリ自身のプレースホルダーだけを新Project用に置換し、引き継ぐ依存ライブラリの著作権表記・ライセンス本文・通知は保持します。
+- `Resources/license.txt` の先頭に新Projectのライセンスを追加します。手順は [ライセンスガイド](docs/LicenseGuide.md) を参照してください。
 - コピー、名称変更、内容置換、検証を段階的に行い、前段階の結果を確認してから次へ進みます。
 - 本READMEは雛形の使用手順です。複写先へそのまま残さず、新Projectの目的と現在の構成を記述したProject READMEを作成します。
 
@@ -179,7 +179,7 @@ QBTemplate（C# / Avalonia）を雛形として、新しいアプリのProject�
 ## 検証
 
 - テンプレート元ディレクトリへ依存しない状態で、新Projectのソリューションを `restore`・`build`（Debug／Release 警告 0）・`test` し、全件 PASS を確認します。
-- 引き継いだ `AppInitializationSmokeTests` により、`Resources/license.txt` にプレースホルダーやテンプレート名が残っていないことを確認します。
+- 引き継いだ `AppInitializationSmokeTests` により、`Resources/license.txt` の先頭に新アプリのライセンスがあり、プレースホルダーが残っていないことを確認します。
 - アプリを起動し、各ページの表示、ダイアログ、言語・テーマ切替が動作することを確認します（実機検証記録は [docs/RealMachineTestTemplate.md](docs/RealMachineTestTemplate.md) を参照）。
 - 複写先で `libQBAvalonia` 2.0.0 がNuGetから復元され、テストプロジェクトの `ProjectReference` が新アプリ本体を参照することを確認します。
 - 意図しない `QBTemplate` の残存、`Demo/` テストや `.git`・`bin`・`obj` 等の除外対象フォルダの混入、古いGit履歴の混入がないことを確認します。
@@ -188,4 +188,4 @@ QBTemplate（C# / Avalonia）を雛形として、新しいアプリのProject�
 
 ## ライセンス
 
-QBTemplateは [MIT License](LICENSE) で提供します。アプリ内の `QBTemplate/Resources/license.txt` は、先頭に新規アプリ用のプレースホルダーを置き、後続に依存ライブラリのライセンスと通知を記載します。引き継ぐ通知と変更する箇所は [ライセンスガイド](docs/LicenseGuide.md) を参照してください。
+QBTemplateは [MIT License](LICENSE) で提供します。アプリ内の `QBTemplate/Resources/license.txt` は、先頭にQBTemplateのMITライセンス原文を置き、後続に依存ライブラリのライセンスと通知を記載します。引き継ぐ通知と変更する箇所は [ライセンスガイド](docs/LicenseGuide.md) を参照してください。

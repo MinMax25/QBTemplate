@@ -5,7 +5,7 @@ QBTemplateの [MIT LICENSE](../LICENSE) の条件の下で、商用・非商用�
 ## 新しいアプリで更新する箇所
 
 - アプリ名は、READMEの複写・名称変更手順に従い、ソリューション、プロジェクト、名前空間、関連する表示や識別子に反映します。
-- [QBTemplate/Resources/license.txt](../QBTemplate/Resources/license.txt) の先頭にあるアプリ用プレースホルダーを、自分のアプリ名・著作権表示・ライセンス情報に置き換えます。このファイルはAbout画面が表示します。後続の第三者通知とルートのMIT通知を引き継ぎます。
+- [QBTemplate/Resources/license.txt](../QBTemplate/Resources/license.txt) の「QBTemplate license (MIT)」区間の前に、自分のアプリ名・著作権表示・ライセンス原文を追加します。About画面はこのファイルを先頭から表示します。元のQBTemplateのMIT区間と後続の第三者通知を保持します。
 - 独自のアプリ向け条件は区別して記載し、元の著作権・許諾通知を維持します。
 
 ## 依存・素材を見直す場合
