@@ -3,6 +3,48 @@
  */
 This is placeholder license text. Replace it with the appropriate license information for your application.
 
+
+========== QBTemplate license (MIT) ==========
+The placeholder above is for a derived application; QBTemplate license follows.
+
+MIT License
+
+Copyright (c) 2026 MinMax25
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+========== END QBTemplate license ==========
+
+Third-party libraries and their license types:
+- libQBAvalonia 2.0.0: MIT
+- CommunityToolkit.Mvvm 8.4.2: MIT, with third-party notices
+- SkiaSharp 3.119.4 / HarfBuzzSharp 8.3.1.3: MIT
+- ANGLE Windows Natives 2.1.27548.20260419: BSD-3-Clause
+- Avalonia 12.2.1 / Avalonia.Controls.DataGrid 12.1.2: MIT, with third-party notices
+- Xaml.Behaviors 12.2.0: MIT
+- Tmds.DBus.Protocol 0.95.2: MIT
+- MicroCom.Runtime 0.11.7: MIT
+- Tomlyn 2.11.1: BSD-2-Clause
+Additional runtime and native notices are included in the distribution licenses/ directory.
+Names in a provider notice do not necessarily indicate application dependencies.
+
+========== BEGIN libQBAvalonia 2.0.0 ==========
 /***************
  * libQBAvalonia 2.0.0
  */
@@ -31,6 +73,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+
+========== END libQBAvalonia 2.0.0 ==========
+
+========== BEGIN CommunityToolkit.Mvvm 8.4.2 ==========
 /***************
  * CommunityToolkit.Mvvm 8.4.2
  */
@@ -48,6 +94,10 @@ The above copyright notice and this permission notice shall be included in all c
 
 THE SOFTWARE IS PROVIDED *AS IS*, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
+
+========== END CommunityToolkit.Mvvm 8.4.2 ==========
+
+========== BEGIN CommunityToolkit.Mvvm 8.4.2 third-party notices ==========
 /***************
  * CommunityToolkit.Mvvm 8.4.2 third-party notices
  */
@@ -195,6 +245,10 @@ SOFTWARE.
 =========================================
 END OF Sergio0694/ComputeSharp NOTICES AND INFORMATION
 
+
+========== END CommunityToolkit.Mvvm 8.4.2 third-party notices ==========
+
+========== BEGIN SkiaSharp 3.119.4 / HarfBuzzSharp 8.3.1.3 ==========
 /***************
  * SkiaSharp 3.119.4 / HarfBuzzSharp 8.3.1.3
  */
@@ -218,6 +272,10 @@ COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
 IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
+
+========== END SkiaSharp 3.119.4 / HarfBuzzSharp 8.3.1.3 ==========
+
+========== BEGIN ANGLE Windows Natives 2.1.27548.20260419 ==========
 /***************
  * ANGLE Windows Natives 2.1.27548.20260419
  */
@@ -254,6 +312,10 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 // ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 // POSSIBILITY OF SUCH DAMAGE.
 
+
+========== END ANGLE Windows Natives 2.1.27548.20260419 ==========
+
+========== BEGIN Avalonia 12.2.1 / Avalonia.Controls.DataGrid 12.1.2 ==========
 /***************
  * Avalonia 12.2.1 / Avalonia.Controls.DataGrid 12.1.2
  */
@@ -280,6 +342,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+
+========== END Avalonia 12.2.1 / Avalonia.Controls.DataGrid 12.1.2 ==========
+
+========== BEGIN Xaml.Behaviors 12.2.0 ==========
 /***************
  * Xaml.Behaviors 12.2.0
  */
@@ -305,6 +371,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+
+========== END Xaml.Behaviors 12.2.0 ==========
+
+========== BEGIN Tmds.DBus.Protocol 0.95.2 ==========
 /***************
  * Tmds.DBus.Protocol 0.95.2
  */
@@ -331,6 +401,10 @@ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
 TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
+
+========== END Tmds.DBus.Protocol 0.95.2 ==========
+
+========== BEGIN MicroCom.Runtime 0.11.7 ==========
 /***************
  * MicroCom.Runtime 0.11.7
  */
@@ -356,6 +430,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+
+========== END MicroCom.Runtime 0.11.7 ==========
+
+========== BEGIN Tomlyn 2.11.1 ==========
 /***************
  * Tomlyn 2.11.1
  */
@@ -383,6 +461,10 @@ CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+
+========== END Tomlyn 2.11.1 ==========
+
+========== BEGIN Avalonia 12.2.1 third-party notices ==========
 /***************
  * Avalonia 12.2.1 third-party notices
  */
@@ -726,3 +808,5 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+========== END Avalonia 12.2.1 third-party notices ==========
