@@ -12,23 +12,42 @@ namespace QBTemplate.Services;
 [DISingleton<IThemeSelectorService>]
 public class ThemeSelectorService : IThemeSelectorService
 {
+    public const string DefaultAccentColor = "Steel";
+
+    // MahApps.Metro（WPF版）と同じ23色のアクセントカラー定義
     public static IReadOnlyDictionary<string, Color> AccentColors { get; } = new Dictionary<string, Color>
     {
-        ["Steel"] = Color.Parse("#647687"),
+        ["Amber"] = Color.Parse("#F0A30A"),
         ["Blue"] = Color.Parse("#0078D7"),
-        ["Cyan"] = Color.Parse("#00B7C3"),
-        ["Teal"] = Color.Parse("#008272"),
-        ["Green"] = Color.Parse("#107C10"),
-        ["Lime"] = Color.Parse("#8CBD18"),
-        ["Yellow"] = Color.Parse("#FFB900"),
-        ["Orange"] = Color.Parse("#F7630C"),
-        ["Red"] = Color.Parse("#E81123"),
-        ["Pink"] = Color.Parse("#E3008C"),
-        ["Purple"] = Color.Parse("#881798"),
-        ["Indigo"] = Color.Parse("#6B69D6"),
+        ["Brown"] = Color.Parse("#825A2C"),
+        ["Cobalt"] = Color.Parse("#0050EF"),
+        ["Crimson"] = Color.Parse("#A20025"),
+        ["Cyan"] = Color.Parse("#1BA1E2"),
+        ["Emerald"] = Color.Parse("#008A00"),
+        ["Green"] = Color.Parse("#60A917"),
+        ["Indigo"] = Color.Parse("#6A00FF"),
+        ["Lime"] = Color.Parse("#A4C400"),
+        ["Magenta"] = Color.Parse("#D80073"),
+        ["Mauve"] = Color.Parse("#76608A"),
+        ["Olive"] = Color.Parse("#6D8764"),
+        ["Orange"] = Color.Parse("#FA6800"),
+        ["Pink"] = Color.Parse("#F472D0"),
+        ["Purple"] = Color.Parse("#6459DF"),
+        ["Red"] = Color.Parse("#E51400"),
+        ["Sienna"] = Color.Parse("#A0522D"),
+        ["Steel"] = Color.Parse("#647687"),
+        ["Taupe"] = Color.Parse("#87794E"),
+        ["Teal"] = Color.Parse("#00ABA9"),
+        ["Violet"] = Color.Parse("#AA00FF"),
+        ["Yellow"] = Color.Parse("#FEDE06"),
     };
 
     #region Methods
+
+    public static string NormalizeAccentColor(string colorname)
+    {
+        return colorname != null && AccentColors.ContainsKey(colorname) ? colorname : DefaultAccentColor;
+    }
 
     public void SetTheme(BaseTheme theme, string colorname)
     {
@@ -40,10 +59,7 @@ public class ThemeSelectorService : IThemeSelectorService
 
         application.RequestedThemeVariant = theme == BaseTheme.Dark ? ThemeVariant.Dark : ThemeVariant.Light;
 
-        if (colorname == null || !AccentColors.TryGetValue(colorname, out var color))
-        {
-            return;
-        }
+        var color = AccentColors[NormalizeAccentColor(colorname)];
 
         var fluent = application.Styles.OfType<FluentTheme>().FirstOrDefault();
         if (fluent == null)

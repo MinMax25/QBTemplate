@@ -18,7 +18,7 @@
 | `Language` | カルチャコード | `en-US` |
 | `StartUpPage` | `Pages` | `TextInput` |
 
-enumはTOML上で名前の文字列として保存する（例：`BaseTheme = "Dark"`）。読み込みでは、定義済みの名前だけを受け付け、数値文字列や未定義の名前は不正な内容として扱います。
+enumはTOML上で名前の文字列として保存する（例：`BaseTheme = "Dark"`）。読み込みでは、定義済みの名前だけを受け付け、数値文字列や未定義の名前は不正な内容として扱います。`ThemeColor` は `ThemeSelectorService.AccentColors` に定義された23色を対象とし、未定義の色名が保存されていた場合は読み込み時に既定値（`Steel`）へ正規化します。
 
 `Setting.toml` や認証情報はコミットしません。`.gitignore` にも登録済みです。
 

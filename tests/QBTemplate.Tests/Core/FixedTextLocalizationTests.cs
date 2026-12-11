@@ -36,7 +36,7 @@ public sealed class FixedTextLocalizationTests
         CancellationToken.None);
 
     [Fact]
-    public async Task SettingPage_TranslatesThemeAndColorNames_WithoutChangingTheSavedValue()
+    public async Task SettingPage_TranslatesThemeAndKeepsAccentColorKey_WithoutChangingTheSavedValue()
     {
         await RunLocalized(() =>
         {
@@ -59,7 +59,7 @@ public sealed class FixedTextLocalizationTests
 
                 Assert.Equal("Theme", header.Header);
                 Assert.Equal(["Light", "Dark"], radios.Select(r => r.Content));
-                Assert.Equal("Teal", SelectedColorTitle(colorCombo));
+                Assert.Equal("Teal", SelectedColorKey(colorCombo));
 
                 settings.Language = "ja-JP";
                 Dispatcher.UIThread.RunJobs();
@@ -67,7 +67,7 @@ public sealed class FixedTextLocalizationTests
 
                 Assert.Equal("テーマ", header.Header);
                 Assert.Equal(["ライト", "ダーク"], radios.Select(r => r.Content));
-                Assert.Equal("青緑", SelectedColorTitle(colorCombo));
+                Assert.Equal("Teal", SelectedColorKey(colorCombo));
                 Assert.Equal("Teal", colorCombo.SelectedValue);
 
                 settings.Save();
@@ -80,28 +80,22 @@ public sealed class FixedTextLocalizationTests
         });
     }
 
-    private static string SelectedColorTitle(ComboBox comboBox) =>
-        ((SettingViewModel.AccentColorOption)comboBox.SelectedItem!).Title;
+    private static string SelectedColorKey(ComboBox comboBox) =>
+        ((KeyValuePair<string, Avalonia.Media.Brush>)comboBox.SelectedItem!).Key;
 
     [Fact]
-    public async Task EveryAccentColor_HasADisplayNameInBothLanguages()
+    public void AccentColors_Matches23ColorPaletteAndNormalizesUnknownValues()
     {
-        await RunLocalized(() =>
-        {
-            foreach (var key in ThemeSelectorService.AccentColors.Keys)
-            {
-                foreach (var culture in new[] { "en-US", "ja-JP" })
-                {
-                    SettingService.ApplyLanguage(culture);
-                    Assert.NotNull(LocalizationManager.Instance[$"QBTemplate.Resources.Setting_Color_{key}"]);
-                }
-            }
-        });
+        Assert.Equal(23, ThemeSelectorService.AccentColors.Count);
+        Assert.Equal("Steel", ThemeSelectorService.DefaultAccentColor);
+        Assert.Equal("Amber", ThemeSelectorService.NormalizeAccentColor("Amber"));
+        Assert.Equal("Steel", ThemeSelectorService.NormalizeAccentColor("UnknownColor"));
+        Assert.Equal("Steel", ThemeSelectorService.NormalizeAccentColor(null!));
     }
 
     [Theory]
-    [InlineData("en-US", "About QBTemplate", "License", "Version 1.0.0.0")]
-    [InlineData("ja-JP", "QBTemplateについて", "ライセンス", "バージョン 1.0.0.0")]
+    [InlineData("en-US", "About QBTemplate", "License", "Version 1.1.0.0")]
+    [InlineData("ja-JP", "QBTemplateについて", "ライセンス", "バージョン 1.1.0.0")]
     public async Task About_ShowsTitleLicenseHeadingAndVersionInTheCurrentLanguage(string culture, string title, string heading, string version)
     {
         await RunLocalized(() =>

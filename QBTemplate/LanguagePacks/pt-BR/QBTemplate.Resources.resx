@@ -369,42 +369,6 @@ Causa: {1}</value>
   <data name="Setting_ThemeDark" xml:space="preserve">
     <value>Escuro</value>
   </data>
-  <data name="Setting_Color_Steel" xml:space="preserve">
-    <value>Aço</value>
-  </data>
-  <data name="Setting_Color_Blue" xml:space="preserve">
-    <value>Azul</value>
-  </data>
-  <data name="Setting_Color_Cyan" xml:space="preserve">
-    <value>Ciano</value>
-  </data>
-  <data name="Setting_Color_Teal" xml:space="preserve">
-    <value>Verde-azulado</value>
-  </data>
-  <data name="Setting_Color_Green" xml:space="preserve">
-    <value>Verde</value>
-  </data>
-  <data name="Setting_Color_Lime" xml:space="preserve">
-    <value>Lima</value>
-  </data>
-  <data name="Setting_Color_Yellow" xml:space="preserve">
-    <value>Amarelo</value>
-  </data>
-  <data name="Setting_Color_Orange" xml:space="preserve">
-    <value>Laranja</value>
-  </data>
-  <data name="Setting_Color_Red" xml:space="preserve">
-    <value>Vermelho</value>
-  </data>
-  <data name="Setting_Color_Pink" xml:space="preserve">
-    <value>Rosa</value>
-  </data>
-  <data name="Setting_Color_Purple" xml:space="preserve">
-    <value>Roxo</value>
-  </data>
-  <data name="Setting_Color_Indigo" xml:space="preserve">
-    <value>Índigo</value>
-  </data>
   <data name="Sample_ListBoxHeader" xml:space="preserve">
     <value>Exemplo de ListBox</value>
   </data>

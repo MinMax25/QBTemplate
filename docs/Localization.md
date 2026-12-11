@@ -79,7 +79,7 @@ Languages/
 
 利用者向けの文言は `Resources.resx`／`Resources.ja.resx` に置き、AXAMLでは `{loc:Loc}`、ViewModelでは `LocalizationManager` で参照します。
 
-- 保存する値と表示名を分けます。アクセントカラーは名前（例：`Teal`）を保存し、表示名だけを `Setting_Color_<名前>` で翻訳します。色を追加するときは両言語のリソースにも追加します。
+- アクセントカラーはキー名（例：`Teal`）をそのまま保存・表示します（翻訳対象外）。
 - Aboutのタイトル、ライセンス見出し、版表記は、ウィンドウを開いた時点の言語で表示します。
 - TextBoxのクリアボタンの文言は、`App.RegisterDialogTexts` が `Title_Command_Clear` を返します。表示中のボタンも言語の切り替えに追従します。
 - サンプルデータ（`Item n`、`Group A` など）、数字、部品名（`ComboBox`）は翻訳対象外です。

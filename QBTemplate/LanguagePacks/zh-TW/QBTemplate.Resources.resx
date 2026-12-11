@@ -369,42 +369,6 @@
   <data name="Setting_ThemeDark" xml:space="preserve">
     <value>深色</value>
   </data>
-  <data name="Setting_Color_Steel" xml:space="preserve">
-    <value>鋼色</value>
-  </data>
-  <data name="Setting_Color_Blue" xml:space="preserve">
-    <value>藍色</value>
-  </data>
-  <data name="Setting_Color_Cyan" xml:space="preserve">
-    <value>青色</value>
-  </data>
-  <data name="Setting_Color_Teal" xml:space="preserve">
-    <value>藍綠色</value>
-  </data>
-  <data name="Setting_Color_Green" xml:space="preserve">
-    <value>綠色</value>
-  </data>
-  <data name="Setting_Color_Lime" xml:space="preserve">
-    <value>黃綠色</value>
-  </data>
-  <data name="Setting_Color_Yellow" xml:space="preserve">
-    <value>黃色</value>
-  </data>
-  <data name="Setting_Color_Orange" xml:space="preserve">
-    <value>橙色</value>
-  </data>
-  <data name="Setting_Color_Red" xml:space="preserve">
-    <value>紅色</value>
-  </data>
-  <data name="Setting_Color_Pink" xml:space="preserve">
-    <value>粉紅色</value>
-  </data>
-  <data name="Setting_Color_Purple" xml:space="preserve">
-    <value>紫色</value>
-  </data>
-  <data name="Setting_Color_Indigo" xml:space="preserve">
-    <value>靛藍色</value>
-  </data>
   <data name="Sample_ListBoxHeader" xml:space="preserve">
     <value>ListBox 範例</value>
   </data>

@@ -81,6 +81,7 @@ public partial class SettingService : ObservableObject, ISettingService
         }
 
         settings.Language = language;
+        settings.ThemeColor = ThemeSelectorService.NormalizeAccentColor(settings.ThemeColor);
         settings.CopyTo(this);
 
         ApplyLanguage(Language);

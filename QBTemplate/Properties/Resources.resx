@@ -430,42 +430,6 @@ Cause: {1}</value>
   <data name="Setting_ThemeDark" xml:space="preserve">
     <value>Dark</value>
   </data>
-  <data name="Setting_Color_Steel" xml:space="preserve">
-    <value>Steel</value>
-  </data>
-  <data name="Setting_Color_Blue" xml:space="preserve">
-    <value>Blue</value>
-  </data>
-  <data name="Setting_Color_Cyan" xml:space="preserve">
-    <value>Cyan</value>
-  </data>
-  <data name="Setting_Color_Teal" xml:space="preserve">
-    <value>Teal</value>
-  </data>
-  <data name="Setting_Color_Green" xml:space="preserve">
-    <value>Green</value>
-  </data>
-  <data name="Setting_Color_Lime" xml:space="preserve">
-    <value>Lime</value>
-  </data>
-  <data name="Setting_Color_Yellow" xml:space="preserve">
-    <value>Yellow</value>
-  </data>
-  <data name="Setting_Color_Orange" xml:space="preserve">
-    <value>Orange</value>
-  </data>
-  <data name="Setting_Color_Red" xml:space="preserve">
-    <value>Red</value>
-  </data>
-  <data name="Setting_Color_Pink" xml:space="preserve">
-    <value>Pink</value>
-  </data>
-  <data name="Setting_Color_Purple" xml:space="preserve">
-    <value>Purple</value>
-  </data>
-  <data name="Setting_Color_Indigo" xml:space="preserve">
-    <value>Indigo</value>
-  </data>
   <data name="Sample_ListBoxHeader" xml:space="preserve">
     <value>ListBox Sample</value>
   </data>

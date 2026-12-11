@@ -87,11 +87,11 @@ public sealed class CrossPlatformFoundationTests
     {
         var version = AboutViewModel.ResolveVersion(typeof(QBTemplate.App).Assembly);
 
-        Assert.Equal("1.0.0.0", version);
+        Assert.Equal("1.1.0.0", version);
 
         using var vm = new AboutViewModel();
         // 版表記の語はローカライズされるため、版番号だけを確認する
-        Assert.EndsWith(" 1.0.0.0", vm.Version);
+        Assert.EndsWith(" 1.1.0.0", vm.Version);
         Assert.False(string.IsNullOrWhiteSpace(vm.License));
     }
 

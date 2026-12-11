@@ -45,7 +45,7 @@ public sealed class SettingFormatCompatibilityTests : IDisposable
         "BaseTheme = \"Dark\"\nThemeColor = \"Steel\"\nLanguage = \"en-US\"\nStartUpPage = \"TextInput\"\n";
 
     private const string SavedChanges =
-        "BaseTheme = \"Light\"\nThemeColor = \"Orange \\\"quoted\\\"\"\nLanguage = \"ja-JP\"\nStartUpPage = \"Layout\"\n";
+        "BaseTheme = \"Light\"\nThemeColor = \"Orange\"\nLanguage = \"ja-JP\"\nStartUpPage = \"Layout\"\n";
 
     [Fact]
     public void Save_WithoutAFile_WritesTheSameDefaultsAsBefore()
@@ -66,7 +66,7 @@ public sealed class SettingFormatCompatibilityTests : IDisposable
         service.Load();
 
         Assert.Equal(BaseTheme.Light, service.BaseTheme);
-        Assert.Equal("Orange \"quoted\"", service.ThemeColor);
+        Assert.Equal("Orange", service.ThemeColor);
         Assert.Equal("ja-JP", service.Language);
         Assert.Equal(Pages.Layout, service.StartUpPage);
 
