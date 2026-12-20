@@ -3,6 +3,7 @@
 [![.NET](https://img.shields.io/badge/.NET-10.0-blueviolet)](https://dotnet.microsoft.com/)
 [![Avalonia UI](https://img.shields.io/badge/Avalonia%20UI-12.2.1-purple)](https://avaloniaui.net/)
 [![CommunityToolkit.Mvvm](https://img.shields.io/badge/MVVM%20Toolkit-8.4.2-orange)](https://github.com/CommunityToolkit/dotnet)
+[![libQBAvalonia 2.0.0](https://img.shields.io/badge/libQBAvalonia-2.0.0-slateblue)](https://www.nuget.org/packages/libQBAvalonia/2.0.0)
 
 C#・Avaloniaアプリケーションの新規Projectを作成するための雛形です。Avalonia（Fluentテーマ）、CommunityToolkit.Mvvm、DIを採用し、ページ遷移、設定管理、多言語対応などの共通機能を備えています。共通ライブラリには `libQBAvalonia` の NuGet パッケージ 2.0.0 を使用します。
 
